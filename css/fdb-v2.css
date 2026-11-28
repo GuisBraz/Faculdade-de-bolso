@@ -480,3 +480,24 @@ header.top h1 span{color:var(--royal)}
 .qi,.stop .n,.fdb-feat i,.aulist .an,.autor .av,.qitem summary .qn{background:var(--royal)!important}
 .hlogo .lg,.fdb-logo{background:var(--royal)!important;border-color:var(--royal)!important;color:#fff!important}
 .fdb-hh .hlogo .lg{box-shadow:0 0 0 3px #E8EEFB}
+/* v3.1 · página da matéria e cabeçalho do hub centralizados */
+#materia{margin-left:auto!important;margin-right:auto!important}
+.mhead{grid-template-columns:1fr!important;justify-items:center;text-align:center;border-bottom-color:var(--line)!important}
+.mhead .ic{margin:0 auto}
+#materia>.eyebrow,#materia .stbox>.eyebrow{display:block;text-align:center}
+.stbox{margin-left:auto!important;margin-right:auto!important;text-align:center}
+#materia .files{max-width:980px;margin:0 auto}
+.file{grid-template-columns:1fr!important;justify-items:center;text-align:center;border-top:3px solid var(--royal)!important;border-radius:12px!important;box-shadow:var(--sh1)}
+.file .meta{grid-column:auto!important;max-width:72ch}
+.file .go{grid-row:auto!important}
+.file h3{padding-bottom:10px}
+#materia .upd{max-width:980px;margin-left:auto;margin-right:auto}
+.blank{max-width:720px;margin:0 auto}
+.hright{border-left-color:#E1E8F2!important}
+.hright .mini{color:#5B6B86!important}
+.mini .rp{color:var(--bad)!important}
+.mbar i{background:#E1E8F2!important}
+.mbar i.cur{outline-color:var(--royal)!important}
+:root[data-theme="dark"] .hright .mini{color:#A7B3CC!important}
+:root[data-theme="dark"] .mbar i{background:#26365C!important}
+.file .go{order:9}
