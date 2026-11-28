@@ -1,29 +1,33 @@
-/* Faculdade de Bolso · identidade visual v2
-   Azul-marinho + laranja, superfícies azul→laranja, cartões claros com sombra suave,
+/* Faculdade de Bolso · identidade visual v3 (estética Rostag)
+   Branco gelo + azul royal + azul celeste, dourado só em detalhes; títulos centralizados.
+   (v2: azul-marinho + laranja, superfícies azul→laranja, cartões claros com sombra suave,
    barra laranja nos títulos de seção e cabeçalho marinho retrátil.
    Carregado DEPOIS do <style> de cada página: só redefine tokens e componentes. */
 
 :root{
-  --paper:#F2F5F9; --sheet:#FFFFFF; --ink:#0E1F38; --ink2:#55667D; --line:#DCE3EC; --grid:rgba(14,31,56,.035);
-  --c1:#F26B1D; --c2:#1E62C9; --c3:#6447BE; --ok:#22884A; --bad:#C73A2C;
-  --hl:rgba(242,107,29,.10); --hl2:rgba(30,98,201,.08);
-  --accent:#F26B1D; --accent2:#1E62C9;
-  --navy:#0E1F38; --navy2:#16305A; --orange:#F26B1D;
-  --sh1:0 1px 2px rgba(14,31,56,.06),0 4px 14px rgba(14,31,56,.06);
-  --sh2:0 2px 6px rgba(14,31,56,.08),0 14px 34px rgba(14,31,56,.10);
-  --r:14px;
+  --paper:#F7F9FC; --sheet:#FFFFFF; --ink:#14254A; --ink2:#5B6B86; --line:#E1E8F2; --grid:rgba(20,37,74,.03);
+  --c1:#2453C7; --c2:#2B83C6; --c3:#6447BE; --ok:#14A38B; --bad:#C93C3C;
+  --hl:rgba(36,83,199,.08); --hl2:rgba(90,169,230,.12);
+  --accent:#2453C7; --accent2:#5AA9E6;
+  --navy:#14254A; --navy2:#1A3E9E; --orange:#B7791F; --gold:#B7791F;
+  --royal:#2453C7; --royal-escuro:#1A3E9E; --royal-claro:#E8EEFB; --celeste:#5AA9E6; --celeste-claro:#E6F2FC;
+  --sh1:0 1px 2px rgba(20,37,74,.05),0 4px 16px rgba(20,37,74,.05);
+  --sh2:0 2px 6px rgba(20,37,74,.07),0 12px 32px rgba(20,37,74,.09);
+  --r:12px;
   --f-disp:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif,"Cambria Math","STIX Two Text";
   --f-body:"Inter","Segoe UI",system-ui,sans-serif,"Cambria Math","STIX Two Text","Segoe UI Symbol";
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0A1424; --sheet:#101E33; --ink:#E7EEF7; --ink2:#9DB0C7; --line:#22354F; --grid:rgba(140,185,230,.04);
-  --c1:#FF8A45; --c2:#5B9BFF; --c3:#A88CFF; --ok:#5DC46F; --bad:#FF6E61; --hl:rgba(255,138,69,.13); --hl2:rgba(91,155,255,.12);
-  --accent:#FF8A45; --accent2:#5B9BFF; --navy:#07101F; --navy2:#12264A;
+  --paper:#0F172E; --sheet:#16203A; --ink:#E6ECF8; --ink2:#A7B3CC; --line:#26365C; --grid:rgba(140,170,230,.04);
+  --c1:#6D8DF2; --c2:#5AB1EC; --c3:#A88CFF; --ok:#3CC2A5; --bad:#F07B7B; --hl:rgba(109,141,242,.14); --hl2:rgba(90,177,236,.12);
+  --accent:#6D8DF2; --accent2:#5AB1EC; --navy:#0B1226; --navy2:#1D2A4A; --orange:#E3B35C; --gold:#E3B35C;
+  --royal:#6D8DF2; --royal-escuro:#8AA4F6; --royal-claro:#22325C; --celeste:#5AB1EC; --celeste-claro:#18324F;
   --sh1:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); --sh2:0 2px 6px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0A1424; --sheet:#101E33; --ink:#E7EEF7; --ink2:#9DB0C7; --line:#22354F; --grid:rgba(140,185,230,.04);
-  --c1:#FF8A45; --c2:#5B9BFF; --c3:#A88CFF; --ok:#5DC46F; --bad:#FF6E61; --hl:rgba(255,138,69,.13); --hl2:rgba(91,155,255,.12);
-  --accent:#FF8A45; --accent2:#5B9BFF; --navy:#07101F; --navy2:#12264A;
+  --paper:#0F172E; --sheet:#16203A; --ink:#E6ECF8; --ink2:#A7B3CC; --line:#26365C; --grid:rgba(140,170,230,.04);
+  --c1:#6D8DF2; --c2:#5AB1EC; --c3:#A88CFF; --ok:#3CC2A5; --bad:#F07B7B; --hl:rgba(109,141,242,.14); --hl2:rgba(90,177,236,.12);
+  --accent:#6D8DF2; --accent2:#5AB1EC; --navy:#0B1226; --navy2:#1D2A4A; --orange:#E3B35C; --gold:#E3B35C;
+  --royal:#6D8DF2; --royal-escuro:#8AA4F6; --royal-claro:#22325C; --celeste:#5AB1EC; --celeste-claro:#18324F;
   --sh1:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); --sh2:0 2px 6px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.35); color-scheme:dark}
 
 body{background-color:var(--paper);font-family:var(--f-body);
@@ -399,3 +403,80 @@ body.fdb-side-on .fdb-side{transform:none}
 .lcard.jogo .qi{font-size:1.6rem}
 .lcard .lpb{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}.lcard .lpb i{display:block;height:100%;background:linear-gradient(90deg,var(--c2),var(--c1))}
 body.fdb-mat .fdb-peek{display:none!important}
+
+
+/* =====================================================================
+   v3 · estética Rostag: títulos e cabeçalhos centralizados, texto corrido à esquerda
+   ===================================================================== */
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:32px 32px,32px 32px!important}
+.view h2,main h2,.view>.eyebrow,main>.eyebrow,.view .lede,.sobre h1,.hero h1,.hero p,.modh,.titulo-pagina{text-align:center}
+.view .lede{margin-left:auto;margin-right:auto}
+main h3,.view h3,.sech h3{padding-left:0!important;text-align:center;padding-bottom:10px}
+main h3::before,.view h3::before,.sech h3::before{left:50%!important;right:auto!important;top:auto!important;bottom:0!important;width:44px!important;height:3px!important;transform:translateX(-50%);background:var(--c1)!important}
+.view h2,main h2{position:relative;padding-bottom:12px}
+.view h2::after,main h2::after{content:"";position:absolute;left:50%;bottom:0;width:min(220px,40%);height:1.5px;transform:translateX(-50%);background:var(--ink);opacity:.55}
+.sech{flex-direction:column;align-items:center;text-align:center}
+.eyebrow{display:block}
+.view h4,.cards h4{text-align:center}
+.fx .tag{left:50%!important;transform:translateX(-50%)}
+.fx .eq{text-align:center}
+.aula>.k,.ofi>.k{display:block;text-align:center}
+.btns,.hero .btns{justify-content:center}
+/* cartões no estilo Rostag: borda superior royal */
+.hcard,.lcard,.pcard,.qcard,.sobre{border-top:3px solid var(--royal)!important}
+.stop{text-align:center}
+/* cabeçalhos claros como no Rostag */
+header:not(.phead):not(.top){--ink:#14254A;--ink2:#5B6B86;--sheet:#FFFFFF;--line:#E1E8F2;background:rgba(255,255,255,.94)!important;color:#14254A;box-shadow:0 1px 0 #E1E8F2,0 6px 20px rgba(20,37,74,.06)!important;backdrop-filter:blur(8px)}
+header:not(.phead):not(.top)::after{background:linear-gradient(90deg,transparent 0 41%,var(--gold) 41% 59%,transparent 59%)!important;height:2px;bottom:-2px}
+header .brand a{color:#14254A}
+header .brand a[href="#inicio"] svg,header .brand .logo svg{background:var(--royal);color:#fff}
+header .prog{color:#5B6B86}
+header .bar{background:#E8EEFB}
+header .bar i{background:var(--royal)}
+header nav a{color:#5B6B86}
+header nav a:hover{color:#14254A;background:#F0F5FC}
+header nav a.on{background:#E8EEFB!important;color:#2453C7!important;border-radius:999px}
+header nav a.on::after{display:none}
+header .ak-navbtn{color:#2453C7!important;border-color:#C9D6EA!important}
+header .xpchip{background:#F0F5FC!important;color:#14254A!important;border-color:#E1E8F2!important}
+.fdb-tog{border-color:#C9D6EA;color:#14254A}
+:root[data-theme="dark"] header:not(.phead):not(.top){--ink:#E6ECF8;--ink2:#A7B3CC;--sheet:#16203A;--line:#26365C;background:rgba(22,32,58,.94)!important;color:#E6ECF8;box-shadow:0 1px 0 #26365C!important}
+:root[data-theme="dark"] header .brand a,:root[data-theme="dark"] header nav a:hover,:root[data-theme="dark"] .fdb-tog{color:#E6ECF8}
+:root[data-theme="dark"] header nav a{color:#A7B3CC}
+:root[data-theme="dark"] header nav a:hover{background:#1D2A4A}
+:root[data-theme="dark"] header nav a.on{background:#22325C!important;color:#8AA4F6!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header:not(.phead):not(.top){--ink:#E6ECF8;--ink2:#A7B3CC;--sheet:#16203A;--line:#26365C;background:rgba(22,32,58,.94)!important;color:#E6ECF8}
+ :root:not([data-theme="light"]) header .brand a,:root:not([data-theme="light"]) .fdb-tog{color:#E6ECF8}:root:not([data-theme="light"]) header nav a{color:#A7B3CC}:root:not([data-theme="light"]) header nav a.on{background:#22325C!important;color:#8AA4F6!important}}
+button,.btn{background:var(--royal);border-color:var(--royal)}
+.seg button.on{background:var(--royal);border-color:var(--royal)}
+/* hub e oficinas: cabeçalho claro, texto marinho, aba ativa em pílula royal */
+.topbar,.fdb-hh{background:rgba(255,255,255,.95)!important;color:#14254A!important;box-shadow:0 1px 0 #E1E8F2,0 6px 20px rgba(20,37,74,.06)!important;backdrop-filter:blur(8px)}
+.fdb-hh::after{background:linear-gradient(90deg,transparent 0 44%,var(--gold) 44% 56%,transparent 56%)!important;height:2px;bottom:-2px}
+.hlogo .lt,.fdb-lt{color:#5B6B86!important}.hlogo .lt b,.fdb-lt b{color:#14254A!important}.fdb-lt b em{color:var(--royal)!important}
+.hnav{border-left-color:#E1E8F2!important}
+.hnav a{color:#5B6B86!important}.hnav a:hover{color:#14254A!important;background:#F0F5FC!important}
+.hnav a.on{color:#2453C7!important;background:#E8EEFB!important;border-radius:999px}.hnav a.on::after{display:none}
+.uav{background:#E8EEFB!important;color:#2453C7!important}
+header.ofh{--strong:#14254A;--muted:#5B6B86;--text:#14254A;--surface:#FFFFFF;--surface2:#F0F5FC;--border:#E1E8F2;--tag-bg:#F0F5FC}
+.fdb-lnav .lt{color:#14254A}
+.fdb-lnav .lgo{background:var(--royal)}
+.fdb-lnav .lp{color:#14254A;border-color:#C9D6EA}.fdb-lnav .lp:hover{background:#F0F5FC}
+.fdb-lnav .lm{color:var(--gold)}
+.fdb-lnav .la{color:#5B6B86}.fdb-lnav .la:hover{color:#14254A;background:#F0F5FC}
+.fdb-lnav .la.ok{color:#14A38B}
+.fdb-lnav .la.on{color:#2453C7;background:#E8EEFB}
+.fdb-side .sl.on{background:#E8EEFB;color:#2453C7}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .fdb-hh{background:rgba(22,32,58,.95)!important;color:#E6ECF8!important;box-shadow:0 1px 0 #26365C!important}
+:root[data-theme="dark"] .hlogo .lt b,:root[data-theme="dark"] .fdb-lt b,:root[data-theme="dark"] .fdb-lnav .lt,:root[data-theme="dark"] .fdb-lnav .lp{color:#E6ECF8!important}
+:root[data-theme="dark"] .hnav a,:root[data-theme="dark"] .fdb-lnav .la{color:#A7B3CC!important}
+:root[data-theme="dark"] .hnav a.on,:root[data-theme="dark"] .fdb-lnav .la.on{color:#8AA4F6!important;background:#22325C!important}
+:root[data-theme="dark"] header.ofh{--strong:#E6ECF8;--muted:#A7B3CC;--text:#E6ECF8;--surface:#16203A;--surface2:#1D2A4A;--border:#26365C;--tag-bg:#1D2A4A}
+/* topo do hub centralizado, como a saudação do Rostag */
+header.top.hhero .tt{text-align:center;display:flex;flex-direction:column;align-items:center}
+header.top.hhero .tt p{margin-left:auto;margin-right:auto}
+header.top.hhero .hcta{justify-content:center;display:flex}
+header.top h1 span{color:var(--royal)}
+.btnh{background:var(--royal)!important}
+.qi,.stop .n,.fdb-feat i,.aulist .an,.autor .av,.qitem summary .qn{background:var(--royal)!important}
+.hlogo .lg,.fdb-logo{background:var(--royal)!important;border-color:var(--royal)!important;color:#fff!important}
+.fdb-hh .hlogo .lg{box-shadow:0 0 0 3px #E8EEFB}

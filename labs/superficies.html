@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;700&amp;display=swap">
 <link rel="icon" type="image/png" href="../icons/logo-favicon-64.png">
-<link rel="stylesheet" href="../css/fdb-v2.css">
+<link rel="stylesheet" href="../css/fdb-v2.css?v=3">
 <script src="../js/tema.js?v=1"></script>
 <link rel="stylesheet" href="../css/lab.css">
 <style>
@@ -25,7 +25,7 @@
 .coefs button{border:0;background:transparent;color:var(--bad);font-size:1.1rem;cursor:pointer}
 .crit{width:100%;border-collapse:collapse;font-size:.84rem}.crit td,.crit th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
 .crit th{font:700 .68rem var(--f-mono);text-transform:uppercase;color:var(--ink2)}
-.tp{font-weight:800}.tp.max{color:#C73A2C}.tp.min{color:#1E62C9}.tp.sel{color:#6447BE}
+.tp{font-weight:800}.tp.max{color:#C73A2C}.tp.min{color:#2453C7}.tp.sel{color:#6447BE}
 .rec{display:flex;flex-wrap:wrap;gap:6px}.rec button{font:700 .8rem var(--f-body);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
 </style>
 </head>
@@ -92,15 +92,15 @@ function formula(){ const ks=Object.keys(C); if(!ks.length) return 'f(x, y) = 0'
 const T3=tela($('c3'),1), TM=tela($('cm'),1);
 let grid=null, zmin=0, zmax=1;
 function amostra(){ grid=[]; zmin=Infinity; zmax=-Infinity; for(let i=0;i<=N;i++){ grid[i]=[]; for(let j=0;j<=N;j++){ const x=-R+2*R*i/N, y=-R+2*R*j/N, z=f(x,y); grid[i][j]=z; if(z<zmin)zmin=z; if(z>zmax)zmax=z } } if(zmax-zmin<1e-6){ zmax=zmin+1 } }
-const cor=t=>{ t=Math.max(0,Math.min(1,t)); const a=[30,98,201], m=[201,215,236], b=[242,107,29]; const c=t<.5?a.map((v,i)=>v+(m[i]-v)*t*2):m.map((v,i)=>v+(b[i]-v)*(t-.5)*2); return 'rgb('+c.map(Math.round)+')' };
+const cor=t=>{ t=Math.max(0,Math.min(1,t)); const a=[30,98,201], m=[201,215,236], b=[183,121,31]; const c=t<.5?a.map((v,i)=>v+(m[i]-v)*t*2):m.map((v,i)=>v+(b[i]-v)*(t-.5)*2); return 'rgb('+c.map(Math.round)+')' };
 function proj(x,y,z,W,H){ const zs=(z-(zmin+zmax)/2)/(zmax-zmin)*2.2; const cy=Math.cos(rot.yaw), sy=Math.sin(rot.yaw); let X=x*cy-y*sy, Y=x*sy+y*cy; const cp=Math.cos(rot.pitch), sp=Math.sin(rot.pitch);
   const Y2=Y*cp-zs*sp*1.4, Z=Y*sp+zs*cp; const s=W/(2*R*1.55); return [W/2+X*s, H/2+Y2*s*.9, Z] }
 function draw3(){ const {W,H}=T3.fit(), x=T3.x; x.clearRect(0,0,W,H); const Q=[];
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){ const xs=[-R+2*R*i/N,-R+2*R*(i+1)/N], ys=[-R+2*R*j/N,-R+2*R*(j+1)/N]; const z4=[grid[i][j],grid[i+1][j],grid[i+1][j+1],grid[i][j+1]];
     const p=[proj(xs[0],ys[0],z4[0],W,H),proj(xs[1],ys[0],z4[1],W,H),proj(xs[1],ys[1],z4[2],W,H),proj(xs[0],ys[1],z4[3],W,H)]; Q.push({p,d:(p[0][2]+p[2][2])/2,z:(z4[0]+z4[2])/2}) }
-  Q.sort((a,b)=>b.d-a.d); const ln=css('--navy')||'#0E1F38';
+  Q.sort((a,b)=>b.d-a.d); const ln=css('--navy')||'#14254A';
   for(const q of Q){ x.beginPath(); q.p.forEach((pt,k)=>k?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1])); x.closePath(); x.fillStyle=cor((q.z-zmin)/(zmax-zmin)); x.fill(); x.strokeStyle='rgba(14,31,56,.25)'; x.lineWidth=.6; x.stroke() }
-  crits.forEach(c=>{ const p=proj(c.x,c.y,c.z,W,H); x.fillStyle=c.t==='max'?'#C73A2C':c.t==='min'?'#1E62C9':'#6447BE'; x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.arc(p[0],p[1],6,0,7); x.fill(); x.stroke() });
+  crits.forEach(c=>{ const p=proj(c.x,c.y,c.z,W,H); x.fillStyle=c.t==='max'?'#C73A2C':c.t==='min'?'#2453C7':'#6447BE'; x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.arc(p[0],p[1],6,0,7); x.fill(); x.stroke() });
   if(bola){ const p=proj(bola.x,bola.y,f(bola.x,bola.y),W,H); x.strokeStyle='#22884A'; x.lineWidth=2.5; x.beginPath(); bola.rastro.forEach((r,k)=>{ const q=proj(r[0],r[1],f(r[0],r[1]),W,H); k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]) }); x.stroke();
     x.fillStyle='#22884A'; x.beginPath(); x.arc(p[0],p[1],8,0,7); x.fill(); x.strokeStyle='#fff'; x.stroke() } }
 /* ---------- mapa de contorno ---------- */
@@ -116,7 +116,7 @@ function drawMap(){ const {W,H}=TM.fit(), x=TM.x; const d=Math.min(2,devicePixel
   x.strokeStyle='rgba(255,255,255,.6)'; x.lineWidth=1; x.beginPath(); x.moveTo(W/2,0); x.lineTo(W/2,H); x.moveTo(0,H/2); x.lineTo(W,H/2); x.stroke();
   if($('tgG').checked){ let gm=0; const pts=[]; for(let i=1;i<10;i++)for(let j=1;j<10;j++){ const X=-R+i*2*R/10, Y=-R+j*2*R/10, gx=fx(X,Y), gy=fy(X,Y); pts.push([X,Y,gx,gy]); gm=Math.max(gm,Math.hypot(gx,gy)) }
     pts.forEach(([X,Y,gx,gy])=>{ const m=Math.hypot(gx,gy); if(m<1e-6||!gm) return; const L=8+m/gm*16, [a,b]=tp(X,Y); seta(x,a,b,a+gx/m*L,b-gy/m*L,'rgba(14,31,56,.75)',1.6) }) }
-  crits.forEach(c=>{ const [a,b]=tp(c.x,c.y); x.fillStyle=c.t==='max'?'#C73A2C':c.t==='min'?'#1E62C9':'#6447BE'; x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.arc(a,b,6,0,7); x.fill(); x.stroke() });
+  crits.forEach(c=>{ const [a,b]=tp(c.x,c.y); x.fillStyle=c.t==='max'?'#C73A2C':c.t==='min'?'#2453C7':'#6447BE'; x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.arc(a,b,6,0,7); x.fill(); x.stroke() });
   if(bola){ x.strokeStyle='#22884A'; x.lineWidth=2.5; x.beginPath(); bola.rastro.forEach((r,k)=>{ const [a,b]=tp(r[0],r[1]); k?x.lineTo(a,b):x.moveTo(a,b) }); x.stroke(); const [a,b]=tp(bola.x,bola.y); x.fillStyle='#22884A'; x.beginPath(); x.arc(a,b,7,0,7); x.fill(); x.strokeStyle='#fff'; x.stroke() } }
 function tudo(){ amostra(); crits=criticos(); mapImg=null; draw3(); drawMap(); painel() }
 /* ---------- análise, desafios e álbum ---------- */

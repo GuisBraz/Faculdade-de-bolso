@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;700&amp;display=swap">
 <link rel="icon" type="image/png" href="../icons/logo-favicon-64.png">
-<link rel="stylesheet" href="../css/fdb-v2.css">
+<link rel="stylesheet" href="../css/fdb-v2.css?v=3">
 <script src="../js/tema.js?v=1"></script>
 <link rel="stylesheet" href="../css/lab.css">
 <style>
@@ -57,7 +57,7 @@
 <script>
 'use strict';
 const {$,nf,RM,css,tela,progresso,toast,confete,seta}=LAB;
-const g=9.8, COR={P:'#C73A2C',N:'#1E62C9',T:'#6447BE',fat:'#F26B1D',F:'#22884A',Fel:'#0E8A8C'};
+const g=9.8, COR={P:'#C73A2C',N:'#2453C7',T:'#6447BE',fat:'#B7791F',F:'#22884A',Fel:'#0E8A8C'};
 const ALB=[['parado','🧱','Bloco parado na rampa'],['desliza','🛝','Bloco deslizando'],['atwEq','⚖️','Atwood em equilíbrio'],['atwAc','🏗️','Atwood acelerando'],['mola','🌀','Mola oscilando'],['pend','🕰️','Pêndulo'],['preso','🪢','Puxão que não move'],['arrasta','🚀','Puxão que arrasta']];
 const MIS=[
  ['m1','rampa','Segure o bloco parado numa rampa de pelo menos 25°','Dica: o atrito estático segura enquanto tg θ ≤ μ.',(p,s)=>s.parado&&p.th>=25],
@@ -107,7 +107,7 @@ const CENAS={
     x.beginPath(); x.moveTo(cx,24); x.lineTo(cx,py); x.stroke(); x.fillStyle=css('--paper'); x.beginPath(); x.arc(cx,py,r,0,7); x.fill(); x.stroke(); x.beginPath(); x.arc(cx,py,5,0,7); x.fillStyle=css('--ink2'); x.fill();
     const y1=py+1.6*sc+s.y*sc, y2=py+1.6*sc-s.y*sc; x.lineWidth=2; x.strokeStyle=css('--ink'); x.beginPath(); x.moveTo(cx-r,py); x.lineTo(cx-r,y1); x.moveTo(cx+r,py); x.lineTo(cx+r,y2); x.stroke();
     x.fillStyle=css('--line'); x.fillRect(0,H-30,W,30);
-    const box=(bx,by,m,lab)=>{ const b=24+Math.cbrt(m)*12; x.fillStyle=lab==='1'?'#1E62C9':'#C73A2C'; x.fillRect(bx-b/2,by,b,b); x.fillStyle='#fff'; x.font='700 12px Inter,sans-serif'; x.textAlign='center'; x.fillText(nf(m)+' kg',bx,by+b/2+4); return by+b/2 };
+    const box=(bx,by,m,lab)=>{ const b=24+Math.cbrt(m)*12; x.fillStyle=lab==='1'?'#2453C7':'#C73A2C'; x.fillRect(bx-b/2,by,b,b); x.fillStyle='#fff'; x.font='700 12px Inter,sans-serif'; x.textAlign='center'; x.fillText(nf(m)+' kg',bx,by+b/2+4); return by+b/2 };
     const c1=box(cx-r,y1,p.m1,'1'), c2=box(cx+r,y2,p.m2,'2'); const T=2*p.m1*p.m2*g/(p.m1+p.m2);
     desenhaForcas(x,cx-r-46,c1,[['P',p.m1*g,0,1],['T',T,0,-1]],o,0,Math.max(p.m1,p.m2)*g); desenhaForcas(x,cx+r+46,c2,[['P',p.m2*g,0,1],['T',T,0,-1]],o,0,Math.max(p.m1,p.m2)*g) } },
  mola:{nome:'Massa-mola',ic:'🌀',par:[['m','Massa',.2,5,.1,1,'kg'],['k','Constante da mola k',5,200,1,40,'N/m'],['A','Esticada inicial',.05,.5,.01,.3,'m']],
@@ -126,7 +126,7 @@ const CENAS={
     x.fillStyle='#8A6A4A'; x.fillRect(bx-b/2,fy-b/2,b,b); x.fillStyle='#fff'; x.fillText(nf(p.m)+' kg',bx,fy+4);
     desenhaForcas(x,bx,fy,[['Fel',p.k*Math.abs(xx),-Math.sign(xx)||0,0]],o,0,Math.max(p.k*p.A,1));
     const U=.5*p.k*xx*xx, E=.5*p.k*p.A*p.A, K=Math.max(0,E-U), bw=24, bh=90, gx=W-110, gy=40;
-    [['K',K,'#22884A'],['U',U,'#1E62C9']].forEach(([n,v,c],i)=>{ x.fillStyle=css('--paper'); x.fillRect(gx+i*40,gy,bw,bh); x.fillStyle=c; const h=E?v/E*bh:0; x.fillRect(gx+i*40,gy+bh-h,bw,h); x.fillStyle=css('--ink'); x.fillText(n,gx+i*40+bw/2,gy+bh+16) });
+    [['K',K,'#22884A'],['U',U,'#2453C7']].forEach(([n,v,c],i)=>{ x.fillStyle=css('--paper'); x.fillRect(gx+i*40,gy,bw,bh); x.fillStyle=c; const h=E?v/E*bh:0; x.fillRect(gx+i*40,gy+bh-h,bw,h); x.fillStyle=css('--ink'); x.fillText(n,gx+i*40+bw/2,gy+bh+16) });
     if(s.hist&&s.hist.length>1){ x.strokeStyle=css('--c1'); x.lineWidth=2; x.beginPath(); s.hist.forEach((h,i)=>{ const px=40+i*(W-80)/260, py=H-38-h/p.A*22; i?x.lineTo(px,py):x.moveTo(px,py) }); x.stroke(); x.fillStyle=css('--ink2'); x.textAlign='left'; x.fillText('x(t)',40,H-66) } } },
  puxa:{nome:'Bloco puxado',ic:'🪢',par:[['m','Massa',1,30,.5,10,'kg'],['F','Força F',0,200,1,40,'N'],['al','Ângulo α da força',-30,80,1,20,'°'],['mu','Atrito μ (estático)',0,1,.01,.4,'']],
   ini(p,s){ s.x=0; s.v=0; s.t=0; s.rodou=false; s.parado=false; s.N=p.m*g-p.F*Math.sin(p.al*Math.PI/180) },

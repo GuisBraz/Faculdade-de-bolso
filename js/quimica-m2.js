@@ -79,7 +79,7 @@ function geoW(){ const P=g('m2GeoP'), cv=g('m2Geo'), O=g('m2GeoO'); if(!P||!cv) 
     const centro=()=>{ const R=(RAIO[M.c]||.36)*k; const gr=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R); gr.addColorStop(0,'#fff'); gr.addColorStop(.25,CORA[M.c]||'#888'); gr.addColorStop(1,'#111');
       ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='700 '+Math.round(R*.7)+'px Inter,system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(M.c,cx,cy+1) };
     let feito=false;
-    if(arr){ const n=L.length+E.length; ctx.save(); ctx.strokeStyle=css('--c2')||'#1E62C9'; ctx.setLineDash([4,4]); ctx.globalAlpha=.55; ctx.lineWidth=1.2;
+    if(arr){ const n=L.length+E.length; ctx.save(); ctx.strokeStyle=css('--c2')||'#2453C7'; ctx.setLineDash([4,4]); ctx.globalAlpha=.55; ctx.lineWidth=1.2;
       const all=[...L,...E].map(pr); if(n===4){ for(let i=0;i<4;i++) for(let j=i+1;j<4;j++){ ctx.beginPath(); ctx.moveTo(all[i][0],all[i][1]); ctx.lineTo(all[j][0],all[j][1]); ctx.stroke() } }
       else if(n>2){ for(let i=0;i<all.length;i++) for(let j=i+1;j<all.length;j++){ const a=[...L,...E][i], b=[...L,...E][j], dp=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; if(dp>-.9&&dp<.6){ ctx.beginPath(); ctx.moveTo(all[i][0],all[i][1]); ctx.lineTo(all[j][0],all[j][1]); ctx.stroke() } } }
       ctx.restore() }

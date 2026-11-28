@@ -21,7 +21,7 @@ function progresso(chave,total){ let P={album:{},mis:{}}; try{ P=Object.assign(P
 let tt=0; function toast(m){ let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t) }
   t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2600) }
 function confete(){ if(RM) return; const c=document.createElement('canvas'); c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70'; document.body.appendChild(c);
-  const x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight; const cores=['#F26B1D','#1E62C9','#22884A','#FFD27A','#6447BE'];
+  const x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight; const cores=['#B7791F','#2453C7','#22884A','#FFD27A','#6447BE'];
   const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,s:4+Math.random()*5,c:cores[Math.random()*5|0],r:Math.random()*6}));
   let n=0; const f=()=>{ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=.2; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); x.restore() });
     if(++n<110) requestAnimationFrame(f); else c.remove() }; f() }

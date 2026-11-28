@@ -269,6 +269,17 @@ body{font-size:1rem}
 .qitem .enun .k{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c2);font-weight:700;margin-bottom:4px}
 .qitem h5.item{font-weight:600;line-height:1.45;max-width:90ch}
 
+/* revisão da prova 3 (v2: guia) */
+.rv3-tl{position:relative;margin:18px 0;padding-left:0}
+.rv3-et{position:relative;border:1px solid var(--line);border-top:3px solid var(--royal,#2453C7);border-radius:12px;background:var(--sheet);box-shadow:var(--sh1);padding:14px 18px;margin:0 0 26px}
+.rv3-et+.rv3-et::before{content:"";position:absolute;left:50%;top:-27px;height:24px;border-left:2px dashed var(--royal,#2453C7);opacity:.5}
+.rv3-et>.rv3-tag{display:table;margin:0 auto 4px}
+.rv3-rot{border:1.5px dashed color-mix(in srgb,var(--royal,#2453C7) 40%,transparent);border-radius:12px;padding:6px 14px;margin:10px 0;background:color-mix(in srgb,var(--royal,#2453C7) 4%,transparent)}
+.rv3-rot p{margin:8px 0}
+.rv3-erro{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);padding:9px 14px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.6}
+.rv3-check li{margin:6px 0}
+.mt{display:inline-grid;grid-template-columns:auto auto;gap:0 .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:5px;padding:0 .4em;line-height:1.25;font-size:.92em;text-align:center;margin:2px 0}
+.mt i{font-style:normal}
 /* revisão da prova 3 */
 .rv3-dica,.rv3-prova{border-left:4px solid var(--c2);background:var(--sheet);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;line-height:1.6}
 .rv3-prova{border-left-color:var(--ok)}
@@ -276,7 +287,7 @@ body{font-size:1rem}
 .rv3-ideia>.n{width:30px;height:30px;border-radius:50%;border:2px solid var(--c1);color:var(--c1);display:grid;place-items:center;font-weight:700}
 .rv3-ideia p{margin:4px 0 0;line-height:1.65}
 .rv3-ativ{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:26px 0}
-.rv3-tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--sheet);background:var(--c1);padding:3px 8px;border-radius:4px;margin-bottom:6px}
+.rv3-tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--sheet);background:var(--royal,#2453C7);padding:3px 10px;border-radius:999px;margin-bottom:6px}
 .rv3-prox{border-style:dashed;color:var(--ink2)}
 /* subespaços */
 .mxl{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle;max-width:100%}
@@ -310,7 +321,7 @@ body{font-size:1rem}
 .pq p{margin:6px 0;font-size:.95rem}.pq ol.recipe{margin:8px 0}
 h4.sub{font-size:1.05rem;margin:22px 0 6px}
 </style>
-<link rel="stylesheet" href="../../css/fdb-v2.css">
+<link rel="stylesheet" href="../../css/fdb-v2.css?v=3">
 <script src="../../js/tema.js?v=1"></script>
 <script src="../../dados/aulas.js"></script>
 <script src="../../js/fdb-ui.js" defer></script>
@@ -1516,69 +1527,245 @@ h4.sub{font-size:1.05rem;margin:22px 0 6px}
 
 <!-- ============ LISTA ============ -->
 <section class="view read" id="v-lista" hidden>
-  <div class="eyebrow">Lista · Retas e Planos</div>
-  <h2>A lista da professora, resolvida</h2>
+  <div class="eyebrow">Listas da professora · resolvidas</div>
+  <h2>As listas da professora, resolvidas</h2>
   <p class="lede">Tente cada questão sozinho primeiro. Depois revele <b>um passo de cada vez</b>: assim você descobre exatamente onde travou. A etiqueta azul diz qual módulo revisar.</p>
+  <h3 id="lista4">Lista · Retas e Planos (prova 2)</h3>
   <div id="listaBox"></div>
+
+  <h3 id="lista6">Lista · Subespaços, base e dimensão (prova 3)</h3>
+  <p>As 10 questões da lista da professora, totalmente resolvidas. Em cada uma: o enunciado completo, a resolução passo a passo com o porquê de cada passo e o botão <b>"Ver no quadro"</b>. Para entender <i>como pensar</i> em cada tipo de questão antes de olhar a resposta, use a aba <a href="#revp3">Revisão da P3</a>.</p>
+  <div class="ex" data-ex data-q="L6-1"><div class="q">Questão 1 · base de ℝ³: Mostre que {(1, 1, 1), (−1, 1, 0), (1, 0, −1)} é uma base para o espaço vetorial ℝ³.</div>
+    <ol><li><b>O que pede:</b> provar que os 3 vetores formam uma base do ℝ³. Base = LI + gera. Como o ℝ³ tem dimensão 3 e são exatamente 3 vetores, basta provar que são <b>LI</b>: gerar vem de graça.</li><li><b>Montar o teste de LI:</b> a(1, 1, 1) + b(−1, 1, 0) + c(1, 0, −1) = (0, 0, 0). A pergunta é: existe um jeito de misturar e dar zero sem ser tudo zero?</li><li><b>Uma equação por posição:</b> 1ª posição: a − b + c = 0. 2ª posição: a + b = 0. 3ª posição: a − c = 0.</li><li><b>Resolver:</b> da 2ª, b = −a. Da 3ª, c = a. Na 1ª: a − (−a) + a = 0 → 3a = 0 → a = 0. Então b = 0 e c = 0.</li><li><b>Ler o resultado:</b> as contas <b>obrigaram</b> a = b = c = 0 (única solução) → os vetores são LI. Conferência: det = −3 ≠ 0.</li><li><b>Concluir:</b> 3 vetores LI no ℝ³ (dimensão 3) geram o ℝ³ → formam uma base.</li></ol>
+    <div class="ans">LI (única solução a = b = c = 0) + 3 vetores no ℝ³ → é base de ℝ³</div></div>
+  <div class="ex" data-ex data-q="L6-2a"><div class="q">Questão 2a · base e dimensão do espaço solução: Ache a dimensão e uma base para o espaço solução do sistema homogêneo { x + y + z + w − t = 0 ; x − y − z + 2w − t = 0 }.</div>
+    <ol><li><b>Contar:</b> 5 letras (x, y, z, w, t) → sala ℝ⁵. 2 equações → 2 presas → 5 − 2 = <b>3 livres</b>. Previsão: dimensão 3.</li><li><b>Prender t</b> pela 1ª equação: t = x + y + z + w.</li><li><b>Substituir na 2ª:</b> x − y − z + 2w − (x + y + z + w) = 0 → x − x − y − y − z − z + 2w − w = 0 → −2y − 2z + w = 0 → <b>w = 2y + 2z</b>.</li><li><b>Presas só com livres</b> (livres: x, y, z): t = x + y + z + (2y + 2z) = <b>x + 3y + 3z</b>.</li><li><b>Molde na ordem (x, y, z, w, t):</b> (x, y, z, 2y + 2z, x + 3y + 3z).</li><li><b>Separar por livre</b> (x = 1 e o resto 0 dá a seta do x, e assim por diante): x·(1, 0, 0, 0, 1) + y·(0, 1, 0, 2, 3) + z·(0, 0, 1, 2, 3).</li><li><b>Conferir</b> cada seta nas 2 equações: todas dão 0. As setas já são LI (cada uma tem seu "1" nas 3 primeiras posições onde as outras têm 0).</li><li><b>Outra base também vale:</b> escolhendo x, y, w como livres sai {(1, 0, 0, 0, 1), (0, 1, −1, 0, 0), (0, 0, 1, 2, 3)} (já sem fração). O gabarito usa outra. Bases mudam; a dimensão (3) não.</li></ol>
+    <div class="ans">Base {(1, 0, 0, 0, 1), (0, 1, 0, 2, 3), (0, 0, 1, 2, 3)} · dim = 3</div></div>
+  <div class="ex" data-ex data-q="L6-2b"><div class="q">Questão 2b · base e dimensão do espaço solução: Ache a dimensão e uma base para o espaço solução do sistema homogêneo { 4x + 3y − z + t = 0 ; x − y + 2z − t = 0 }.</div>
+    <ol><li><b>Contar:</b> 4 letras → ℝ⁴. 2 equações → 4 − 2 = <b>2 livres</b>. Previsão: dimensão 2.</li><li><b>Isolar:</b> da 1ª, z = 4x + 3y + t. Da 2ª, t = x − y + 2z. Presas z e t; livres x e y.</li><li><b>Substituir z em t:</b> t = x − y + 2(4x + 3y + t) = 9x + 5y + 2t → −t = 9x + 5y → <b>t = −9x − 5y</b>.</li><li><b>Achar z só com livres:</b> z = 4x + 3y + (−9x − 5y) = <b>−5x − 2y</b>.</li><li><b>Molde (x, y, z, t):</b> (x, y, −5x − 2y, −9x − 5y).</li><li><b>Separar por livre:</b> x·(1, 0, −5, −9) + y·(0, 1, −2, −5). Cada seta tem 4 números (é ℝ⁴).</li><li><b>Conferir:</b> (1, 0, −5, −9): 4 + 5 − 9 = 0 ✓ e 1 − 10 + 9 = 0 ✓. (0, 1, −2, −5): 3 + 2 − 5 = 0 ✓ e −1 − 4 + 5 = 0 ✓.</li><li><b>Atenção ao gabarito:</b> a lista traz (0, 1, −2, 5), mas com +5 a 1ª equação dá 3 + 2 + 5 = 10 ≠ 0. O correto é −5 (erro de digitação na lista).</li></ol>
+    <div class="ans">Base {(1, 0, −5, −9), (0, 1, −2, −5)} · dim = 2</div></div>
+  <div class="ex" data-ex data-q="L6-3"><div class="q">Questão 3 · coordenadas em P₃: Encontre as coordenadas de p(t) = t³ − 5t² + 3t − 2 na base {1, 1 + t, 1 − t, 1 − t − t² − t³} de P₃, polinômios de grau ≤ 3.</div>
+    <ol><li><b>Polinômio vira vetor:</b> cada potência é uma "gaveta" (número, t, t², t³). p = −2 + 3t − 5t² + 1t³ → (−2, 3, −5, 1).</li><li><b>As peças da "base":</b> p₁ = 1 → (1, 0, 0, 0); p₂ = 1 + t → (1, 1, 0, 0); p₃ = 1 − t → (1, −1, 0, 0); p₄ = 1 − t − t² − t³ → (1, −1, −1, −1). Cuidado: cada gaveta guarda só um número, com o sinal.</li><li><b>Coordenadas = pesos:</b> procurar a, b, c, d com a·p₁ + b·p₂ + c·p₃ + d·p₄ = p.</li><li><b>Uma equação por posição:</b> a + b + c + d = −2; b − c − d = 3; −d = −5; −d = 1.</li><li><b>Contradição:</b> a 3ª dá d = 5 e a 4ª dá d = −1. O d não pode valer os dois → o sistema <b>não tem solução</b>.</li><li><b>Por quê:</b> p₂ + p₃ = (1 + t) + (1 − t) = 2 = 2·p₁. Um polinômio é mistura dos outros → o conjunto é <b>LD</b> e não é base. Além disso, só o p₄ tem t² e t³, sempre iguais (−1 e −1); o p precisa de −5 e 1, diferentes: impossível.</li></ol>
+    <div class="ans">O conjunto é LD → não é base de P₃, e p(t) não possui coordenadas nele</div></div>
+  <div class="ex" data-ex data-q="L6-4a"><div class="q">Questão 4a · combinação linear: Sejam u = (2, −3, 2) e v = (−1, 2, 4) em ℝ³. Escreva o vetor w = (7, −11, 2) como combinação linear de u e v.</div>
+    <ol><li><b>O que pede:</b> achar os pesos x e y tais que x·u + y·v = w ("quanto de u mais quanto de v dá w").</li><li><b>Montar:</b> x(2, −3, 2) + y(−1, 2, 4) = (7, −11, 2).</li><li><b>Uma equação por posição:</b> 2x − y = 7; −3x + 2y = −11; 2x + 4y = 2.</li><li><b>Resolver com duas:</b> da 1ª, y = 2x − 7. Na 3ª: 2x + 4(2x − 7) = 2 → 2x + 8x − 28 = 2 → 10x = 30 → <b>x = 3</b>. Então y = 6 − 7 = <b>−1</b>. Cuidado: 4·(−7) = −28 (o sinal vem junto).</li><li><b>Conferir nas três:</b> 6 + 1 = 7 ✓; −9 − 2 = −11 ✓; 6 − 4 = 2 ✓.</li></ol>
+    <div class="ans">w = 3u − v</div></div>
+  <div class="ex" data-ex data-q="L6-4b"><div class="q">Questão 4b · para que k é combinação linear: Para que valor de k o vetor (−8, 14, k) é combinação linear de u = (2, −3, 2) e v = (−1, 2, 4)?</div>
+    <ol><li><b>Montar:</b> x(2, −3, 2) + y(−1, 2, 4) = (−8, 14, k) → 2x − y = −8; −3x + 2y = 14; 2x + 4y = k.</li><li><b>As duas primeiras não têm k:</b> use-as para achar x e y. Da 1ª, y = 2x + 8. Na 2ª: −3x + 2(2x + 8) = 14 → x + 16 = 14 → <b>x = −2</b>, y = <b>4</b>.</li><li><b>A terceira dá o k:</b> k = 2(−2) + 4(4) = −4 + 16 = <b>12</b>.</li><li><b>Leitura:</b> só com k = 12 o ponto fica na "folha" de u e v; com outro k ele sai dela.</li></ol>
+    <div class="ans">k = 12</div></div>
+  <div class="ex" data-ex data-q="L6-4c"><div class="q">Questão 4c · condição entre a, b e c: Determine uma condição entre a, b e c para que o vetor (a, b, c) seja combinação linear de u = (2, −3, 2) e v = (−1, 2, 4).</div>
+    <ol><li><b>Montar:</b> 2x − y = a; −3x + 2y = b; 2x + 4y = c. É o item b com letras no lugar dos números.</li><li><b>x e y com as duas primeiras:</b> y = 2x − a. Na 2ª: −3x + 2(2x − a) = b → x − 2a = b → <b>x = b + 2a</b>. Então y = 2(b + 2a) − a = <b>2b + 3a</b>.</li><li><b>Usar a terceira</b> (a que tem o c): 2(b + 2a) + 4(2b + 3a) = c → 2b + 4a + 8b + 12a = c → <b>c = 16a + 10b</b>.</li><li><b>Conferir com o item b:</b> a = −8, b = 14 → 16(−8) + 10(14) = −128 + 140 = 12 ✓.</li><li><b>Leitura:</b> c = 16a + 10b é a "regra da folha" formada por u e v.</li></ol>
+    <div class="ans">c = 16a + 10b</div></div>
+  <div class="ex" data-ex data-q="L6-5a"><div class="q">Questão 5a · B é base de ℝ³: Sejam v₁ = (1, 2, 3), v₂ = (0, 1, 2) e v₃ = (0, 0, 1). Mostre que B = {v₁, v₂, v₃} é uma base do ℝ³.</div>
+    <ol><li><b>Teste de LI:</b> x(1, 2, 3) + y(0, 1, 2) + z(0, 0, 1) = (0, 0, 0).</li><li><b>Uma equação por posição:</b> x = 0; 2x + y = 0; 3x + 2y + z = 0.</li><li><b>Resolver de cima para baixo:</b> x = 0 → y = 0 → z = 0. Só a solução trivial → <b>LI</b>.</li><li><b>Por que funcionou tão rápido:</b> na 1ª posição só o v₁ tem número; na 2ª, sobrando só v₂; na 3ª, só v₃. Nenhum consegue "compensar" o outro.</li><li><b>Concluir:</b> 3 vetores LI no ℝ³ → geram o ℝ³ → base.</li></ol>
+    <div class="ans">B é LI e tem 3 vetores no ℝ³ → é base do ℝ³</div></div>
+  <div class="ex" data-ex data-q="L6-5b"><div class="q">Questão 5b · coordenadas de v em B: Determine as coordenadas de v = (5, 4, 2) em relação a B = {(1, 2, 3), (0, 1, 2), (0, 0, 1)}.</div>
+    <ol><li><b>O que pede:</b> quanto de cada seta de B misturo para chegar em (5, 4, 2). É o sistema do item a, trocando os zeros por 5, 4, 2.</li><li><b>Sistema:</b> x = 5; 2x + y = 4; 3x + 2y + z = 2.</li><li><b>Resolver:</b> x = 5 → 10 + y = 4 → y = −6 → 15 − 12 + z = 2 → z = −1. Cuidado: na 3ª é 3·x com x = 5 (e não 3·2).</li><li><b>Conferir:</b> 5(1, 2, 3) − 6(0, 1, 2) − 1(0, 0, 1) = (5, 10 − 6, 15 − 12 − 1) = (5, 4, 2) ✓.</li></ol>
+    <div class="ans">[v]_B = (5, −6, −1)</div></div>
+  <div class="ex" data-ex data-q="L6-5c"><div class="q">Questão 5c · vetor a partir das coordenadas: Determine o vetor v ∈ ℝ³ cujo vetor-coordenada em relação a B é v_B = (2, −3, 4).</div>
+    <ol><li><b>Ao contrário do item b:</b> agora os pesos já são dados (2, −3, 4); falta montar o vetor.</li><li><b>Montar:</b> v = 2·(1, 2, 3) − 3·(0, 1, 2) + 4·(0, 0, 1).</li><li><b>Posição por posição:</b> 1ª: 2. 2ª: 4 − 3 = 1. 3ª: 6 − 6 + 4 = 4.</li></ol>
+    <div class="ans">v = (2, 1, 4)</div></div>
+  <div class="ex" data-ex data-q="L6-6a"><div class="q">Questão 6a · subespaço de M(2, 2): Verifique se S = { <span class="mt"><i>a</i><i>b</i><i>c</i><i>d</i></span> ; c = a + b e d = 0 } é subespaço de M(2, 2).</div>
+    <ol><li><b>Matriz como vetor:</b> uma matriz 2×2 tem 4 "gavetas" (a, b, c, d). Os elementos de S são as matrizes <span class="mt"><i>a</i><i>b</i><i>a + b</i><i>0</i></span>.</li><li><b>Condição 1, a matriz nula:</b> a = b = 0 → c = 0 + 0 = 0 e d = 0 ✓.</li><li><b>Condição 2, soma:</b> <span class="mt"><i>a</i><i>b</i><i>a + b</i><i>0</i></span> + <span class="mt"><i>a′</i><i>b′</i><i>a′ + b′</i><i>0</i></span> = <span class="mt"><i>a + a′</i><i>b + b′</i><i>(a + a′) + (b + b′)</i><i>0</i></span>: continua com c = soma das duas de cima e d = 0 ✓.</li><li><b>Condição 3, esticar:</b> k·<span class="mt"><i>a</i><i>b</i><i>a + b</i><i>0</i></span> = <span class="mt"><i>ka</i><i>kb</i><i>ka + kb</i><i>0</i></span> ✓ (distributiva).</li></ol>
+    <div class="ans">Passou nas 3 condições → S é subespaço de M(2, 2)</div></div>
+  <div class="ex" data-ex data-q="L6-6b"><div class="q">Questão 6b · triangulares superiores: Verifique se S = { <span class="mt"><i>a</i><i>b</i><i>0</i><i>c</i></span> ; a, b, c ∈ ℝ } (matrizes triangulares superiores) é subespaço de M(2, 2).</div>
+    <ol><li><b>A regra:</b> a posição de baixo à esquerda tem que ser 0.</li><li><b>Condição 1:</b> a matriz nula tem 0 nessa posição ✓.</li><li><b>Condição 2:</b> <span class="mt"><i>a</i><i>b</i><i>0</i><i>c</i></span> + <span class="mt"><i>a′</i><i>b′</i><i>0</i><i>c′</i></span> = <span class="mt"><i>a + a′</i><i>b + b′</i><i>0</i><i>c + c′</i></span> ✓ (0 + 0 = 0).</li><li><b>Condição 3:</b> k·<span class="mt"><i>a</i><i>b</i><i>0</i><i>c</i></span> = <span class="mt"><i>ka</i><i>kb</i><i>0</i><i>kc</i></span> ✓ (k·0 = 0).</li></ol>
+    <div class="ans">Passou nas 3 condições → S é subespaço de M(2, 2)</div></div>
+  <div class="ex" data-ex data-q="L6-7"><div class="q">Questão 7 · base de M(2, 2): Mostre que o conjunto { <span class="mt"><i>2</i><i>3</i><i>−1</i><i>0</i></span>, <span class="mt"><i>1</i><i>−1</i><i>0</i><i>−2</i></span>, <span class="mt"><i>−3</i><i>−2</i><i>1</i><i>−1</i></span>, <span class="mt"><i>3</i><i>−7</i><i>−2</i><i>5</i></span> } é uma base de M(2, 2).</div>
+    <ol><li><b>Atalho:</b> M(2, 2) tem 4 gavetas → dimensão 4. São 4 matrizes → basta provar LI.</li><li><b>Teste de LI:</b> a·A₁ + b·A₂ + c·A₃ + d·A₄ = matriz nula. Uma equação por gaveta: em cima à esquerda: 2a + b − 3c + 3d = 0; em cima à direita: 3a − b − 2c − 7d = 0; embaixo à esquerda: −a + c − 2d = 0; embaixo à direita: −2b − c + 5d = 0.</li><li><b>Isolar pelas mais simples:</b> da 4ª, c = −2b + 5d. Da 3ª, a = c − 2d = −2b + 3d.</li><li><b>Na 1ª:</b> 2(−2b + 3d) + b − 3(−2b + 5d) + 3d = −4b + 6d + b + 6b − 15d + 3d = 3b − 6d = 0 → b = 2d.</li><li><b>Na 2ª:</b> 3(−2b + 3d) − b − 2(−2b + 5d) − 7d = −3b − 8d = 0. Com b = 2d: −6d − 8d = −14d = 0 → <b>d = 0</b>.</li><li><b>Voltar:</b> b = 0, c = 0, a = 0. Só a trivial → LI. (Conferência: o determinante 4×4 dá 42 ≠ 0.)</li><li><b>Concluir:</b> 4 matrizes LI num espaço de dimensão 4 → geram M(2, 2) → base.</li></ol>
+    <div class="ans">LI (só a = b = c = d = 0) + 4 matrizes em M(2, 2) → é base</div></div>
+  <div class="ex" data-ex data-q="L6-8"><div class="q">Questão 8 · combinação linear de matrizes: Em M(2, 2), sejam v₁ = <span class="mt"><i>1</i><i>0</i><i>1</i><i>1</i></span>, v₂ = <span class="mt"><i>−1</i><i>2</i><i>0</i><i>1</i></span> e v₃ = <span class="mt"><i>0</i><i>−1</i><i>2</i><i>1</i></span>. Escreva v = <span class="mt"><i>1</i><i>8</i><i>0</i><i>5</i></span> como combinação linear de v₁, v₂ e v₃.</div>
+    <ol><li><b>Montar:</b> a·v₁ + b·v₂ + c·v₃ = v.</li><li><b>Uma equação por gaveta:</b> em cima à esquerda: a − b = 1; em cima à direita: 2b − c = 8; embaixo à esquerda: a + 2c = 0; embaixo à direita: a + b + c = 5.</li><li><b>Resolver:</b> da 1ª, a = b + 1. Na 3ª: b + 1 + 2c = 0. Da 2ª, c = 2b − 8 → b + 1 + 4b − 16 = 0 → 5b = 15 → <b>b = 3</b>. Então c = −2 e a = 4.</li><li><b>Conferir na 4ª</b> (a que sobrou): 4 + 3 − 2 = 5 ✓.</li></ol>
+    <div class="ans">v = 4v₁ + 3v₂ − 2v₃</div></div>
+  <div class="ex" data-ex data-q="L6-9"><div class="q">Questão 9 · base de P₂ e coordenadas: Mostre que p₁ = 1 + 2x − 3x², p₂ = 1 − 3x + 2x² e p₃ = 2 − x + 5x² formam uma base do espaço dos polinômios de grau ≤ 2 e calcule o vetor-coordenada de p = −2 − 9x − 13x² na base B = {p₁, p₂, p₃}.</div>
+    <ol><li><b>Polinômios viram vetores</b> (gavetas: número, x, x²): p₁ → (1, 2, −3); p₂ → (1, −3, 2); p₃ → (2, −1, 5); p → (−2, −9, −13).</li><li><b>Base:</b> P₂ tem dimensão 3 e são 3 polinômios → basta LI. Determinante com os vetores nas linhas: 1·(−15 + 2) − 1·(10 − 3) + 2·(4 − 9) = −13 − 7 − 10 = −30 ≠ 0 → LI → base.</li><li><b>Coordenadas:</b> a·p₁ + b·p₂ + c·p₃ = p. Uma equação por gaveta: a + b + 2c = −2; 2a − 3b − c = −9; −3a + 2b + 5c = −13.</li><li><b>Resolver:</b> da 1ª, a = −2 − b − 2c. Na 2ª: −4 − 5b − 5c = −9 → b + c = 1. Na 3ª: 6 + 5b + 11c = −13 → 5b + 11c = −19. Com b = 1 − c: 5 + 6c = −19 → c = −4, b = 5, a = −2 − 5 + 8 = 1.</li><li><b>Conferir:</b> 1·p₁ + 5·p₂ − 4·p₃: número 1 + 5 − 8 = −2 ✓; x: 2 − 15 + 4 = −9 ✓; x²: −3 + 10 − 20 = −13 ✓.</li></ol>
+    <div class="ans">B é base de P₂ e [p]_B = (1, 5, −4)</div></div>
+  <div class="ex" data-ex data-q="L6-10a"><div class="q">Questão 10a · base e dimensão em M(2, 2): Determine a dimensão e uma base de S = { <span class="mt"><i>a</i><i>b</i><i>c</i><i>d</i></span> ; b = a + c e d = c }.</div>
+    <ol><li><b>Contar:</b> 4 gavetas (a, b, c, d) e 2 regras → 4 − 2 = 2 livres. Presas: b e d. Livres: a e c.</li><li><b>Molde:</b> <span class="mt"><i>a</i><i>a + c</i><i>c</i><i>c</i></span>.</li><li><b>Separar por livre:</b> a·<span class="mt"><i>1</i><i>1</i><i>0</i><i>0</i></span> + c·<span class="mt"><i>0</i><i>1</i><i>1</i><i>1</i></span>.</li><li><b>Conferir:</b> nas duas matrizes, b = a + c e d = c valem ✓. São LI (uma tem a = 1, c = 0; a outra a = 0, c = 1).</li></ol>
+    <div class="ans">Base { <span class="mt"><i>1</i><i>1</i><i>0</i><i>0</i></span>, <span class="mt"><i>0</i><i>1</i><i>1</i><i>1</i></span> } · dim S = 2</div></div>
+  <div class="ex" data-ex data-q="L6-10b"><div class="q">Questão 10b · base e dimensão em M(2, 2): Determine a dimensão e uma base de S = { <span class="mt"><i>a</i><i>b</i><i>c</i><i>d</i></span> ; b = a + c }.</div>
+    <ol><li><b>Contar:</b> 4 gavetas e 1 regra → 3 livres (a, c, d). Presa: b.</li><li><b>Molde:</b> <span class="mt"><i>a</i><i>a + c</i><i>c</i><i>d</i></span>.</li><li><b>Separar por livre:</b> a·<span class="mt"><i>1</i><i>1</i><i>0</i><i>0</i></span> + c·<span class="mt"><i>0</i><i>1</i><i>1</i><i>0</i></span> + d·<span class="mt"><i>0</i><i>0</i><i>0</i><i>1</i></span>.</li><li><b>Conferir:</b> nas três, b = a + c ✓. LI pelo mesmo motivo das livres.</li></ol>
+    <div class="ans">Base { <span class="mt"><i>1</i><i>1</i><i>0</i><i>0</i></span>, <span class="mt"><i>0</i><i>1</i><i>1</i><i>0</i></span>, <span class="mt"><i>0</i><i>0</i><i>0</i><i>1</i></span> } · dim S = 3</div></div>
 </section>
 
 <!-- ============ QUIZ ============ -->
 <!-- ============ REVISÃO DA PROVA 3 ============ -->
 <section class="view read" id="v-revp3" hidden>
-  <div class="eyebrow">Revisão da prova 3 · atividade por atividade</div>
+  <div class="eyebrow">Revisão da prova 3 · guia de como pensar</div>
   <h2>Revisão da prova 3</h2>
-  <p class="lede">As atividades da folha de revisão, explicadas do zero, <b>sem pular nenhum passo</b>. Dá para entender mesmo sem saber nada da matéria. Em cada atividade, leia a explicação na ordem e depois abra o <b>"Ver no quadro"</b> para ver tudo montado.</p>
-  <div class="rv3-dica"><b>Como estudar por aqui:</b> leia o enunciado e tente pelo menos o primeiro passo sozinho. Só depois leia a explicação. Se travar, leia apenas o próximo passo e tente de novo.</div>
+  <p class="lede">Aqui não tem resolução pronta. Esta aba ensina <b>como pensar</b> em cada tipo de questão de subespaços, base e dimensão: como reconhecer, o que a questão está pedindo, por onde começar, como desenvolver, onde costuma dar errado e como conferir. As resoluções completas da lista estão na aba <a href="#lista">Lista resolvida</a>.</p>
+  <div class="rv3-dica"><b>Como estudar por aqui:</b> siga a linha do tempo na ordem. Cada etapa usa a anterior, do mesmo jeito que numa linha de produção uma operação depende da que veio antes. Quando chegar num tipo de questão, abra a lista, tente a questão sozinho usando o roteiro e só depois confira na Lista resolvida.</div>
 
-  <h3>Antes de tudo: as 5 ideias que fazem a matéria fazer sentido</h3>
-  <div class="rv3-ideia"><span class="n">1</span><div><b>A "sala" (o espaço ℝⁿ)</b><p>ℝ³ é o conjunto de todos os pontos com 3 números (x, y, z): o espaço 3D, igual ao ambiente de modelagem do Inventor. Com 2 letras a sala é o ℝ² (o papel). Com 5 letras (x, y, z, w, t) a sala é o ℝ⁵. Não dá para desenhar, mas funciona igual. <b>O número de letras diz em qual sala você está.</b></p></div></div>
-  <div class="rv3-ideia"><span class="n">2</span><div><b>A "regra" (uma equação = 0)</b><p>Uma equação como x + y − z = 0 é uma regra: só valem os pontos que a obedecem. No ℝ³, esses pontos formam uma <b>folha</b> (um plano) que passa pela origem. É como escolher o plano XY no Inventor para fazer um sketch: o plano XY é a folha da regra z = 0. Duas regras ao mesmo tempo = duas folhas se cruzando = uma <b>reta</b> (como o eixo de trabalho que o Inventor cria na interseção de dois planos).</p></div></div>
-  <div class="rv3-ideia"><span class="n">3</span><div><b>Direções de andar (dimensão)</b><p>Na sala ℝ³ você anda em 3 direções. Cada regra <b>tira 1 direção</b>: com 1 regra você fica preso na folha (sobram 2 direções); com 2 regras, na reta (sobra 1). Atenção: a folha ter 2 direções quer dizer que <b>sobraram</b> 2, não que você perdeu 2. A conta geral é <b>direções que sobram = letras − regras</b>. Esse número é a <b>dimensão</b>.</p></div></div>
-  <div class="rv3-ideia"><span class="n">4</span><div><b>LI e LD</b><p>Um grupo de vetores é <b>LI</b> (linearmente independente) quando nenhum é "mistura" dos outros: cada um traz uma direção nova. É <b>LD</b> quando pelo menos um é mistura dos outros, um repetido disfarçado. Ex.: (1, 2, 3) e (2, 4, 6) são LD (o segundo é o dobro do primeiro). O teste: monte a·v₁ + b·v₂ + c·v₃ = 0 e resolva. Se as contas <b>obrigam</b> a = b = c = 0 (única saída), é LI. Se sobra outra saída, é LD. Cuidado: <b>chutar</b> a = b = c = 0 não prova nada, porque isso sempre funciona; o que prova é ser a <b>única</b> solução.</p></div></div>
-  <div class="rv3-ideia"><span class="n">5</span><div><b>Base</b><p>Base é o menor conjunto de setas que monta tudo: <b>gera</b> (alcança qualquer ponto misturando as setas) e é <b>LI</b> (nenhuma seta sobrando). A quantidade de setas da base é a dimensão. Atalho: num espaço de dimensão n, <b>n vetores LI já formam uma base</b> (gerar vem de graça). Só ser LI não basta: (1, 0, 0) e (0, 1, 0) são LI, mas não alcançam um ponto com altura, como (0, 0, 5). Faltou um vetor.</p></div></div>
+  <h3>O mapa: qual etapa resolve qual questão</h3>
+  <div class="tbl"><table>
+    <tr><th>Se o enunciado diz…</th><th>É o tipo…</th><th>Etapa</th><th>Questões da lista</th></tr>
+    <tr><td>"verifique se é subespaço", "mostre que é subespaço"</td><td>Subespaço (3 condições)</td><td>3</td><td>6</td></tr>
+    <tr><td>"escreva como combinação linear", "para que valor de k…", "condição entre a, b e c"</td><td>Combinação linear</td><td>4</td><td>4, 8</td></tr>
+    <tr><td>"mostre que é LI", "são LI ou LD?"</td><td>Teste de LI</td><td>5</td><td>parte da 1, 5a, 7, 9</td></tr>
+    <tr><td>"mostre que é uma base"</td><td>Base</td><td>6</td><td>1, 5a, 7, 9</td></tr>
+    <tr><td>"encontre as coordenadas", "vetor-coordenada"</td><td>Coordenadas</td><td>7</td><td>3, 5b, 5c, 9</td></tr>
+    <tr><td>"ache a dimensão e uma base", "espaço solução do sistema homogêneo"</td><td>Base pelas variáveis livres</td><td>8</td><td>2, 10</td></tr>
+  </table></div>
 
-  <!-- ===== ATIVIDADE 1 ===== -->
-  <div class="rv3-ativ" id="p3-1">
-  <div class="rv3-tag">Atividade 1</div>
-  <div class="ex" data-ex data-q="p3-q1"><div class="q">1) Mostre que {(1, 1, 1), (−1, 1, 0), (1, 0, −1)} é uma base para o espaço vetorial ℝ³.</div>
-  <ol>
-  <li><b>O que a questão pede.</b> Provar que esses 3 vetores são uma base do ℝ³. Base = LI + gera. Como o ℝ³ tem dimensão 3 (3 direções: x, y, z) e são exatamente 3 vetores, basta provar que são <b>LI</b>. Gerar vem de graça pelo atalho da ideia 5.</li>
-  <li><b>Montar o teste de LI.</b> Escreva a mistura dos 3 vetores igualada ao vetor zero, com pesos desconhecidos a, b e c: a(1, 1, 1) + b(−1, 1, 0) + c(1, 0, −1) = (0, 0, 0). A pergunta é: existe algum jeito de misturar e dar zero sem ser tudo zero?</li>
-  <li><b>Multiplicar cada vetor pelo seu peso.</b> a(1, 1, 1) = (a, a, a). b(−1, 1, 0) = (−b, b, 0). c(1, 0, −1) = (c, 0, −c).</li>
-  <li><b>Somar posição por posição</b> (1ª com 1ª, 2ª com 2ª, 3ª com 3ª) e igualar a zero. Cada posição vira uma equação: 1ª posição: a − b + c = 0. 2ª posição: a + b + 0 = 0, ou seja, a + b = 0. 3ª posição: a + 0 − c = 0, ou seja, a − c = 0.</li>
-  <li><b>Resolver o sistema começando pelas equações mais fáceis.</b> Da 2ª: a + b = 0, então <b>b = −a</b>. Da 3ª: a − c = 0, então <b>c = a</b>.</li>
-  <li><b>Substituir na 1ª equação.</b> Troque b por −a e c por a: a − (−a) + a = 0. Menos com menos dá mais: a + a + a = 0, então 3a = 0, então <b>a = 0</b>.</li>
-  <li><b>Achar b e c.</b> Como b = −a, b = 0. Como c = a, c = 0. As contas <b>obrigaram</b> a = b = c = 0: é a <b>única</b> solução. Logo os vetores são <b>LI</b>.</li>
-  <li><b>Conferência opcional pelo determinante.</b> Coloque os 3 vetores como linhas de uma matriz 3 × 3 e calcule o determinante: 1·(1·(−1) − 0·0) − 1·((−1)·(−1) − 0·1) + 1·((−1)·0 − 1·1) = −1 − 1 − 1 = −3. Como deu diferente de zero, confirma: LI.</li>
-  <li><b>Concluir.</b> São 3 vetores LI e o ℝ³ tem dimensão 3, então eles geram o ℝ³. LI + gera = base.</li>
-  </ol>
-  <div class="ans">LI (única solução a = b = c = 0; det = −3 ≠ 0) e 3 vetores no ℝ³ → é base de ℝ³</div></div>
-  <div class="rv3-prova"><b>Como escrever na prova:</b> "a(1,1,1) + b(−1,1,0) + c(1,0,−1) = (0,0,0) ⇒ sistema ⇒ a = b = c = 0 é a única solução ⇒ LI. Como são 3 vetores LI e dim ℝ³ = 3, eles geram ℝ³. Logo formam uma base de ℝ³."</div>
+  <div class="rv3-tl">
+
+  <!-- ===== ETAPA 1 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 1</div>
+  <h3>A sala: o que é um espaço vetorial</h3>
+  <p><b>A ideia.</b> Um espaço vetorial é uma "sala" cheia de vetores, onde você pode fazer duas coisas sem nunca sair dela: <b>somar</b> dois vetores e <b>esticar</b> um vetor (multiplicar por um número). O ℝ³ é a sala de todos os pontos (x, y, z): o espaço 3D, igual ao ambiente de modelagem do Inventor. Com 2 letras a sala é o ℝ² (o papel). Com 5 letras (x, y, z, w, t), é o ℝ⁵: ninguém consegue desenhar, mas tudo funciona do mesmo jeito.</p>
+  <p><b>Como saber em qual sala você está.</b> Conte as letras (ou as "gavetas", etapa 2). 3 letras → ℝ³. 5 letras → ℝ⁵. Matrizes 2×2 → M(2, 2), que tem 4 gavetas. Polinômios de grau até 2 → P₂, que tem 3 gavetas (número, x, x²).</p>
+  <p><b>Direções de andar = dimensão.</b> Na sala ℝ³ você anda em 3 direções (x, y, z). Isso é a <b>dimensão</b>: dim ℝ³ = 3, dim ℝ⁵ = 5, dim M(2, 2) = 4, dim P₂ = 3, dim Pₙ = n + 1.</p>
+  <div class="rv3-erro"><b>Cuidado (erro que já apareceu):</b> ℝ³ <b>não é a regra</b> (a equação). ℝ³ é a sala inteira, sem regra nenhuma. A equação é algo que você aplica <i>dentro</i> da sala.</div>
   </div>
 
-  <!-- ===== ATIVIDADE 2a ===== -->
-  <div class="rv3-ativ" id="p3-2a">
-  <div class="rv3-tag">Atividade 2 · item a</div>
-  <div class="ex" data-ex data-q="p3-q2a"><div class="q">2) Ache a dimensão e uma base para os espaços soluções dos sistemas lineares homogêneos. a) { x + y + z + w − t = 0 ; x − y − z + 2w − t = 0 }</div>
-  <ol>
-  <li><b>Entender o que é pedido.</b> "Sistema homogêneo" = todas as equações são "= 0". "Espaço solução" = o conjunto de <b>todos</b> os vetores (x, y, z, w, t) que obedecem às duas regras ao mesmo tempo. Você <b>não</b> tem a resposta: você tem as regras e vai descobrir quem obedece. A questão quer as poucas setas (base) que montam todas as soluções, e quantas são (dimensão).</li>
-  <li><b>Achar a sala.</b> As letras são x, y, z, w e t: 5 letras, então a sala é o <b>ℝ⁵</b>, com 5 direções de andar.</li>
-  <li><b>Contar livres e presas.</b> Cada equação é uma informação que "prende" uma letra (dá para isolar essa letra usando as outras). 2 equações → <b>2 letras presas</b>. As outras ficam <b>livres</b> (você escolhe o valor à vontade): 5 − 2 = <b>3 livres</b>. Já dá para prever: dimensão 3 e base com 3 setas.</li>
-  <li><b>Prender a 1ª letra, usando a 1ª equação.</b> x + y + z + w − t = 0. O t é fácil de isolar: passe o −t para o outro lado (ele vira +t): <b>t = x + y + z + w</b>.</li>
-  <li><b>Usar a 2ª equação, trocando o t pelo que você achou.</b> x − y − z + 2w − t = 0 vira x − y − z + 2w − (x + y + z + w) = 0. Cuidado com o sinal: o menos na frente do parêntese troca o sinal de <b>tudo</b> lá dentro: x − y − z + 2w − x − y − z − w = 0.</li>
-  <li><b>Juntar os termos parecidos</b> (x com x, y com y…): x − x = 0 (o x some!); −y − y = −2y; −z − z = −2z; 2w − w = w. Fica −2y − 2z + w = 0. Isole o w passando −2y e −2z para o outro lado: <b>w = 2y + 2z</b>. Essa é a 2ª letra presa.</li>
-  <li><b>Deixar as presas só com livres.</b> As livres são as que sobraram: <b>x, y e z</b>. O w já está só com livres. O t ainda tem w dentro (t = x + y + z + w), então troque o w por 2y + 2z: t = x + y + z + 2y + 2z = <b>x + 3y + 3z</b>.</li>
-  <li><b>Preencher o molde do vetor.</b> Um vetor do ℝ⁵ tem 5 posições: (x, y, z, w, t). Nas posições das livres, deixe a própria letra; nas das presas, escreva o que elas valem: <b>(x, y, z, 2y + 2z, x + 3y + 3z)</b>. Esse vetor representa <b>todas</b> as soluções: escolha qualquer x, y, z e sai uma solução.</li>
-  <li><b>Separar por livre.</b> Quebre o vetor em 3 pedaços. Em cada posição, pergunte "quanto de x tem aqui? quanto de y? quanto de z?". 1ª posição (x): 1 x, 0 y, 0 z. 2ª (y): 0, 1, 0. 3ª (z): 0, 0, 1. 4ª (2y + 2z): 0 x, 2 y, 2 z. 5ª (x + 3y + 3z): 1 x, 3 y, 3 z. Juntando os números de cada letra em ordem: x·(1, 0, 0, 0, 1) + y·(0, 1, 0, 2, 3) + z·(0, 0, 1, 2, 3). Truque: a seta do x sai fazendo x = 1 e y = z = 0 no vetor; a do y, y = 1 e o resto 0; a do z, z = 1 e o resto 0.</li>
-  <li><b>Conferir</b> (sempre vale a pena): cada seta tem que obedecer às duas regras. (1, 0, 0, 0, 1): 1 + 0 + 0 + 0 − 1 = 0 ✓ e 1 − 0 − 0 + 0 − 1 = 0 ✓. (0, 1, 0, 2, 3): 0 + 1 + 0 + 2 − 3 = 0 ✓ e 0 − 1 − 0 + 4 − 3 = 0 ✓. (0, 0, 1, 2, 3): 0 + 0 + 1 + 2 − 3 = 0 ✓ e 0 − 0 − 1 + 4 − 3 = 0 ✓.</li>
-  <li><b>Por que essas setas já são LI.</b> Olhe só as 3 primeiras posições: (1, 0, 0), (0, 1, 0) e (0, 0, 1). Cada seta tem o seu "1" numa posição onde as outras têm 0, então nenhuma consegue ser fabricada com as outras. Separar pelas livres <b>sempre</b> dá setas LI, por isso elas formam uma base.</li>
-  <li><b>Concluir.</b> Base com 3 setas → dimensão 3. Bate com a previsão do passo 3 (5 letras − 2 regras = 3).</li>
-  </ol>
-  <div class="ans">Base {(1, 0, 0, 0, 1), (0, 1, 0, 2, 3), (0, 0, 1, 2, 3)} · dimensão 3</div></div>
-  <div class="rv3-prova"><b>O caminho para qualquer sistema homogêneo:</b> ① contar (letras − equações = livres) → ② isolar uma presa na 1ª equação → ③ substituir na 2ª e isolar a outra presa → ④ deixar as presas só com livres → ⑤ preencher o molde → ⑥ separar por livre: cada pedaço é uma seta da base → ⑦ conferir nas equações.</div>
+  <!-- ===== ETAPA 2 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 2</div>
+  <h3>Tudo vira vetor: o truque das gavetas</h3>
+  <p><b>A ideia.</b> Polinômios e matrizes também são "vetores": basta escrever os números deles numa lista, cada um na sua <b>gaveta</b>. Depois disso, toda questão vira uma questão de vetores comuns, que você já sabe fazer.</p>
+  <p><b>Polinômio → vetor.</b> As gavetas são as potências, sempre do menor grau para o maior: número sozinho, x, x², x³. Em cada gaveta vai só o <b>número</b> que acompanha aquela potência, com o sinal.</p>
+  <ul>
+    <li>3 + 2x + x² → (3, 2, 1)</li>
+    <li>1 + x → (1, 1, 0): a potência x² não aparece, então a gaveta dela tem 0.</li>
+    <li>1 − t − t² − t³ → (1, −1, −1, −1): "−t" é −1·t.</li>
+    <li>t³ − 5t² + 3t − 2 está "fora de ordem": reorganize como −2 + 3t − 5t² + 1t³ → (−2, 3, −5, 1).</li>
+  </ul>
+  <p><b>Matriz 2×2 → vetor.</b> As gavetas são as 4 posições, lidas como um livro: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita. A matriz com linhas (2, 3) e (−1, 0) vira (2, 3, −1, 0).</p>
+  <div class="rv3-erro"><b>Cuidado (erro que já apareceu):</b> nunca coloque o polinômio <b>inteiro</b> numa gaveta só, como (0, 1 + t, 0, 0). Quebre em pedaços: o "1" vai na gaveta do número, o "t" (que é 1·t) vai na gaveta do t → (1, 1, 0, 0).</div>
   </div>
 
-  <div class="rv3-ativ rv3-prox"><div class="rv3-tag">Atividade 2 · item b</div><p>Entra aqui depois que você resolver sozinho, usando o mesmo caminho do item a.</p></div>
+  <!-- ===== ETAPA 3 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 3</div>
+  <h3>A regra e o subespaço</h3>
+  <p><b>A ideia.</b> Uma regra (uma equação "= 0", ou condições como "c = a + b e d = 0") escolhe só uma parte da sala: no ℝ³, uma <b>folha</b> (plano) ou uma <b>reta</b> passando pela origem. Um <b>subespaço</b> é uma parte da sala que funciona como uma sala menor: somando ou esticando o que está dentro dela, você continua dentro. Exemplo do Inventor: o plano XY (regra z = 0) é subespaço. O plano XY com offset de 10 mm (z = 10) não é: somando dois pontos dele, o z vira 20 e o ponto "escapa".</p>
+  <p><b>Duas perguntas diferentes (não misture):</b></p>
+  <ul>
+    <li><b>"Este vetor está em W?"</b> é sobre <b>um ponto</b>: coloque os números dele na regra e veja se os dois lados dão iguais. Ex.: (2, 5, 7) na regra z = x + y: 7 = 2 + 5 ✓.</li>
+    <li><b>"W é subespaço?"</b> é sobre <b>a folha inteira</b>: tem que passar nas 3 condições, testadas com <b>letras</b>, para valer para todos os pontos.</li>
+  </ul>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "verifique se é subespaço", "mostre que W é subespaço", "S = {… ; condição}".</p>
+    <p><b>O que pede:</b> que você prove (ou derrube) as 3 condições: (1) o zero está dentro; (2) a soma de dois elementos continua dentro; (3) esticar um elemento por qualquer k continua dentro.</p>
+    <p><b>Por onde começar:</b> descubra a <b>regra</b> e escreva um <b>elemento genérico</b> com letras. Como fabricar: escolha as letras livres e calcule as presas pela regra. Regra z = x + y → elemento genérico (a, b, a + b). Regra "c = a + b e d = 0" em M(2, 2) → matriz com linhas (a, b) e (a + b, 0).</p>
+    <p><b>Como desenvolver:</b></p>
+    <ol>
+      <li><b>Zero:</b> coloque tudo zero na regra. Ex.: 0 = 0 + 0 ✓.</li>
+      <li><b>Soma:</b> pegue dois genéricos com letras diferentes, (a, b, a + b) e (c, d, c + d). Some <b>posição por posição</b>: (a + c, b + d, a + b + c + d). Teste na regra no formato dela: z = x + y → a + b + c + d = (a + c) + (b + d) ✓.</li>
+      <li><b>Esticar:</b> k·(a, b, a + b) = (ka, kb, k(a + b)). Escreva o vetor esticado <b>antes</b> de testar. Teste: k(a + b) = ka + kb ✓ (distributiva).</li>
+    </ol>
+    <p><b>Onde costuma dar errado:</b> escrever "uv" (parece multiplicação; o certo é u + v); testar só com números (prova só para aqueles pontos); na condição 3, misturar dois vetores (ela usa <b>um</b> vetor e <b>um</b> número k).</p>
+    <p><b>Como conferir (o olho clínico):</b> regra só com letras somadas ou multiplicadas por números fixos, igualada a 0 (z = x + y, 2x − y + 3z = 0, c = a + b) → <b>é</b> subespaço. Regra com letra × letra (z = x·y), letra ao quadrado (x²) ou número sozinho (z = x + 1) → <b>não é</b>: alguma condição quebra. Ex.: z = x·y: (1, 1, 1) está, mas 2·(1, 1, 1) = (2, 2, 2) não, porque 2 ≠ 4.</p>
+  </div>
+  </div>
+
+  <!-- ===== ETAPA 4 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 4</div>
+  <h3>Combinação linear: misturar setas</h3>
+  <p><b>A ideia.</b> Combinação linear de u e v é qualquer vetor que você fabrica <b>esticando u, esticando v e somando</b>: m·u + n·v. Os números m e n são os <b>pesos</b>, o "quanto de cada um". Imagem: u e v são duas setas; misturando de todos os jeitos, você anda por uma folha que passa pela origem. Quem está na folha é combinação linear; quem está fora, não.</p>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "escreva w como combinação linear de…", "para que valor de k o vetor é combinação linear", "determine uma condição entre a, b e c".</p>
+    <p><b>O que pede:</b> achar os pesos (ou descobrir quando eles existem).</p>
+    <p><b>Por onde começar:</b> dê um nome para cada peso (x, y ou a, b, c) e monte a igualdade: <b>peso·vetor + peso·vetor + … = vetor alvo</b>.</p>
+    <p><b>Como desenvolver:</b></p>
+    <ol>
+      <li><b>Uma equação por posição.</b> Na 1ª equação entram os <b>1ºs números</b> de cada vetor, cada um multiplicado pela <b>letra do seu vetor</b>, igualados ao 1º número do alvo. Depois a 2ª posição, e assim por diante.</li>
+      <li><b>Resolva usando as equações mais simples</b> (isole uma letra e substitua nas outras).</li>
+      <li><b>Variante "para que k":</b> use primeiro as equações que <b>não têm</b> o k para achar os pesos; a equação que tem o k entrega o valor dele.</li>
+      <li><b>Variante "condição entre a, b, c":</b> é a mesma coisa com letras no lugar dos números. Ache os pesos em função de a e b com as duas primeiras equações e substitua na terceira: o que sobra é a condição (a "regra da folha").</li>
+    </ol>
+    <p><b>Onde costuma dar errado:</b> pegar os números de uma posição e esquecer as letras ("1 + 1 + 1 + 1 = −2" em vez de a + b + c + d = −2); sinal na distributiva (4·(−7 + 2x) = −28 + 8x); substituir na equação errada.</p>
+    <p><b>Como conferir:</b> coloque os pesos em <b>todas</b> as equações, não só nas que você usou. Na variante com letras, teste a condição com um caso que você já conhece (ex.: o resultado do item anterior).</p>
+  </div>
+  </div>
+
+  <!-- ===== ETAPA 5 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 5</div>
+  <h3>LI e LD: tem seta sobrando?</h3>
+  <p><b>A ideia.</b> <b>LI</b> (linearmente independente): cada vetor traz uma direção nova; nenhum é mistura dos outros. <b>LD</b> (dependente): pelo menos um é mistura dos outros, uma cópia disfarçada. No xadrez: com setas LI você anda livre como a rainha; com LD, uma seta é repetida e você fica preso numa folha ou numa reta.</p>
+  <p><b>Dois jeitos de ser LD:</b></p>
+  <ul>
+    <li><b>Mesma direção</b>: um é o outro esticado. (1, 2, 3) e (2, 4, 6) = 2·(1, 2, 3). Tamanho diferente, mesma direção.</li>
+    <li><b>Mistura</b>: nenhum par está na mesma direção, mas um é soma dos outros. (1, 0, 0), (0, 1, 0) e (1, 1, 0) = (1, 0, 0) + (0, 1, 0): os três ficam no chão e nunca chegam em z = 5.</li>
+  </ul>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "mostre que são LI", "o conjunto é LI ou LD?" e, escondido, toda questão de base.</p>
+    <p><b>O que pede:</b> decidir se existe algum jeito de misturar os vetores e voltar à origem <b>sem ficar parado</b>.</p>
+    <p><b>Por onde começar:</b> monte a·v₁ + b·v₂ + c·v₃ = (0, 0, 0) (o vetor zero do lado direito).</p>
+    <p><b>Como desenvolver:</b> uma equação por posição; resolva (isolando e substituindo, ou escalonando a matriz). Leia o fim:</p>
+    <ul>
+      <li>As contas <b>obrigam</b> a = b = c = 0 (terminou em algo como 3a = 0) → <b>LI</b>.</li>
+      <li>Sobrou liberdade (uma equação virou 0 = 0, ou uma linha da matriz zerou, ou uma letra ficou livre) → <b>LD</b>.</li>
+    </ul>
+    <p><b>Atalhos:</b> 2 vetores → LD se um for múltiplo do outro (existe k com k·u = v?). Tem o vetor nulo no conjunto → LD. Mais vetores que a dimensão (4 vetores no ℝ³) → LD sem conta. 3 vetores no ℝ³ → det ≠ 0 ⇔ LI.</p>
+    <p><b>Onde costuma dar errado:</b> achar que a = b = c = 0 quer dizer "as setas são iguais" (a, b, c são os <b>passos</b>, não as setas); <b>chutar</b> a = b = c = 0 (sempre funciona, não prova nada; o que prova é ser a <b>única</b> saída); achar que vetores com um número parecido apontam para o mesmo lado ((1, 0, 1) e (1, 1, 0) são LI).</p>
+    <p><b>Como conferir:</b> para 3 vetores no ℝ³, calcule o determinante: tem que concordar com o sistema.</p>
+  </div>
+  </div>
+
+  <!-- ===== ETAPA 6 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 6</div>
+  <h3>Base e dimensão</h3>
+  <p><b>A ideia.</b> Base é o <b>menor conjunto de setas que monta tudo</b>: ela <b>gera</b> (misturando, chega em qualquer ponto do espaço) e é <b>LI</b> (nenhuma seta sobrando). No Inventor, a base são os eixos do sketch; um vetor é um ponto clicado no sketch. A quantidade de setas da base é a dimensão. Um espaço tem <b>várias</b> bases possíveis, mas todas têm o mesmo número de setas.</p>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "mostre que … é uma base de ℝ³ / M(2, 2) / P₂".</p>
+    <p><b>O que pede:</b> provar LI e gera.</p>
+    <p><b>Por onde começar:</b> compare o <b>número de vetores</b> com a <b>dimensão</b> do espaço (etapa 1). Se forem iguais, vale o atalho: <b>n vetores LI num espaço de dimensão n já geram</b>. Então basta provar LI.</p>
+    <p><b>Como desenvolver:</b> faça o teste de LI (etapa 5). Concluiu LI e o número bate → escreva: "são n vetores LI e dim = n, logo geram e formam uma base".</p>
+    <p><b>Onde costuma dar errado:</b> concluir "é base" só porque deu LI. (1, 0, 0) e (0, 1, 0) são LI, mas não são base do ℝ³: são só 2 e não alcançam (0, 0, 5). Faltou um vetor.</p>
+    <p><b>Como conferir:</b> menos vetores que a dimensão → não gera → não é base. Mais vetores → LD → não é base. Igual e LI → base.</p>
+    <p><b>Frase pronta para a prova:</b> "a·v₁ + b·v₂ + c·v₃ = 0 ⇒ sistema ⇒ a = b = c = 0 é a única solução ⇒ LI. Como são 3 vetores LI e dim ℝ³ = 3, eles geram ℝ³. Logo formam uma base."</p>
+  </div>
+  </div>
+
+  <!-- ===== ETAPA 7 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 7</div>
+  <h3>Coordenadas numa base</h3>
+  <p><b>A ideia.</b> As coordenadas de um vetor numa base são os <b>pesos</b>: quanto de cada seta da base você mistura para chegar nele. Imagem: você quer uma cor (o vetor) e tem latas de tinta (as setas da base); as coordenadas são a quantidade de cada lata. Os dois lados da igualdade <b>não</b> se correspondem pedaço por pedaço: o alvo fica inteiro de um lado, a mistura das peças do outro.</p>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "encontre as coordenadas de … na base …", "determine o vetor-coordenada [v]_B", "determine o vetor cujo vetor-coordenada é …".</p>
+    <p><b>O que pede (ida):</b> os pesos x, y, z tais que x·v₁ + y·v₂ + z·v₃ = v. A resposta se escreve [v]_B = (x, y, z).</p>
+    <p><b>O que pede (volta):</b> os pesos já são dados e você monta o vetor: v = peso·v₁ + peso·v₂ + peso·v₃, posição por posição.</p>
+    <p><b>Por onde começar:</b> se forem polinômios ou matrizes, transforme tudo em vetor de gavetas (etapa 2). Depois é o <b>mesmo sistema do teste de LI</b>, só que com o vetor alvo no lado direito no lugar dos zeros.</p>
+    <p><b>Como desenvolver:</b> uma equação por posição; resolva; confira montando a mistura e vendo se dá o vetor alvo.</p>
+    <p><b>Onde costuma dar errado:</b> usar o valor errado ao substituir (3·2 em vez de 3·5); trocar a "ida" pela "volta". E a <b>pegadinha</b>: o enunciado chama o conjunto de "base", mas ele pode ser LD. Se o sistema ficar impossível (por exemplo, d = 5 e d = −1 ao mesmo tempo), o vetor <b>não tem coordenadas</b> nesse conjunto, e o conjunto não é base. Vale sempre olhar se a "base" é mesmo LI.</p>
+    <p><b>Como conferir:</b> peso·v₁ + peso·v₂ + … tem que reconstruir o vetor exatamente.</p>
+  </div>
+  </div>
+
+  <!-- ===== ETAPA 8 ===== -->
+  <div class="rv3-et"><div class="rv3-tag">Etapa 8</div>
+  <h3>Base e dimensão de um subespaço dado por regras</h3>
+  <p><b>A ideia.</b> O espaço solução de um sistema homogêneo (todas as equações "= 0") é o conjunto de <b>todos</b> os vetores que obedecem às regras: é um subespaço. Você <b>não</b> tem a resposta pronta: tem as regras e vai descobrir quem obedece. Cada equação "prende" uma letra (dá para isolá-la usando as outras); as letras que sobram são <b>livres</b>, as manivelas que você gira à vontade.</p>
+  <div class="rv3-rot">
+    <p><b>Como reconhecer:</b> "ache a dimensão e uma base para o espaço solução", "determine a dimensão e uma base de S = {… ; b = a + c …}".</p>
+    <p><b>O que pede:</b> as setas que fabricam todas as soluções (base) e quantas são (dimensão).</p>
+    <p><b>Por onde começar:</b> <b>contar</b>. Livres = letras (ou gavetas) − equações (regras). Ex.: 5 letras e 2 equações → 3 livres → dimensão 3. Uma regra tira só <b>1</b> direção (no ℝ³, 1 regra deixa a folha com 2 direções: sobraram 2, não perdeu 2).</p>
+    <p><b>Como desenvolver:</b></p>
+    <ol>
+      <li><b>Isolar</b> uma letra presa numa equação.</li>
+      <li><b>Substituir</b> na outra equação e isolar a segunda presa. Cuidado com o menos na frente do parêntese: ele troca o sinal de tudo lá dentro.</li>
+      <li><b>Deixar as presas só com livres</b> (se uma presa ainda tem outra presa dentro, troque).</li>
+      <li><b>Preencher o molde</b> na ordem das letras do enunciado, por exemplo (x, y, z, w, t): livres ficam como estão, presas recebem o que valem.</li>
+      <li><b>Separar por livre</b>: em cada posição, pergunte "quanto de x tem aqui? quanto de y?". Truque: a seta do x é o vetor com x = 1 e as outras livres = 0.</li>
+      <li><b>As setas que saem são a base</b>. O número delas é a dimensão (tem que bater com a contagem).</li>
+    </ol>
+    <p><b>Onde costuma dar errado:</b> trocar a ordem das posições (escrever (x, y, z, t, w) quando a ordem é x, y, z, w, t); montar setas com posições faltando (cada seta do ℝ⁴ tem 4 números); separar só as posições das presas e esquecer as livres.</p>
+    <p><b>Como conferir:</b> coloque <b>cada seta em cada equação</b> (todas as combinações) e veja se dá 0. As setas saem LI automaticamente: cada uma tem o seu "1" na posição da sua livre, onde as outras têm 0. Livres diferentes dão uma base diferente, mas a dimensão é sempre a mesma.</p>
+  </div>
+  </div>
+
+  </div>
+
+  <h3>Checklist de véspera de prova</h3>
+  <ol class="rv3-check">
+    <li>Leia o enunciado procurando a palavra-chave e ache a etapa no mapa lá de cima.</li>
+    <li>Descubra a sala e a dimensão (conte letras ou gavetas).</li>
+    <li>Polinômio ou matriz? Transforme em vetor de gavetas antes de qualquer conta.</li>
+    <li>Monte a igualdade com uma letra (peso) para cada vetor.</li>
+    <li>Uma equação por posição. Confira os sinais.</li>
+    <li>Resolva pelas equações mais simples; leia o resultado (única solução, liberdade ou contradição).</li>
+    <li>Confira em <b>todas</b> as equações antes de escrever a resposta.</li>
+    <li>Escreva a conclusão completa (ex.: "LI + n vetores com dim = n ⇒ base").</li>
+  </ol>
 </section>
 
 <section class="view read" id="v-quiz" hidden>
@@ -1626,7 +1813,7 @@ h4.sub{font-size:1.05rem;margin:22px 0 6px}
 </section>
 
 </main>
-<footer>Oficina de GAAL · material de apoio baseado nas aulas e na lista da disciplina (IFMG Campus Betim)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#E2591B);font-weight:600">LinkedIn</a></span></footer>
+<footer>Oficina de GAAL · material de apoio baseado nas aulas e na lista da disciplina (IFMG Campus Betim)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#B7791F);font-weight:600">LinkedIn</a></span></footer>
 
 <script>
 /* ========= álgebra ========= */
@@ -2000,7 +2187,7 @@ function load(){ try{ done=JSON.parse(localStorage.getItem('gaal-done')||'{}'); 
 function save(){ try{ localStorage.setItem('gaal-done',JSON.stringify(done)); localStorage.setItem('gaal-quiz',JSON.stringify(qa)) }catch(e){} }
 function renderProg(){ const n=MODS.filter(m=>done[m[0]]).length; document.getElementById('progtxt').textContent=n+'/'+MODS.length+' módulos'; document.getElementById('progbar').style.width=(n/MODS.length*100)+'%';
   document.getElementById('trail').innerHTML=MODS.map((m,i)=>'<a class="stop'+(done[m[0]]?' done':'')+'" href="#'+m[0]+'"><span class="n">'+(done[m[0]]?'✓':i+1)+'</span><b>'+m[1]+'</b><span>'+m[2]+'</span></a>').join('')+
-   '<a class="stop" href="#lista"><span class="n">L</span><b>Lista resolvida</b><span>15 questões, um passo de cada vez</span></a><a class="stop" href="#revp3"><span class="n">P3</span><b>Revisão da prova 3</b><span>a folha de revisão, atividade por atividade</span></a><a class="stop" href="#quiz"><span class="n">?</span><b>Quiz</b><span>'+QUIZ.length+' perguntas com explicação</span></a>';
+   '<a class="stop" href="#lista"><span class="n">L</span><b>Lista resolvida</b><span>15 questões, um passo de cada vez</span></a><a class="stop" href="#revp3"><span class="n">P3</span><b>Revisão da prova 3</b><span>como pensar em cada tipo de questão</span></a><a class="stop" href="#quiz"><span class="n">?</span><b>Quiz</b><span>'+QUIZ.length+' perguntas com explicação</span></a>';
   document.querySelectorAll('#nav a[data-m]').forEach(a=>{ a.querySelector('.dn')?.remove(); if(done[a.dataset.m])a.insertAdjacentHTML('beforeend','<i class="dn"></i>') });
   document.querySelectorAll('[data-done]').forEach(d=>{ const k=d.dataset.done, i=MODS.findIndex(m=>m[0]===k), nx=MODS[i+1];
     d.innerHTML='<button class="'+(done[k]?'isdone':'')+'">'+(done[k]?'✓ Estudado':'Marcar como estudado')+'</button>'+(nx?'<a href="#'+nx[0]+'">Próximo: '+nx[1]+' →</a>':'<a href="#lista">Agora encare a lista →</a>');
@@ -2175,7 +2362,7 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../js/anki.js" data-materia="gaal" defer></script>
 <script src="../../js/aviso.js" defer></script>
 <script src="../../dados/cola-explica.js" defer></script>
-<script src="../../dados/quadros-gaal.js?v=16" defer></script>
-<script src="../../js/quadro.js?v=8" data-materia="gaal" defer></script>
+<script src="../../dados/quadros-gaal.js?v=17" defer></script>
+<script src="../../js/quadro.js?v=9" data-materia="gaal" defer></script>
 </body>
 </html>

@@ -45,10 +45,10 @@ function conversor(){ const I=g('cadCvI'), D=g('cadCvD'), O=g('cadCvO'); if(!I) 
     O.innerHTML='<b>Relativa:</b> @'+f(dx)+','+f(dy)+'<br><b>Polar:</b> @'+f(d)+'&lt;'+f(a)+'<br><span class="cad-cap">ΔX = d·cos θ = '+br(dx,3)+' · ΔY = d·sen θ = '+br(dy,3)+' · d = √(ΔX² + ΔY²) = '+br(d,3)+' · θ = '+br(a,2)+'°</span>';
     const S=Math.max(Math.abs(dx),Math.abs(dy),1), k=70/S, x2=100+dx*k, y2=100-dy*k, ar=Math.min(a,359.9)*Math.PI/180;
     D.innerHTML='<svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="Vetor do deslocamento"><line x1="10" y1="100" x2="190" y2="100" stroke="currentColor" stroke-opacity=".25"/><line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" stroke-opacity=".25"/>'+
-      '<path d="M100 100 L'+x2+' 100 L'+x2+' '+y2+'" fill="none" stroke="#1E62C9" stroke-dasharray="4 3" stroke-width="1.5"/>'+
+      '<path d="M100 100 L'+x2+' 100 L'+x2+' '+y2+'" fill="none" stroke="#2453C7" stroke-dasharray="4 3" stroke-width="1.5"/>'+
       '<path d="M122 100 A22 22 0 '+(a>180?1:0)+' 0 '+(100+22*Math.cos(ar))+' '+(100-22*Math.sin(ar))+'" fill="none" stroke="#2A8C46" stroke-width="2"/>'+
-      '<line x1="100" y1="100" x2="'+x2+'" y2="'+y2+'" stroke="#E0601A" stroke-width="3"/><circle cx="100" cy="100" r="4" fill="currentColor"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="#E0601A"/>'+
-      '<text x="'+((100+x2)/2)+'" y="'+(dy>0?114:94)+'" text-anchor="middle" font-size="11" fill="#1E62C9">ΔX</text><text x="'+(x2+(dx>=0?6:-6))+'" y="'+((100+y2)/2)+'" text-anchor="'+(dx>=0?'start':'end')+'" font-size="11" fill="#1E62C9">ΔY</text>'+
+      '<line x1="100" y1="100" x2="'+x2+'" y2="'+y2+'" stroke="#B7791F" stroke-width="3"/><circle cx="100" cy="100" r="4" fill="currentColor"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="#B7791F"/>'+
+      '<text x="'+((100+x2)/2)+'" y="'+(dy>0?114:94)+'" text-anchor="middle" font-size="11" fill="#2453C7">ΔX</text><text x="'+(x2+(dx>=0?6:-6))+'" y="'+((100+y2)/2)+'" text-anchor="'+(dx>=0?'start':'end')+'" font-size="11" fill="#2453C7">ΔY</text>'+
       '<text x="128" y="'+(a>180?122:90)+'" font-size="11" fill="#2A8C46">θ</text><text x="104" y="116" font-size="10" fill="currentColor">último ponto</text></svg>' };
   I.addEventListener('input',calc); calc() }
 
@@ -76,15 +76,15 @@ function plan(){ const T=g('cadPlT'), I=g('cadPlI'), D=g('cadPlD'), O=g('cadPlO'
   const calc=()=>{ if(tipo==='cil'){ const De=v('De'), t=v('t'), H=v('H'); if(!(De>0&&t>=0&&H>0&&t<De)){ O.textContent='Confira os valores.'; D.innerHTML=''; return }
       const Dm=De-t, C=Math.PI*Dm, err=Math.PI*De-C;
       O.innerHTML='D<sub>m</sub> = '+br(De,2)+' − '+br(t,2)+' = <b>'+br(Dm,2)+'</b><br>comprimento = π × '+br(Dm,2)+' = <b class="c1">'+br(C,1)+' mm</b><br>chapa: <b>'+br(C,1)+' × '+br(H,1)+'</b><br><span class="cad-cap">pelo diâmetro externo daria '+br(C+err,1)+' (sobra de '+br(err,1)+' = π·t)</span>';
-      const k=Math.min(220/C,110/H); D.innerHTML='<svg viewBox="0 0 260 150" width="100%" style="max-width:300px"><rect x="20" y="'+(130-H*k)+'" width="'+(C*k)+'" height="'+(H*k)+'" fill="rgba(30,98,201,.1)" stroke="#1E62C9" stroke-width="2"/><text x="'+(20+C*k/2)+'" y="146" text-anchor="middle" font-size="11" fill="#E0601A">π·Dm = '+br(C,1)+'</text><text x="'+(20+C*k/2)+'" y="'+(134-H*k/2)+'" text-anchor="middle" font-size="11" fill="currentColor">H = '+br(H,0)+'</text></svg>'; return }
+      const k=Math.min(220/C,110/H); D.innerHTML='<svg viewBox="0 0 260 150" width="100%" style="max-width:300px"><rect x="20" y="'+(130-H*k)+'" width="'+(C*k)+'" height="'+(H*k)+'" fill="rgba(30,98,201,.1)" stroke="#2453C7" stroke-width="2"/><text x="'+(20+C*k/2)+'" y="146" text-anchor="middle" font-size="11" fill="#B7791F">π·Dm = '+br(C,1)+'</text><text x="'+(20+C*k/2)+'" y="'+(134-H*k/2)+'" text-anchor="middle" font-size="11" fill="currentColor">H = '+br(H,0)+'</text></svg>'; return }
     const Dd=v('D'), d=v('d'), h=v('h'); if(!(Dd>d&&d>=0&&h>0)){ O.textContent='A boca maior precisa ser maior que a menor, e a altura maior que zero.'; D.innerHTML=''; return }
     const gq=Math.hypot(h,(Dd-d)/2), R=Dd*gq/(Dd-d), r=R-gq, th=180*Dd/R;
     O.innerHTML='g = √(h² + ((D − d)/2)²) = <b>'+br(gq,1)+'</b><br>R = D·g/(D − d) = <b class="c1">'+br(R,1)+'</b> · r = R − g = <b class="c1">'+br(r,1)+'</b><br>θ = 180° × D / R = <b class="c1">'+br(th,2)+'°</b>'+(th>360?'<br><b class="bad">θ passa de 360°: divida em '+Math.ceil(th/360)+' partes ou mais.</b>':th>180?'<br>Setor grande: muita gente divide em 2 partes iguais ('+br(th/2,2)+'° cada).':'')+'<br><span class="cad-cap">confere: arco maior = R·θ = '+br(R*th*Math.PI/180,1)+' = π·D = '+br(Math.PI*Dd,1)+'</span>';
     const T2=Math.min(th,359.9)*Math.PI/180, k=110/R, cx=130, cy=140, a0=Math.PI/2-T2/2, a1=Math.PI/2+T2/2;
     const P=(rr,a)=>[cx+rr*k*Math.cos(a),cy-rr*k*Math.sin(a)], A=P(R,a0), B=P(R,a1), a=P(r,a1), b=P(r,a0), big=T2>Math.PI?1:0;
-    D.innerHTML='<svg viewBox="0 0 260 160" width="100%" style="max-width:300px"><path d="M'+A[0]+' '+A[1]+' A'+(R*k)+' '+(R*k)+' 0 '+big+' 0 '+B[0]+' '+B[1]+' L'+a[0]+' '+a[1]+' A'+(r*k)+' '+(r*k)+' 0 '+big+' 1 '+b[0]+' '+b[1]+' Z" fill="rgba(30,98,201,.1)" stroke="#1E62C9" stroke-width="2"/>'+
+    D.innerHTML='<svg viewBox="0 0 260 160" width="100%" style="max-width:300px"><path d="M'+A[0]+' '+A[1]+' A'+(R*k)+' '+(R*k)+' 0 '+big+' 0 '+B[0]+' '+B[1]+' L'+a[0]+' '+a[1]+' A'+(r*k)+' '+(r*k)+' 0 '+big+' 1 '+b[0]+' '+b[1]+' Z" fill="rgba(30,98,201,.1)" stroke="#2453C7" stroke-width="2"/>'+
       '<line x1="'+cx+'" y1="'+cy+'" x2="'+A[0]+'" y2="'+A[1]+'" stroke="currentColor" stroke-dasharray="3 3" stroke-opacity=".5"/><line x1="'+cx+'" y1="'+cy+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="currentColor" stroke-dasharray="3 3" stroke-opacity=".5"/><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="currentColor"/>'+
-      '<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" font-size="11" fill="#E0601A">θ = '+br(th,1)+'°</text></svg>' };
+      '<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" font-size="11" fill="#B7791F">θ = '+br(th,1)+'°</text></svg>' };
   T.onclick=e=>{ const b=e.target.closest('button'); if(b){ tipo=b.dataset.t; monta() } };
   monta() }
 

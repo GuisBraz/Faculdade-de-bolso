@@ -4,7 +4,7 @@
    Figuras desenhadas aqui mesmo em SVG: P2 (plano xy), S3 (superfície 3D), ARV (árvore da cadeia) e esboços. */
 (function () {
   const Q = window.FDB_QUADROS = window.FDB_QUADROS || {};
-  const K = { ink: '#0E1F38', o: '#E0601A', b: '#1E62C9', g: '#22884A', r: '#C73A2C', p: '#6447BE', m: '#55667D' };
+  const K = { ink: '#14254A', o: '#B7791F', b: '#2453C7', g: '#22884A', r: '#C73A2C', p: '#6447BE', m: '#55667D' };
   const F = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
   const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
   const txt = (x, y, t, c, s, a) => '<text x="' + n1(x) + '" y="' + n1(y) + '" font-size="' + (s || 13) + '" fill="' + (c || K.ink) + '"' + (a ? ' text-anchor="' + a + '"' : '') + ' font-family="FDB Kalam,Kalam,cursive">' + t + '</text>';
@@ -589,7 +589,7 @@
   q.i4 = { t: 'Área sob y = x² com 4 retângulos', r: 'Receita: Δx = (b − a)/n → alturas nas pontas → soma f · Δx',
     b: [P2({ x: [-0.1, 1.15], y: [-0.1, 1.1], w: 300, h: 220, fill: (x, y) => { const k = Math.min(3, Math.floor(x * 4)); return x >= 0 && x <= 1 && y >= 0 && y <= ((k + 1) / 4) ** 2 }, fc: 'rgba(224,96,26,.22)', cv: [{ f: x => x * x, c: K.b, w: 2.6 }], tx: [[0.6, 0.15, 'direita', K.o, 12]] }),
       '#Largura | Δx = (1 − 0)/4', 'Δx = «b|1/4»',
-      { c: [['*esquerda (0, ¼, ½, ¾)', '¼ · (0 + 1/16 + 4/16 + 9/16)', '= 14/64 = «o|0,21875»'], ['*direita (¼, ½, ¾, 1)', '¼ · (1/16 + 4/16 + 9/16 + 1)', '= 30/64 = «o|0,46875»']] },
+      { c: [['*esquerda (0, ¼, ½, ¾)', '¼ · (0 + 1/16 + 4/16 + 9/16)', ' = 14/64 = «o|0,21875»'], ['*direita (¼, ½, ¾, 1)', '¼ · (1/16 + 4/16 + 9/16 + 1)', ' = 30/64 = «o|0,46875»']] },
       '~ x² cresce: a esquerda fica abaixo, a direita fica acima',
       '=0,21875 < A < 0,46875 (a exata é 1/3)'] };
   q.i5 = { t: '∫ₐᵇ c dx pela definição', r: 'Receita: Δx = (b − a)/n → todas as alturas valem c → soma → limite',
@@ -603,11 +603,11 @@
   q.i8 = { t: '∫ sen x: de 0 a π e de 0 a 2π', r: 'Receita: primitiva → F(b) − F(a) → para área, separe onde f troca de sinal',
     b: [P2({ x: [-0.3, 6.6], y: [-1.3, 1.3], w: 340, h: 180, fill: (x, y) => x >= 0 && x <= 6.283 && (Math.sin(x) >= 0 ? y >= 0 && y <= Math.sin(x) : y <= 0 && y >= Math.sin(x)), cv: [{ f: Math.sin, c: K.b, w: 2.6 }], tx: [[1.3, 0.4, '+2', K.g, 15], [4.4, -0.55, '−2', K.r, 15]] }),
       '#Primitiva | sen x → −cos x',
-      { c: [['*de 0 a π', '−cos π + cos 0', '= 1 + 1 = «o|2»'], ['*de 0 a 2π', '−cos 2π + cos 0', '= −1 + 1 = «r|0»']] },
+      { c: [['*de 0 a π', '−cos π + cos 0', ' = 1 + 1 = «o|2»'], ['*de 0 a 2π', '−cos 2π + cos 0', ' = −1 + 1 = «r|0»']] },
       '#Área de 0 a 2π | some os módulos', '|2| + |−2| = «o|4»',
       '=área [0, π] = 2 · ∫₀<sup>2π</sup> = 0 · área [0, 2π] = 4'] };
   q.i9 = { t: '∫₁³ eˣ dx e ∫₃⁶ dx/x', r: 'Receita: primitiva da tabela → F(b) − F(a)',
-    b: [{ c: [['*eˣ → eˣ', 'e³ − e¹', '= «o|e³ − e» ≈ 17,4'], ['*1/x → ln x', 'ln 6 − ln 3', '= ln(6/3) = «o|ln 2» ≈ 0,693']] },
+    b: [{ c: [['*eˣ → eˣ', 'e³ − e¹', ' = «o|e³ − e» ≈ 17,4'], ['*1/x → ln x', 'ln 6 − ln 3', ' = ln(6/3) = «o|ln 2» ≈ 0,693']] },
       '~ ln a − ln b = ln(a/b)', '=e³ − e · ln 2'] };
   q.i10 = { t: '∫ sen x cos x dx', r: 'Receita: u = o "de dentro" → du → troca tudo → integra → volta para x',
     b: ['#Escolher u | a derivada aparece fora', 'u = «b|sen x» → du = «b|cos x dx»',
@@ -618,7 +618,7 @@
       '#Limites novos | x → u', { c: [['*x = 1', 'u = ln 1 = «b|0»'], ['*x = e', 'u = ln e = «b|1»']] },
       '#Integrar | sem voltar para x', '∫₀¹ u du = ' + F('u²', '2') + ' |₀¹ = «o|1/2»', '=1/2'] };
   q.i12 = { t: '∫ √(2x + 1) dx e ∫ x/√(1 − 4x²) dx', r: 'Receita: u = de dentro da raiz → ajusta o número do du → potência → volta',
-    b: [{ c: [['*d) u = 2x + 1', 'du = 2 dx → dx = du/2', '∫ u<sup>1/2</sup> du/2', '= ½ · u<sup>3/2</sup>/(3/2)', '= «o|⅓(2x + 1)<sup>3/2</sup> + C»'], ['*e) u = 1 − 4x²', 'du = −8x dx → x dx = −du/8', '∫ u<sup>−1/2</sup>(−du/8)', '= −⅛ · u<sup>1/2</sup>/(1/2)', '= «o|−¼√(1 − 4x²) + C»']] },
+    b: [{ c: [['*d) u = 2x + 1', 'du = 2 dx → dx = du/2', '∫ u<sup>1/2</sup> du/2', ' = ½ · u<sup>3/2</sup>/(3/2)', ' = «o|⅓(2x + 1)<sup>3/2</sup> + C»'], ['*e) u = 1 − 4x²', 'du = −8x dx → x dx = −du/8', '∫ u<sup>−1/2</sup>(−du/8)', ' = −⅛ · u<sup>1/2</sup>/(1/2)', ' = «o|−¼√(1 − 4x²) + C»']] },
       '~ o número que falta no du entra dividindo', '=d) ⅓(2x + 1)<sup>3/2</sup> + C · e) −¼√(1 − 4x²) + C'] };
   q.i13 = { t: '∫₁² dx/(3 − 5x)² e ∫ (2x + 5)/(x² + 5x − 3) dx', r: 'Receita: u = de dentro → em definida troque os limites → em ∫du/u dá ln',
     b: ['#f) u = 3 − 5x | du = −5 dx', 'limites: x = 1 → u = −2 · x = 2 → u = −7',
@@ -665,15 +665,15 @@
     b: [P2({ x: [-3.5, 6], y: [-3, 5], w: 300, h: 250, tk: 2, fill: (x, y) => y >= -2 && y <= 4 && x <= y + 1 && x >= y * y / 2 - 3, cv: [{ p: t => [t * t / 2 - 3, t], t: [-3, 4.2], c: K.b, w: 2.4 }, { f: x => x - 1, c: K.o, w: 2.4 }], pt: [[-1, -2, K.r, '(−1, −2)'], [5, 4, K.r, '(5, 4)', -40, -8]] }),
       '#Tudo em y | x = …', { c: [['*reta (direita)', 'x = «b|y + 1»'], ['*parábola (esquerda)', 'x = «b|y²/2 − 3»']] },
       '#Interseções | y + 1 = y²/2 − 3', 'y² − 2y − 8 = 0 → «b|y = −2 e y = 4»',
-      '#Integrar | direita − esquerda', '∫₋₂⁴ (−y²/2 + y + 4) dy', '= [−y³/6 + y²/2 + 4y]₋₂⁴', '= 40/3 − (−14/3) = «o|18»',
+      '#Integrar | direita − esquerda', '∫₋₂⁴ (−y²/2 + y + 4) dy', ' = [−y³/6 + y²/2 + 4y]₋₂⁴', ' = 40/3 − (−14/3) = «o|18»',
       '=A = 18 u.a.'] };
   q.i22 = { t: 'Área entre y = 0, y = x e y = −x + 5', r: 'Receita: em x o teto muda (duas integrais) · em y é uma só',
     b: [P2({ x: [-0.5, 5.6], y: [-0.5, 3.2], w: 300, h: 190, tk: 1, fill: (x, y) => y >= 0 && y <= x && y <= 5 - x, cv: [{ f: x => x, c: K.b }, { f: x => 5 - x, c: K.o }], pt: [[2.5, 2.5, K.r, '(5/2, 5/2)']] }),
-      { c: [['*em x', '∫₀<sup>5/2</sup> x dx + ∫<sub>5/2</sub>⁵ (5 − x) dx', '= 25/8 + 25/8', '= «o|25/4»'], ['*em y', 'direita 5 − y · esquerda y', '∫₀<sup>5/2</sup> (5 − 2y) dy', '= [5y − y²]₀<sup>5/2</sup> = «o|25/4»']] },
+      { c: [['*em x', '∫₀<sup>5/2</sup> x dx + ∫<sub>5/2</sub>⁵ (5 − x) dx', ' = 25/8 + 25/8', ' = «o|25/4»'], ['*em y', 'direita 5 − y · esquerda y', '∫₀<sup>5/2</sup> (5 − 2y) dy', ' = [5y − y²]₀<sup>5/2</sup> = «o|25/4»']] },
       '~ em y foi uma integral só: escolha a variável que não divide a região', '=A = 25/4 u.a.'] };
   q.i23 = { t: 'Volume da esfera de raio r', r: 'Receita: círculo girando no eixo x → fatia = disco de raio y → A(x) = πy² → integre de −r a r',
     b: ['#Fatia | disco de raio y', 'x² + y² = r² → y² = «b|r² − x²»', 'A(x) = π(r² − x²)',
-      '#Integrar | de −r a r', 'π[r²x − x³/3]₋ᵣʳ = π[(r³ − r³/3) − (−r³ + r³/3)]', '= π · «o|(4/3)r³»', '=V = (4/3)πr³'] };
+      '#Integrar | de −r a r', 'π[r²x − x³/3]₋ᵣʳ = π[(r³ − r³/3) − (−r³ + r³/3)]', ' = π · «o|(4/3)r³»', '=V = (4/3)πr³'] };
   q.i24 = { t: '√x de 0 a 1 em torno do eixo x', r: 'Receita: encosta no eixo → disco → raio = √x → V = ∫ π raio²',
     b: ['#Raio | distância até o eixo x', 'R = √x → A(x) = π(√x)² = «b|πx»', '#Integrar | 0 a 1', '∫₀¹ πx dx = π · ½ = «o|π/2»', '=V = π/2'] };
   q.i25 = { t: 'y = x³, y = 8, x = 0 em torno do eixo y', r: 'Receita: eixo vertical → fatias em y → x em função de y → disco',
@@ -693,18 +693,18 @@
       '#Integrar', '2π∫₀¹ y(1 − y²) dy = 2π(½ − ¼) = «o|π/2»', '~ mesmo resultado dos discos «g|✓»', '=V = π/2'] };
   q.i29 = { t: 'y = x − x² em torno da reta x = 2', r: 'Receita: eixo x = 2 → raio = 2 − x · altura = x − x² → 2π∫',
     b: ['#Limites | x − x² = 0', 'x = 0 e x = 1', { c: [['*raio', 'até x = 2: «b|2 − x»'], ['*altura', '«b|x − x²»']] },
-      '#Integrar', '2π∫₀¹ (2 − x)(x − x²) dx = 2π∫₀¹ (x³ − 3x² + 2x) dx', '= 2π(¼ − 1 + 1) = «o|π/2»', '=V = π/2'] };
+      '#Integrar', '2π∫₀¹ (2 − x)(x − x²) dx = 2π∫₀¹ (x³ − 3x² + 2x) dx', ' = 2π(¼ − 1 + 1) = «o|π/2»', '=V = π/2'] };
 
   /* ================= MÓDULO 3 · Integrais duplas ================= */
   q.i30 = { t: '∬ (x − 3y²) dA nas duas ordens', r: 'Receita: integral de dentro com a outra letra congelada → depois a de fora',
-    b: [{ c: [['*dy primeiro (x congelado)', '∫₁² (x − 3y²) dy = [xy − y³]₁²', '= x − 7', '∫₀² (x − 7) dx = «o|−12»'], ['*dx primeiro (y congelado)', '∫₀² (x − 3y²) dx = [x²/2 − 3y²x]₀²', '= 2 − 6y²', '∫₁² (2 − 6y²) dy = «o|−12»']] },
+    b: [{ c: [['*dy primeiro (x congelado)', '∫₁² (x − 3y²) dy = [xy − y³]₁²', ' = x − 7', '∫₀² (x − 7) dx = «o|−12»'], ['*dx primeiro (y congelado)', '∫₀² (x − 3y²) dx = [x²/2 − 3y²x]₀²', ' = 2 − 6y²', '∫₁² (2 − 6y²) dy = «o|−12»']] },
       '~ Fubini: num retângulo a ordem não muda o valor', '=−12 nas duas ordens'] };
   q.i31 = { t: 'Volume sob z = 16 − x² − 2y² em [0, 2] × [0, 2]', r: 'Receita: V = ∬ f dA → iterada → de dentro → de fora',
     b: ['#Montar | dy dx', 'V = ∫₀² ∫₀² (16 − x² − 2y²) dy dx',
       '#De dentro | x congelado', '[16y − x²y − ⅔y³]₀² = 32 − 2x² − 16/3 = «b|80/3 − 2x²»',
       '#De fora', '∫₀² (80/3 − 2x²) dx = 160/3 − 16/3 = «o|48»', '=V = 48'] };
   q.i32 = { t: '∬ x²y dA em [0, 3] × [1, 2]', r: 'Receita: f = g(x) · h(y) → separa em duas integrais simples e multiplica',
-    b: [{ c: [['*∫₀³ x² dx', '= 27/3 = «b|9»'], ['*∫₁² y dy', '= (4 − 1)/2 = «b|3/2»']] }, '9 · 3/2 = «o|27/2»', '=∬ x²y dA = 27/2'] };
+    b: [{ c: [['*∫₀³ x² dx', ' = 27/3 = «b|9»'], ['*∫₁² y dy', ' = (4 − 1)/2 = «b|3/2»']] }, '9 · 3/2 = «o|27/2»', '=∬ x²y dA = 27/2'] };
   q.i37 = { t: 'Aula 25/11 · Ex. 1a · ∫₀³ ∫₁² x²y dy dx', r: 'Receita: resolva a integral de dentro primeiro (a outra letra é constante) → depois a de fora',
     b: ['f(x, y) = x²y · y: 1 → 2 e x: 0 → 3',
       '#De dentro (dy) | ∫ y dy = y²/2', '∫₁² x²y dy → x² · «b|y²/2» |₁² → x²·2²/2 − x²·1²/2', '→ 2x² − x²/2 → (4x² − x²)/2 = «b|3x²/2»', '~ x fica parado como constante',
@@ -735,7 +735,7 @@
       '#De fora | 0 a 2', '56/3 − 32/5 − 128/21 = (1960 − 672 − 640)/105 = «o|216/35»', '=V = 216/35 ≈ 6,17'] };
   q.i34 = { t: '∬ xy dA, região entre y = x − 1 e y² = 2x + 6', r: 'Receita: em x a região quebra → tipo II (x da esquerda até x da direita)',
     b: ['#Região | tipo II', '−2 ≤ y ≤ 4 · «b|y²/2 − 3 ≤ x ≤ y + 1»',
-      '#De dentro | y congelado', '∫ xy dx = ' + F('x²', '2') + ' y → ' + F('y', '2') + '[(y + 1)² − (y²/2 − 3)²]', '= −y⁵/8 + 2y³ + y² − 4y',
+      '#De dentro | y congelado', '∫ xy dx = ' + F('x²', '2') + ' y → ' + F('y', '2') + '[(y + 1)² − (y²/2 − 3)²]', ' = −y⁵/8 + 2y³ + y² − 4y',
       '#De fora | −2 a 4', '[−y⁶/48 + y⁴/2 + y³/3 − 2y²]₋₂⁴ = «o|36»', '=∬ xy dA = 36'] };
   q.i35 = { t: 'Inverter ∫₀² ∫<sub>x²</sub>⁴ f dy dx', r: 'Receita: leia a região → desenhe → releia na horizontal',
     b: [P2({ x: [-0.5, 2.6], y: [-0.5, 4.6], w: 220, h: 250, tk: 1, fill: (x, y) => x >= 0 && x <= 2 && y >= x * x && y <= 4, cv: [{ f: x => x * x, c: K.b, l: [1.4, 1.2, 'y = x²'] }, { f: () => 4, c: K.o }], ar: [[-0.3, 2.2, 1.5, 2.2, K.p]] }),

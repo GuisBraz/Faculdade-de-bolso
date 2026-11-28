@@ -88,10 +88,10 @@ function symFlip(){ const box=g('m1Sym'); if(!box) return; const L=[['K','Potás
 /* ===================== MODELOS: linha do tempo ===================== */
 const MOD=[['Demócrito','400 a.C.','<circle cx="30" cy="30" r="18" fill="#B9A27A"/>','Átomo = “indivisível” (a- negação + tomos, divisão). O mundo seria átomos e vazio. Ideia filosófica, sem experimento.','não testável'],
   ['Dalton','1803','<circle cx="30" cy="30" r="18" fill="#8D99A8"/><circle cx="24" cy="24" r="5" fill="#fff" opacity=".5"/>','Bola de bilhar: maciça, indivisível e indestrutível. Átomos do mesmo elemento são iguais; compostos são combinações em proporção fixa.','não explica a eletricidade nem por que os elementos são diferentes'],
-  ['Thomson','1897–1904','<circle cx="30" cy="30" r="19" fill="#F2C2A0"/><g fill="#1E62C9"><circle cx="22" cy="22" r="3"/><circle cx="37" cy="25" r="3"/><circle cx="27" cy="36" r="3"/><circle cx="39" cy="38" r="3"/><circle cx="18" cy="32" r="3"/></g>','“Pudim de passas”: massa positiva com elétrons incrustados. Veio dos raios catódicos (partículas negativas com massa, q/m = 1,76 × 10⁸ C/g).','não explica a estabilidade nem os isótopos'],
-  ['Rutherford','1911','<circle cx="30" cy="30" r="4" fill="#F26B1D"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="#8D99A8"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="#8D99A8" transform="rotate(60 30 30)"/><circle cx="52" cy="30" r="2.5" fill="#1E62C9"/>','Núcleo minúsculo, denso e positivo; elétrons numa eletrosfera enorme e quase vazia. Veio da folha de ouro.','pela física clássica o elétron giraria, emitiria luz e cairia no núcleo'],
-  ['Bohr','1913','<circle cx="30" cy="30" r="4" fill="#F26B1D"/><g fill="none" stroke="#8D99A8"><circle cx="30" cy="30" r="10"/><circle cx="30" cy="30" r="17"/><circle cx="30" cy="30" r="24"/></g><circle cx="47" cy="30" r="2.5" fill="#1E62C9"/>','Órbitas circulares com energia quantizada. O elétron só emite ou absorve luz ao pular de órbita: explica as linhas do hidrogênio.','só funciona para o hidrogênio e ignora o elétron como onda'],
-  ['Schrödinger','1926','<g fill="#1E62C9" opacity=".25"><circle cx="30" cy="30" r="20"/></g><g fill="#1E62C9" opacity=".35"><circle cx="30" cy="30" r="13"/></g><g fill="#1E62C9" opacity=".5"><circle cx="30" cy="30" r="7"/></g><circle cx="30" cy="30" r="3" fill="#F26B1D"/>','Modelo atual: o elétron é uma onda ψ. Não há trajetória; ψ² é a probabilidade de encontrá-lo. As regiões prováveis são os orbitais.','é o modelo usado hoje']];
+  ['Thomson','1897–1904','<circle cx="30" cy="30" r="19" fill="#F2C2A0"/><g fill="#2453C7"><circle cx="22" cy="22" r="3"/><circle cx="37" cy="25" r="3"/><circle cx="27" cy="36" r="3"/><circle cx="39" cy="38" r="3"/><circle cx="18" cy="32" r="3"/></g>','“Pudim de passas”: massa positiva com elétrons incrustados. Veio dos raios catódicos (partículas negativas com massa, q/m = 1,76 × 10⁸ C/g).','não explica a estabilidade nem os isótopos'],
+  ['Rutherford','1911','<circle cx="30" cy="30" r="4" fill="#B7791F"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="#8D99A8"/><ellipse cx="30" cy="30" rx="22" ry="9" fill="none" stroke="#8D99A8" transform="rotate(60 30 30)"/><circle cx="52" cy="30" r="2.5" fill="#2453C7"/>','Núcleo minúsculo, denso e positivo; elétrons numa eletrosfera enorme e quase vazia. Veio da folha de ouro.','pela física clássica o elétron giraria, emitiria luz e cairia no núcleo'],
+  ['Bohr','1913','<circle cx="30" cy="30" r="4" fill="#B7791F"/><g fill="none" stroke="#8D99A8"><circle cx="30" cy="30" r="10"/><circle cx="30" cy="30" r="17"/><circle cx="30" cy="30" r="24"/></g><circle cx="47" cy="30" r="2.5" fill="#2453C7"/>','Órbitas circulares com energia quantizada. O elétron só emite ou absorve luz ao pular de órbita: explica as linhas do hidrogênio.','só funciona para o hidrogênio e ignora o elétron como onda'],
+  ['Schrödinger','1926','<g fill="#2453C7" opacity=".25"><circle cx="30" cy="30" r="20"/></g><g fill="#2453C7" opacity=".35"><circle cx="30" cy="30" r="13"/></g><g fill="#2453C7" opacity=".5"><circle cx="30" cy="30" r="7"/></g><circle cx="30" cy="30" r="3" fill="#B7791F"/>','Modelo atual: o elétron é uma onda ψ. Não há trajetória; ψ² é a probabilidade de encontrá-lo. As regiões prováveis são os orbitais.','é o modelo usado hoje']];
 function tlW(){ const box=g('m1Tl'), out=g('m1TlO'); if(!box) return; let i=MOD.length-1;
   const draw=()=>{ box.innerHTML=MOD.map((m,k)=>'<button class="'+(k===i?'sel':'')+'" data-k="'+k+'"><svg viewBox="0 0 60 60" aria-hidden="true">'+m[2]+'</svg><b>'+m[0]+'</b><small>'+m[1]+'</small></button>').join('');
     box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ i=+b.dataset.k; draw() });
@@ -101,15 +101,15 @@ function tlW(){ const box=g('m1Tl'), out=g('m1TlO'); if(!box) return; let i=MOD.
 /* ===================== RUTHERFORD ===================== */
 function ruW(){ const cv=g('m1Ru'); if(!cv) return; const fit=tela(cv); let modo='r', P=[], cont={a:0,d:0,v:0}, flash=[];
   const nucY=H=>{ const ys=[]; for(let y=18;y<H-10;y+=36) ys.push(y); return ys };
-  const desenha=()=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, fx=W*.55; x.fillStyle='#0E1F38'; x.fillRect(0,0,W,Hh);
+  const desenha=()=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, fx=W*.55; x.fillStyle='#14254A'; x.fillRect(0,0,W,Hh);
     x.strokeStyle='rgba(255,255,255,.08)'; x.lineWidth=14; x.beginPath(); x.arc(fx,Hh/2,Math.min(W,Hh)*.62,0,7); x.stroke();
-    x.fillStyle='#4A5A72'; x.fillRect(16,Hh/2-24,46,48); x.fillStyle='#F26B1D'; x.font='700 11px Inter,sans-serif'; x.textAlign='center'; x.fillText('fonte α',39,Hh/2+38);
+    x.fillStyle='#4A5A72'; x.fillRect(16,Hh/2-24,46,48); x.fillStyle='#B7791F'; x.font='700 11px Inter,sans-serif'; x.textAlign='center'; x.fillText('fonte α',39,Hh/2+38);
     x.fillStyle='rgba(227,162,26,.18)'; x.fillRect(fx-7,0,14,Hh);
     nucY(Hh).forEach(y=>{ if(modo==='r'){ x.fillStyle='#E3A21A'; x.beginPath(); x.arc(fx,y,2.5,0,7); x.fill() } else { x.fillStyle='rgba(242,194,160,.45)'; x.beginPath(); x.arc(fx,y,17,0,7); x.fill(); x.fillStyle='#6FA3F2'; for(let k=0;k<4;k++){ x.beginPath(); x.arc(fx-8+k*5,y-6+(k%2)*10,1.6,0,7); x.fill() } } });
     flash.forEach(f=>{ x.fillStyle='rgba(120,255,160,'+Math.min(1,f.l/30)+')'; x.beginPath(); x.arc(f.x,f.y,2.2,0,7); x.fill() });
-    P.forEach(p=>{ x.strokeStyle='rgba(242,107,29,.55)'; x.lineWidth=1; x.beginPath(); p.tr.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.stroke(); if(p.vivo){ x.fillStyle='#FF9A5C'; x.beginPath(); x.arc(p.x,p.y,2.4,0,7); x.fill() } });
+    P.forEach(p=>{ x.strokeStyle='rgba(183,121,31,.55)'; x.lineWidth=1; x.beginPath(); p.tr.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.stroke(); if(p.vivo){ x.fillStyle='#FF9A5C'; x.beginPath(); x.arc(p.x,p.y,2.4,0,7); x.fill() } });
     x.fillStyle='#fff'; x.textAlign='left'; x.font='700 12px Inter,sans-serif'; x.fillText(modo==='r'?'folha de ouro (núcleos ●)':'folha de ouro (pudins de Thomson)',fx+12,16) };
-  const out=()=>{ const t=cont.a+cont.d+cont.v; g('m1RuO').innerHTML=t?'Atravessaram retas: <b>'+cont.a+'</b> ('+nf(cont.a/t*100,0)+'%) · desviaram: <b>'+cont.d+'</b> · <b style="color:#F26B1D">voltaram: '+cont.v+'</b>'+(modo==='t'&&!cont.v?'<br>No pudim de Thomson a carga positiva está espalhada: força fraca demais para fazer a alfa voltar.':modo==='r'&&cont.v?'<br>As que voltaram passaram muito perto de um núcleo: toda a carga positiva concentrada num ponto.':''):'Aperte Disparar.' };
+  const out=()=>{ const t=cont.a+cont.d+cont.v; g('m1RuO').innerHTML=t?'Atravessaram retas: <b>'+cont.a+'</b> ('+nf(cont.a/t*100,0)+'%) · desviaram: <b>'+cont.d+'</b> · <b style="color:#B7791F">voltaram: '+cont.v+'</b>'+(modo==='t'&&!cont.v?'<br>No pudim de Thomson a carga positiva está espalhada: força fraca demais para fazer a alfa voltar.':modo==='r'&&cont.v?'<br>As que voltaram passaram muito perto de um núcleo: toda a carga positiva concentrada num ponto.':''):'Aperte Disparar.' };
   const anda=laco(cv,dt=>{ const T=fit(); if(!T) return false; const {W,H:Hh}=T, fx=W*.55, ys=nucY(Hh), v=420*dt*(RM?6:1);
     P.forEach(p=>{ if(!p.vivo) return; if(!p.passou&&p.x>=fx){ p.passou=true; let ny=ys.reduce((a,b)=>Math.abs(b-p.y)<Math.abs(a-p.y)?b:a), b=p.y-ny;
         let th; if(modo==='r'){ const D=.45; th=2*Math.atan(D/(2*Math.max(.05,Math.abs(b)))) } else th=(Math.random()*.03);
@@ -127,14 +127,14 @@ function ruW(){ const cv=g('m1Ru'); if(!cv) return; const fit=tela(cv); let modo
 /* ===================== MONTE UM ÁTOMO ===================== */
 function atW(){ const cv=g('m1At'); if(!cv) return; const fit=tela(cv); const S={p:6,n:6,e:6}; let fase=0;
   const LIM={p:[1,54],n:[0,80],e:[0,60]};
-  const st=g('m1AtSt'); st.innerHTML=[['p','Prótons','#E8644B'],['n','Nêutrons','#8D99A8'],['e','Elétrons','#1E62C9']].map(([k,t,c])=>'<div><span style="color:'+c+'">●</span> '+t+'<button data-k="'+k+'" data-d="-1" aria-label="menos">−</button><b id="m1At_'+k+'"></b><button data-k="'+k+'" data-d="1" aria-label="mais">+</button></div>').join('');
+  const st=g('m1AtSt'); st.innerHTML=[['p','Prótons','#E8644B'],['n','Nêutrons','#8D99A8'],['e','Elétrons','#2453C7']].map(([k,t,c])=>'<div><span style="color:'+c+'">●</span> '+t+'<button data-k="'+k+'" data-d="-1" aria-label="menos">−</button><b id="m1At_'+k+'"></b><button data-k="'+k+'" data-d="1" aria-label="mais">+</button></div>').join('');
   st.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; S[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],S[k]+ +b.dataset.d)); upd() });
   const EXS=[['⁴⁰Ca',20,20,20],['⁸⁸Sr',38,50,38],['⁵⁹Co',27,32,27],['⁶⁰Co (gamagrafia)',27,33,27],['¹²C',6,6,6],['¹⁴C (datação)',6,8,6],['Na⁺',11,12,10],['Cl⁻',17,18,18],['Fe³⁺',26,30,23],['O²⁻',8,8,10]];
   g('m1AtEx').innerHTML=EXS.map((e,i)=>'<button data-i="'+i+'">'+e[0]+'</button>').join(''); g('m1AtEx').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const e=EXS[+b.dataset.i]; S.p=e[1]; S.n=e[2]; S.e=e[3]; upd() });
   const draw=()=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, cx=W/2, cy=Hh/2; x.clearRect(0,0,W,Hh);
     const q=S.p-S.e, m=S.e>0?(q>=0?config(S.p,q):config(S.p,q)):{}, sh=camadas(m), R=Math.min(W,Hh)/2-14, nN=S.p+S.n, rn=Math.max(9,Math.sqrt(nN)*3.2);
     sh.forEach((c,i)=>{ const r=rn+12+(R-rn-12)*(i+1)/Math.max(sh.length,1); x.strokeStyle='rgba(30,98,201,.25)'; x.lineWidth=1; x.beginPath(); x.arc(cx,cy,r,0,7); x.stroke();
-      for(let k=0;k<c;k++){ const a=k/c*Math.PI*2+fase*(1.2/(i+1)); x.fillStyle='#1E62C9'; x.beginPath(); x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3.6,0,7); x.fill() } });
+      for(let k=0;k<c;k++){ const a=k/c*Math.PI*2+fase*(1.2/(i+1)); x.fillStyle='#2453C7'; x.beginPath(); x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3.6,0,7); x.fill() } });
     let rng=1; const rnd=()=>{ rng=(rng*16807)%2147483647; return rng/2147483647 };
     for(let k=0;k<nN;k++){ const rr=rn*Math.sqrt(rnd()), a=rnd()*7; const isP=k<S.p; x.fillStyle=isP?'#E8644B':'#8D99A8'; x.beginPath(); x.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,4.2,0,7); x.fill(); x.strokeStyle='rgba(0,0,0,.25)'; x.stroke() } };
   const upd=()=>{ ['p','n','e'].forEach(k=>g('m1At_'+k).textContent=S[k]); const A=S.p+S.n, q=S.p-S.e, s=sym(S.p);
@@ -171,7 +171,7 @@ function feW(){ const cv=g('m1Fe'); if(!cv) return; const fit=tela(cv), L=g('m1F
     x.fillStyle='#A9B3BF'; x.fillRect(px,Hh*.1,16,Hh*.8); x.fillStyle=css('--ink2')||'#555'; x.font='700 11px Inter,sans-serif'; x.textAlign='center'; x.fillText('Na',px+8,Hh*.95);
     fot.forEach(f=>{ f.t+=dt*1.6; const fx=70+(px-70)*f.t; x.strokeStyle=cor; x.lineWidth=2; x.beginPath(); for(let k=0;k<14;k++){ const xx=fx-14+k; const yy=f.y+Math.sin(k*1.4)*3; k?x.lineTo(xx,yy):x.moveTo(xx,yy) } x.stroke();
       if(f.t>=1){ f.ok=1; chegou++; if(ke>0){ sai++; ele.push({x:px+18,y:f.y,vx:60+90*Math.sqrt(ke),vy:(Math.random()-.5)*60}) } } });
-    fot=fot.filter(f=>!f.ok); ele.forEach(e=>{ e.x+=e.vx*dt; e.y+=e.vy*dt; x.fillStyle='#1E62C9'; x.beginPath(); x.arc(e.x,e.y,3.2,0,7); x.fill(); x.fillStyle='#fff'; x.font='700 7px Inter'; x.fillText('−',e.x,e.y+2.5) }); ele=ele.filter(e=>e.x<W+5);
+    fot=fot.filter(f=>!f.ok); ele.forEach(e=>{ e.x+=e.vx*dt; e.y+=e.vy*dt; x.fillStyle='#2453C7'; x.beginPath(); x.arc(e.x,e.y,3.2,0,7); x.fill(); x.fillStyle='#fff'; x.font='700 7px Inter'; x.fillText('−',e.x,e.y+2.5) }); ele=ele.filter(e=>e.x<W+5);
     if(Math.random()<.15) info(); return !RM });
   L.oninput=I.oninput=()=>{ sai=chegou=0; info(); anda() }; info(); return anda }
 
@@ -187,17 +187,17 @@ function boW(){ const cv=g('m1Bo'), ce=g('m1BoE'); if(!cv) return; const fit=tel
   const info=()=>{ if(ni===nf2){ g('m1BoO').innerHTML='Escolha órbitas diferentes.'; return } const dE=En(nf2)-En(ni), lam=H*C/Math.abs(dE), nm=lam*1e9, cor=corLambda(nm);
     g('m1BoO').innerHTML='E<sub>'+ni+'</sub> = '+sci(En(ni))+' J → E<sub>'+nf2+'</sub> = '+sci(En(nf2))+' J<br>ΔE = <b>'+sci(dE)+' J</b> → '+(dE<0?'<b>emite</b>':'<b>absorve</b>')+' um fóton<br>λ = hc/|ΔE| = <b>'+nf(nm,0)+' nm</b> · '+regiao(lam)+(cor?' · <b style="color:'+cor+'">'+nomeCor(nm)+'</b>':'')+(dE<0?'<br>Série de '+serie(nf2):'') };
   const draw=(ph)=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, cx=W/2, cy=Hh/2, R=Math.min(W,Hh)/2-10; x.clearRect(0,0,W,Hh);
-    for(let k=1;k<=6;k++){ x.strokeStyle=k===ni||k===nf2?'rgba(242,107,29,.7)':'rgba(30,98,201,.25)'; x.lineWidth=k===ni||k===nf2?1.6:1; x.beginPath(); x.arc(cx,cy,R*rr(k),0,7); x.stroke(); x.fillStyle=css('--ink2')||'#555'; x.font='600 10px Inter,sans-serif'; x.textAlign='left'; x.fillText('n='+k,cx+R*rr(k)*.707+2,cy-R*rr(k)*.707-2) }
+    for(let k=1;k<=6;k++){ x.strokeStyle=k===ni||k===nf2?'rgba(183,121,31,.7)':'rgba(30,98,201,.25)'; x.lineWidth=k===ni||k===nf2?1.6:1; x.beginPath(); x.arc(cx,cy,R*rr(k),0,7); x.stroke(); x.fillStyle=css('--ink2')||'#555'; x.font='600 10px Inter,sans-serif'; x.textAlign='left'; x.fillText('n='+k,cx+R*rr(k)*.707+2,cy-R*rr(k)*.707-2) }
     x.fillStyle='#E8644B'; x.beginPath(); x.arc(cx,cy,5,0,7); x.fill();
-    const r=ph?R*(rr(ni)+(rr(nf2)-rr(ni))*ph.k):R*rr(n); const ex=cx+Math.cos(ang)*r, ey=cy+Math.sin(ang)*r; x.fillStyle='#1E62C9'; x.beginPath(); x.arc(ex,ey,5,0,7); x.fill();
+    const r=ph?R*(rr(ni)+(rr(nf2)-rr(ni))*ph.k):R*rr(n); const ex=cx+Math.cos(ang)*r, ey=cy+Math.sin(ang)*r; x.fillStyle='#2453C7'; x.beginPath(); x.arc(ex,ey,5,0,7); x.fill();
     if(ph&&ph.f!=null){ const nm=H*C/Math.abs(En(nf2)-En(ni))*1e9, cor=corLambda(nm)||'#9A7CE0', emite=nf2<ni; const d=emite?ph.f*R*1.2:(1-ph.f)*R*1.2, a=ang+.6;
       x.strokeStyle=cor; x.lineWidth=2.5; x.beginPath(); for(let k=0;k<30;k++){ const s=d+k*1.6, yy=Math.sin(k*.9)*4; const px=ex+Math.cos(a)*s-Math.sin(a)*yy, py=ey+Math.sin(a)*s+Math.cos(a)*yy; k?x.lineTo(px,py):x.moveTo(px,py) } x.stroke() }
     x.fillStyle=css('--ink2')||'#555'; x.textAlign='center'; x.font='600 10px Inter,sans-serif'; x.fillText('raios fora de escala (r ∝ n²)',cx,Hh-4) };
   const drawE=(k)=>{ const T=fitE(); if(!T) return; const {x,W,H:Hh}=T, y=E=>14+(Hh-40)*(E/(-RH)); x.clearRect(0,0,W,Hh);
     x.fillStyle=css('--ink2')||'#555'; x.font='600 10px Inter,sans-serif'; x.textAlign='left'; x.fillText('E = 0 (livre)',4,10); x.setLineDash([3,3]); x.strokeStyle='rgba(0,0,0,.2)'; x.beginPath(); x.moveTo(0,14); x.lineTo(W,14); x.stroke(); x.setLineDash([]);
-    for(let q=1;q<=6;q++){ const yy=y(En(q)); x.strokeStyle=q===ni||q===nf2?'#F26B1D':css('--ink')||'#222'; x.lineWidth=q===ni||q===nf2?2.2:1.2; x.beginPath(); x.moveTo(W*.18,yy); x.lineTo(W*.95,yy); x.stroke(); if(q<=3||q===6){ x.fillStyle=css('--ink2')||'#555'; x.fillText('n='+q,2,yy+3) } }
+    for(let q=1;q<=6;q++){ const yy=y(En(q)); x.strokeStyle=q===ni||q===nf2?'#B7791F':css('--ink')||'#222'; x.lineWidth=q===ni||q===nf2?2.2:1.2; x.beginPath(); x.moveTo(W*.18,yy); x.lineTo(W*.95,yy); x.stroke(); if(q<=3||q===6){ x.fillStyle=css('--ink2')||'#555'; x.fillText('n='+q,2,yy+3) } }
     x.fillText(sci(En(1),2)+' J',W*.4,y(En(1))-4);
-    if(ni!==nf2){ const nm=H*C/Math.abs(En(nf2)-En(ni))*1e9; seta(x,W*.58,y(En(ni)),W*.58,y(En(nf2)),corLambda(nm)||'#F26B1D') } };
+    if(ni!==nf2){ const nm=H*C/Math.abs(En(nf2)-En(ni))*1e9; seta(x,W*.58,y(En(ni)),W*.58,y(En(nf2)),corLambda(nm)||'#B7791F') } };
   function seta(x,x0,y0,x1,y1,c){ x.strokeStyle=c; x.fillStyle=c; x.lineWidth=3; x.beginPath(); x.moveTo(x0,y0); x.lineTo(x1,y1); x.stroke(); const s=y1>y0?1:-1; x.beginPath(); x.moveTo(x1,y1); x.lineTo(x1-6,y1-9*s); x.lineTo(x1+6,y1-9*s); x.fill() }
   const upI=chips('m1BoI',()=>ni,v=>ni=v), upF=chips('m1BoF',()=>nf2,v=>nf2=v);
   const gira=laco(cv,(dt,t)=>{ ang+=dt*(2.2/Math.max(1,(anim?ni:n))); if(anim){ anim.t+=dt; const k=Math.min(1,anim.t/.6); const emite=nf2<ni; const ph=emite?{k,f:k>=1?Math.min(1,(anim.t-.6)/.9):null}:{k:anim.t<.9?0:Math.min(1,(anim.t-.9)/.6),f:anim.t<.9?anim.t/.9:null}; draw(ph); if(anim.t>1.6){ anim=null; n=nf2; drawE() } } else draw(); return !RM||!!anim });
@@ -219,7 +219,7 @@ function orbW(){ const cv=g('m1Orb'); if(!cv) return; const fit=tela(cv); let se
   const pick=i=>{ sel=i; const o=ORBS[i]; P.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('sel',k===i));
     if(o[3]==='p3'){ pts=[...nuvem(2,1,'px',1300).map(p=>[...p.slice(0,3),2]),...nuvem(2,1,'py',1300).map(p=>[...p.slice(0,3),3]),...nuvem(2,1,'pz',1300).map(p=>[...p.slice(0,3),4])] } else pts=nuvem(o[1],o[2],o[3],3800);
     g('m1OrbO').innerHTML='<b>'+o[0].replace('_',' ')+'</b> · n = '+o[1]+', l = '+o[2]+' ('+LL[o[2]]+') · '+ORBINFO[o[0]]+'<br><small>Cores = sinal da função de onda (fase + e −), importante quando os orbitais se juntam nas ligações.</small>'; draw() };
-  const COR=['#1E62C9','#F26B1D','#E8644B','#22884A','#1E62C9'];
+  const COR=['#2453C7','#B7791F','#E8644B','#22884A','#2453C7'];
   const draw=()=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, s=Math.min(W,Hh)*.48, cx=W/2, cy=Hh/2; x.clearRect(0,0,W,Hh);
     const cyw=Math.cos(yaw),syw=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
     const pr=(X,Y,Z)=>{ const x1=X*cyw+Y*syw, y1=-X*syw+Y*cyw; const y2=y1*cp-Z*sp, z2=y1*sp+Z*cp; return [cx+x1*s,cy-z2*s,y2] };
@@ -250,7 +250,7 @@ function qnW(){ const b=g('m1Qn'); if(!b) return; const S={n:4,l:2,ml:-1,ms:.5};
 function pauW(){ const sv=g('m1Pau'); if(!sv) return; const POS={}; let h='';
   for(let n=1;n<=7;n++) for(let l=0;l<4&&l<n;l++){ if(n===7&&l>1||n===6&&l>2||n===5&&l>3) continue; const x=30+l*72, y=24+(n-1)*40; POS[n+LL[l]]=[x,y]; h+='<g class="m1-ps" data-k="'+n+LL[l]+'"><rect x="'+(x-22)+'" y="'+(y-14)+'" width="44" height="26" rx="8"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+n+LL[l]+'</text></g>' }
   let d=''; for(let s=1;s<=8;s++){ const ks=ORDF.map(nome2).filter(k=>+k[0]+LL.indexOf(k[1])===s); if(ks.length<1) continue; const a=POS[ks[0]], b=POS[ks[ks.length-1]]; if(ks.length>1) d+='<line x1="'+(a[0]+16)+'" y1="'+(a[1]-12)+'" x2="'+(b[0]-16)+'" y2="'+(b[1]+12)+'" class="m1-pl" marker-end="url(#m1ar)"/>' }
-  sv.innerHTML='<defs><marker id="m1ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F26B1D"/></marker></defs>'+d+h;
+  sv.innerHTML='<defs><marker id="m1ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>'+d+h;
   const ord=g('m1Ord'); ord.innerHTML=ORDF.map(nome2).map(k=>'<span data-k="'+k+'">'+k+'<small>'+cap(LL.indexOf(k[1]))+'</small></span>').join('');
   let tm=0; g('m1PauGo').onclick=()=>{ clearTimeout(tm); const ks=ORDF.map(nome2); sv.querySelectorAll('.m1-ps').forEach(e=>e.classList.remove('on')); ord.querySelectorAll('span').forEach(e=>e.classList.remove('on')); let i=0;
     const st=()=>{ const k=ks[i]; sv.querySelector('[data-k="'+k+'"]')?.classList.add('on'); ord.querySelector('[data-k="'+k+'"]')?.classList.add('on'); if(++i<ks.length) tm=setTimeout(st,RM?0:260) }; st() } }
@@ -263,7 +263,7 @@ function cfgW(){ const Z=g('m1CfZ'); if(!Z) return; let q=0, tm=0; const cv=g('m
   const caixas=(m,lim)=>{ let left=lim, h=''; for(const k of ordem(m)){ const l=LL.indexOf(k[1]), o=2*l+1, e=m[k]; let use=Math.min(e,Math.max(0,left)); left-=e; const box=Array(o).fill(0);
       for(let i=0;i<use;i++){ box[i<o?i:i-o]+= 1 } h+='<div class="m1-sub"><div class="m1-bx">'+box.map((c,i)=>'<span>'+(c>=1?'<i class="u">↑</i>':'')+(c>=2?'<i class="d">↓</i>':'')+'</span>').join('')+'</div><small>'+k+sup(e)+'</small></div>' } return h };
   const draw=m=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, sh=camadas(m), cx=W/2, cy=Hh/2, R=Hh/2-8; x.clearRect(0,0,W,Hh); const L='KLMNOPQ';
-    sh.forEach((c,i)=>{ const r=14+(R-14)*(i+1)/sh.length; x.strokeStyle='rgba(30,98,201,.3)'; x.beginPath(); x.ellipse(cx,cy,r*1.9,r,0,0,7); x.stroke(); for(let k=0;k<c;k++){ const a=k/c*7-1.57; x.fillStyle=i===sh.length-1?'#F26B1D':'#1E62C9'; x.beginPath(); x.arc(cx+Math.cos(a)*r*1.9,cy+Math.sin(a)*r,3,0,7); x.fill() }
+    sh.forEach((c,i)=>{ const r=14+(R-14)*(i+1)/sh.length; x.strokeStyle='rgba(30,98,201,.3)'; x.beginPath(); x.ellipse(cx,cy,r*1.9,r,0,0,7); x.stroke(); for(let k=0;k<c;k++){ const a=k/c*7-1.57; x.fillStyle=i===sh.length-1?'#B7791F':'#2453C7'; x.beginPath(); x.arc(cx+Math.cos(a)*r*1.9,cy+Math.sin(a)*r,3,0,7); x.fill() }
       x.fillStyle=css('--ink2')||'#555'; x.font='700 10px Inter,sans-serif'; x.fillText(L[i]+' '+c,cx+r*1.9+3,cy+3) });
     x.fillStyle='#E8644B'; x.beginPath(); x.arc(cx,cy,9,0,7); x.fill(); x.fillStyle='#fff'; x.textAlign='center'; x.font='700 9px Inter,sans-serif'; x.fillText(sym(+Z.value),cx,cy+3); x.textAlign='left' };
   const upd=(anim)=>{ clearTimeout(tm); const z=+Z.value; const qq=Math.min(q,z); const m=config(z,qq), e=z-qq; g('m1CfZv').textContent=z+' · '+nome(z)+' ('+sym(z)+')'; g('m1CfQv').textContent=q===0?'neutro':(q>0?'+':'−')+Math.abs(q);
@@ -274,7 +274,7 @@ function cfgW(){ const Z=g('m1CfZ'); if(!Z) return; let q=0, tm=0; const cv=g('m
 
 /* ===================== MAPA DE CALOR ===================== */
 function ptW(){ const box=g('m1Pt'); if(!box) return; let prop='raio', A=null, B=null;
-  const PROPS={raio:['Raio atômico','pm',z=>RAIO[z-1],['#FFE7C2','#F26B1D']],ei:['Energia de ionização','kJ/mol',z=>EI[z-1],['#DCE8FA','#1E62C9']],ae:['Afinidade eletrônica','kJ/mol',z=>AE[z-1],['#E4F4E8','#22884A']],zef:['Z efetiva (simples)','',z=>ZEF(z),['#F1E6FA','#6447BE']],met:['Metal × ametal','',z=>z,null]};
+  const PROPS={raio:['Raio atômico','pm',z=>RAIO[z-1],['#FFE7C2','#B7791F']],ei:['Energia de ionização','kJ/mol',z=>EI[z-1],['#DCE8FA','#2453C7']],ae:['Afinidade eletrônica','kJ/mol',z=>AE[z-1],['#E4F4E8','#22884A']],zef:['Z efetiva (simples)','',z=>ZEF(z),['#F1E6FA','#6447BE']],met:['Metal × ametal','',z=>z,null]};
   g('m1PrP').innerHTML=Object.entries(PROPS).map(([k,v])=>'<button data-k="'+k+'">'+v[0]+'</button>').join('');
   g('m1PrP').querySelectorAll('button').forEach(b=>b.onclick=()=>{ prop=b.dataset.k; draw() });
   const mix=(a,b,t)=>{ const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)); const A1=h(a),B1=h(b); return 'rgb('+A1.map((v,i)=>Math.round(v+(B1[i]-v)*t)).join(',')+')' };
@@ -306,13 +306,13 @@ function isoW(){ const cv=g('m1Iso'); if(!cv) return; const fit=tela(cv); let s=
     ['Grupo 2 (M²⁺)',[['Be²⁺',4,2,45],['Mg²⁺',12,10,72],['Ca²⁺',20,18,100],['Sr²⁺',38,36,118]],'Mesma carga, cada vez mais camadas: cresce descendo (ED1 questão 16c).']];
   g('m1IsoP').innerHTML=SER.map((v,i)=>'<button data-i="'+i+'">'+v[0]+'</button>').join(''); g('m1IsoP').querySelectorAll('button').forEach(b=>b.onclick=()=>{ s=+b.dataset.i; draw() });
   const draw=()=>{ g('m1IsoP').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('sel',i===s)); const T=fit(); if(!T) return; const {x,W,H:Hh}=T, L=SER[s][1], mx=Math.max(...L.map(e=>e[3])), sc=(Hh/2-18)/mx, w=W/L.length;
-    x.clearRect(0,0,W,Hh); L.forEach(([t,p,e,r],i)=>{ const cx=w*(i+.5), cy=Hh/2-6, rr=r*sc; const gr=x.createRadialGradient(cx-rr*.3,cy-rr*.3,rr*.1,cx,cy,rr); gr.addColorStop(0,'#fff'); gr.addColorStop(1,p>e?'#F26B1D':p<e?'#1E62C9':'#8D99A8'); x.fillStyle=gr; x.beginPath(); x.arc(cx,cy,rr,0,7); x.fill();
+    x.clearRect(0,0,W,Hh); L.forEach(([t,p,e,r],i)=>{ const cx=w*(i+.5), cy=Hh/2-6, rr=r*sc; const gr=x.createRadialGradient(cx-rr*.3,cy-rr*.3,rr*.1,cx,cy,rr); gr.addColorStop(0,'#fff'); gr.addColorStop(1,p>e?'#B7791F':p<e?'#2453C7':'#8D99A8'); x.fillStyle=gr; x.beginPath(); x.arc(cx,cy,rr,0,7); x.fill();
       x.fillStyle=css('--ink')||'#222'; x.textAlign='center'; x.font='800 13px Inter,sans-serif'; x.fillText(t,cx,cy+4); x.font='600 10px Inter,sans-serif'; x.fillStyle=css('--ink2')||'#555'; x.fillText(p+' p⁺ · '+e+' e⁻ · '+r+' pm',cx,Hh-6) });
     g('m1IsoO').innerHTML=SER[s][2]+' <small>(raios iônicos em pm; laranja = cátion, azul = ânion, cinza = átomo)</small>' };
   return draw }
 function ieW(){ const cv=g('m1Ie'); if(!cv) return; const fit=tela(cv); const V=[578,1817,2745,11577];
   return ()=>{ const T=fit(); if(!T) return; const {x,W,H:Hh}=T, mx=12000, bw=W/6; x.clearRect(0,0,W,Hh);
-    V.forEach((v,i)=>{ const h=(Hh-40)*v/mx, X=bw*(i+1); x.fillStyle=i<3?'#1E62C9':'#C73A2C'; x.fillRect(X-bw*.3,Hh-22-h,bw*.6,h); x.fillStyle=css('--ink')||'#222'; x.textAlign='center'; x.font='700 12px Inter,sans-serif'; x.fillText(nf(v,0),X,Hh-26-h); x.font='600 11px Inter,sans-serif'; x.fillText('I'+'₁₂₃₄'[i],X,Hh-6) });
+    V.forEach((v,i)=>{ const h=(Hh-40)*v/mx, X=bw*(i+1); x.fillStyle=i<3?'#2453C7':'#C73A2C'; x.fillRect(X-bw*.3,Hh-22-h,bw*.6,h); x.fillStyle=css('--ink')||'#222'; x.textAlign='center'; x.font='700 12px Inter,sans-serif'; x.fillText(nf(v,0),X,Hh-26-h); x.font='600 11px Inter,sans-serif'; x.fillText('I'+'₁₂₃₄'[i],X,Hh-6) });
     x.fillStyle='#C73A2C'; x.textAlign='left'; x.font='700 12px Inter,sans-serif'; x.fillText('salto! o 4º elétron sai do cerne [Ne]',bw*1.6,26) } }
 
 /* ===================== ÍNDICE DO ED1 ===================== */

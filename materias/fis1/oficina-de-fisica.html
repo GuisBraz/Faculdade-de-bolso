@@ -254,7 +254,7 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
 .vt{font-family:var(--f-math);font-style:italic}
 .m3-graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0;color:var(--ink)}.m3-graf svg{width:100%;height:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px}
 </style>
-<link rel="stylesheet" href="../../css/fdb-v2.css">
+<link rel="stylesheet" href="../../css/fdb-v2.css?v=3">
 <script src="../../js/tema.js?v=1"></script>
 <script src="../../dados/aulas.js"></script>
 <script src="../../js/fdb-ui.js" defer></script>
@@ -1572,11 +1572,11 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
   <div class="m3-graf">
     <svg viewBox="0 0 300 180" role="img" aria-label="Força constante: impulso é a área do retângulo"><defs><pattern id="hj1" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#C0392B" stroke-width="2"/></pattern></defs>
       <path d="M40 20 V150 H280" fill="none" stroke="currentColor" stroke-width="2"/><text x="28" y="22" font-size="13" fill="currentColor">F</text><text x="276" y="168" font-size="13" fill="currentColor">t</text>
-      <rect x="40" y="60" width="200" height="90" fill="url(#hj1)" fill-opacity=".55"/><line x1="40" y1="60" x2="240" y2="60" stroke="#1E62C9" stroke-width="3"/><text x="140" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#C0392B">A = J</text>
+      <rect x="40" y="60" width="200" height="90" fill="url(#hj1)" fill-opacity=".55"/><line x1="40" y1="60" x2="240" y2="60" stroke="#2453C7" stroke-width="3"/><text x="140" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#C0392B">A = J</text>
       <text x="150" y="176" text-anchor="middle" font-size="12" fill="currentColor">força constante ou média: J = F·Δt</text></svg>
     <svg viewBox="0 0 300 180" role="img" aria-label="Força variável: impulso é a área sob a curva"><defs><pattern id="hj2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#C0392B" stroke-width="2"/></pattern></defs>
       <path d="M40 20 V150 H280" fill="none" stroke="currentColor" stroke-width="2"/><text x="28" y="22" font-size="13" fill="currentColor">F</text><text x="276" y="168" font-size="13" fill="currentColor">t</text>
-      <path d="M40 135 C90 130 120 40 170 35 C210 32 225 120 260 148 L260 150 L40 150 Z" fill="url(#hj2)" fill-opacity=".55"/><path d="M40 135 C90 130 120 40 170 35 C210 32 225 120 260 148" fill="none" stroke="#1E62C9" stroke-width="3"/><text x="160" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#C0392B">J</text>
+      <path d="M40 135 C90 130 120 40 170 35 C210 32 225 120 260 148 L260 150 L40 150 Z" fill="url(#hj2)" fill-opacity=".55"/><path d="M40 135 C90 130 120 40 170 35 C210 32 225 120 260 148" fill="none" stroke="#2453C7" stroke-width="3"/><text x="160" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#C0392B">J</text>
       <text x="150" y="176" text-anchor="middle" font-size="12" fill="currentColor">força variável: J = ∫F dt</text></svg>
   </div>
   <div class="fx"><span class="tag">Fórmula 12.6 · força média</span>
@@ -1736,7 +1736,7 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
 </section>
 
 </main>
-<footer>Oficina de Física · material de apoio aos capítulos 5, 6 e 8 de Halliday, Fundamentos de Física vol. 1 (10ª ed.)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#E2591B);font-weight:600">LinkedIn</a></span></footer>
+<footer>Oficina de Física · material de apoio aos capítulos 5, 6 e 8 de Halliday, Fundamentos de Física vol. 1 (10ª ed.)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#B7791F);font-weight:600">LinkedIn</a></span></footer>
 
 <script>
 const proxQuadro=(f,el)=>el&&el.offsetParent!==null&&!document.hidden?requestAnimationFrame(f):setTimeout(()=>requestAnimationFrame(f),500);
@@ -2277,6 +2277,6 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../js/aviso.js" defer></script>
 <script src="../../dados/cola-explica.js" defer></script>
 <script src="../../dados/quadros-fis1.js?v=5" defer></script>
-<script src="../../js/quadro.js?v=8" data-materia="fis1" defer></script>
+<script src="../../js/quadro.js?v=9" data-materia="fis1" defer></script>
 </body>
 </html>
