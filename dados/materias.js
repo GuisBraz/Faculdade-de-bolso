@@ -177,6 +177,7 @@ window.FACULDADE = {
               ciclo: "3ª Prova", ate: "2026-12-04",
               atualizacoes: [
                 { data: "2026-11-27", texto: "Nova aba Revisão da P3 (perto da Lista resolvida): as 5 ideias da matéria explicadas do zero e as atividades da folha de revisão passo a passo, com quadro. Já entraram a Atividade 1 e a 2a." },
+                { data: "2026-11-29", texto: "Nova aba Revisão das provas (1ª, 2ª e 3ª prova): sem matéria, só os métodos de resolver, com palavras-chave do enunciado, passo a passo, erros comuns e como conferir. Início da oficina mais limpo: sem \"Como estudar\" e sem \"Plano de ataque\"; ferramentas: Lista resolvida, Revisão das provas, Quiz e Cola." },
                 { data: "2026-11-28", texto: "Revisão da P3 virou um guia em linha do tempo (como reconhecer, o que pede, por onde começar, como desenvolver, erros comuns e como conferir cada tipo de questão) e a Lista resolvida ganhou as 10 questões da lista de Subespaços, base e dimensão, todas com quadro." },
                 { data: "2026-11-27", texto: "Aula 27/11 em Base e dimensão: Ex6 (V ou F sobre conjuntos de 20 vetores em P₂₀) e Ex7 (coordenadas de um polinômio numa base de P₂), com quadros." },
                 { data: "2026-11-25", texto: "Base e dimensão: novo exercício resolvido, mostrar que {(1, 1, 1), (−1, 1, 0), (1, 0, −1)} é base de ℝ³ (pelo sistema e conferido pelo determinante), com quadro." },

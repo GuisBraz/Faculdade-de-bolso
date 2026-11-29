@@ -60,9 +60,7 @@ function home(){ const ini=$('#v-inicio'), hero=$('#v-inicio > .hero'), M=G('MOD
   const sub=($('header .brand a[href="#inicio"]')||{}).textContent||'esta matéria';
   const duo=document.createElement('div'); duo.className='fdb-duo';
   duo.innerHTML='<div class="fdb-card"><h3>Sobre a oficina</h3><p>Uma jornada completa por '+sub.replace(/^\s*Oficina de\s*/i,'')+', unindo teoria, prática e visualização: cada assunto explicado do zero em linguagem simples, cada fórmula com o significado de cada letra, exemplos da caldeiraria e da usinagem e modelos para girar e mexer.</p>'+
-    '<div class="fdb-feat"><span><i>📘</i>Conteúdo completo</span><span><i>🧊</i>Visualização 3D</span><span><i>✓</i>Exercícios resolvidos</span></div></div>'+
-    '<div class="fdb-card"><h3>Como estudar?</h3><ol class="fdb-steps"><li>Leia o módulo na ordem: explicação, fórmula com cada letra explicada e exemplos práticos.</li><li>Mexa nos modelos 3D e nos simuladores até ver o que cada variável faz.</li><li>Resolva os exercícios antes de abrir o gabarito; tire as dúvidas com a professora.</li><li>Marque o módulo como estudado e acompanhe seu progresso aqui no início.</li></ol>'+
-    '<svg class="deco" viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="50" cy="16" r="9"/><path d="M45 24 18 132M55 24l27 108M30 82h40"/></svg></div>';
+    '<div class="fdb-feat"><span><i>📘</i>Conteúdo completo</span><span><i>🧊</i>Visualização 3D</span><span><i>✓</i>Exercícios resolvidos</span></div></div>';
   if(!document.body.classList.contains('fdb-mat')) ini.appendChild(duo) }
 
 /* ---------- rodapé fixo ---------- */
@@ -207,15 +205,16 @@ function wallHub(){ if(!$('.fdb-hh')) return; const go=()=>{ const ab=document.b
 
 
 /* ---------- dentro da matéria: barra lateral, navegação de aulas e início com os 3 módulos ---------- */
-const TOOLIC={lab:'🧪',lista:'📋',problemas:'📋',quiz:'❓',cola:'📄',tabela:'⚛️'};
+const TOOLIC={revp3:'🧭',lab:'🧪',lista:'📋',problemas:'📋',quiz:'❓',cola:'📄',tabela:'⚛️'};
 function materia(){ const id=matDaPagina(), A=(window.FDB_AULAS||{})[id]; const h=$$('header').find(x=>!x.classList.contains('phead')); const nav=$('header nav#nav');
   if(!A||!A.modulos||!h||!nav) return false;
   document.body.classList.add('fdb-mat');
   const nm=NOMEM[id]||['',''], NOME=nm[0]+(nm[1]?' '+nm[1]:'');
   const aulas=[]; NS(A).forEach(n=>(A.modulos[n]||[]).forEach(([v,t,d],i)=>aulas.push({v,t,d,n,i:i+1})));
   const links=$$('a[href^="#"]',nav).map(a=>({h:a.getAttribute('href').slice(1),t:a.textContent.replace(/\s+/g,' ').trim()}));
-  const tools=links.filter(l=>l.h&&l.h!=='inicio'&&!aulas.some(a=>a.v===l.h));
-  const done=()=>G('done')||{}, LJ=labJogo(id);
+  const SEMF=(document.body.dataset.semFerr||'').split(/\s+/);
+  const tools=links.filter(l=>l.h&&l.h!=='inicio'&&!aulas.some(a=>a.v===l.h)&&!SEMF.includes(l.h));
+  const done=()=>G('done')||{}, LJ=SEMF.includes('jogo')?null:labJogo(id);
   /* barra lateral */
   const side=document.createElement('aside'); side.className='fdb-side'; side.id='fdbSide'; side.setAttribute('aria-label','Menu da matéria'); side.hidden=false;
   const sc=document.createElement('div'); sc.className='fdb-scrim'; document.body.append(side,sc);
@@ -252,7 +251,7 @@ function materia(){ const id=matDaPagina(), A=(window.FDB_AULAS||{})[id]; const 
     const anchor=$('.fdb-top',ini)||$('.hero',ini); (anchor||ini.firstChild).after(box);
     const drawIni=()=>{ const d=done();
       box.innerHTML='<div class="fdb-duo" style="margin-top:6px"><div class="fdb-card"><h3>O que é '+NOME+'?</h3><p>'+(A.sobre||'')+'</p></div>'+
-        '<div class="fdb-card"><h3>Como estudar?</h3><ol class="fdb-steps"><li>'+(A.unico?'Todo o conteúdo está num módulo só: comece pela Aula 1.':'Escolha o módulo da prova que está chegando.')+'</li><li>Siga as aulas na ordem: explicação, fórmula com cada letra explicada e exemplos práticos.</li><li>Mexa nos modelos 3D e simuladores até ver o que cada variável faz.</li><li>Resolva os exercícios antes de abrir o gabarito e marque a aula como estudada.</li></ol></div></div>'+
+        '</div>'+
         '<div class="sech"><h3>'+(A.unico?'Conteúdo':'Módulos')+'</h3><span class="mono" style="font-size:.78rem;color:var(--ink2)">'+(A.unico?'módulo único':'um por prova')+'</span></div><div class="fdb-mods">'+
         NS(A).map(n=>{ const L=A.modulos[n]||[]; const tema=(A.temas||{})[n]; const ok=L.filter(([v])=>d[v]).length;
           if(!L.length) return '<div class="fdb-mod vazio"><div class="mh"><span class="mn">Módulo '+n+'</span><span class="mp">'+n+'ª prova</span></div><b class="mt">Em breve</b><p>O conteúdo da '+n+'ª prova entra aqui assim que as aulas acontecerem.</p></div>';

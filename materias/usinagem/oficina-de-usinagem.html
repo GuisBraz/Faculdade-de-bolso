@@ -647,7 +647,7 @@ figure.fig,.gcanvas{--surface:#FFFFFF;--muted:#4B5C71;--text:#13233A;--strong:#1
 <link rel="stylesheet" href="../../css/fdb-v2.css?v=5">
 <script src="../../js/tema.js?v=1"></script>
 <script src="../../dados/aulas.js"></script>
-<script src="../../js/fdb-ui.js" defer></script>
+<script src="../../js/fdb-ui.js?v=2" defer></script>
 </head><body>
 
 
@@ -882,12 +882,6 @@ VIEWS.push({id:'inicio', group:'Comece aqui', label:'Roteiro de estudo', icon:'h
     <p class="lead">Este guia foi montado para quem vai estimar tempos de usinagem e precisa ter certeza dos números. A ordem importa: primeiro as grandezas que valem para qualquer máquina, depois cada máquina, por último o que separa um número de catálogo de um número realista.</p>
     ${H.st('Trilha')}
     <div class="road" id="road"></div>
-    ${H.st('Como estudar')}
-    <div class="grid3">
-      ${H.card('1. Leia a teoria do módulo', '<p>Cada módulo começa pelo conceito e termina com a fórmula. Os quadros azuis trazem as equações com a legenda de cada símbolo.</p>')}
-      ${H.card('2. Refaça o exemplo resolvido', '<p>Os exemplos são calculadoras passo a passo. Mude um dado e veja toda a conta se refazer. Tente prever o resultado antes de olhar.</p>')}
-      ${H.card('3. Confira no chão de fábrica', '<p>Pergunte ao operador que parâmetros ele usa, cronometre uma operação e compare. É assim que a calculadora de usinagem fica confiável.</p>')}
-    </div>
     ${H.box('Sobre os valores de referência', '<p>Velocidades, avanços e forças específicas deste guia são <strong>faixas típicas</strong> de catálogos de fabricantes para orientar o raciocínio. Para cada ferramenta real, o valor de partida é o do catálogo daquele fabricante, ajustado pela rigidez da máquina e da fixação.</p>', 'blue')}
   `; },
   after(){ renderRoad(); }
