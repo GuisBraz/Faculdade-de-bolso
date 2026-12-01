@@ -70,6 +70,7 @@ window.FACULDADE = {
               caminho: "materias/qg/oficina-de-quimica.html",
               ciclo: "Reações e estequiometria",
               atualizacoes: [
+                { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
                 { data: "2026-11-30", texto: "Aula 30/11 em Pilhas: corrosão do ferro e do cobre pela tabela de potenciais (O₂ em meio neutro e ácido, ferrugem, pátina verde, por que o cobre corrói devagar)." },
                 { data: "2026-11-30", texto: "Pilhas: modelo 3D interativo de uma célula da bateria do carro, do começo ao fim (desligada, partida, alternador recarregando, farol aceso, arriada), com elétrons e íons em movimento, carga, voltímetro, densidade do ácido e as reações de cada etapa." },
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 46) em Pilhas: bateria de íon-lítio (grafite e LiCoO₂, o Li⁺ que vai e volta, Nox do lítio e do cobalto, a equação global com ⇌, 3,7 V por célula e a comparação com a de chumbo), com desenho." },
