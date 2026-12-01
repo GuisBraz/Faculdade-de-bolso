@@ -96,6 +96,8 @@ main{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-lef
 .rt{white-space:nowrap}.rt::before{content:"√"}.rt>span{border-top:1.5px solid currentColor;padding:0 .1em}
 .v{position:relative}
 .ofi{background:var(--hl2);border-radius:8px;padding:12px 16px;margin:18px 0}
+.enun{background:var(--royal-claro,#E8EEFB);border:1.5px dashed var(--c1,#2453C7);border-radius:10px;padding:12px 16px;margin:14px 0;text-align:center;line-height:1.75}
+.enun .k{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c1,#2453C7);margin-bottom:4px}
 .ofi .k,.cuid .k{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c2);display:block;margin-bottom:2px}
 .cuid{border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:12px 16px 12px;margin:18px 0;position:relative;overflow:hidden}
 .cuid::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-45deg,#E8B511 0 8px,#1b1b1b 8px 16px)}
@@ -689,7 +691,7 @@ body{font-size:1rem}
     <div><span class="em">🥤</span><b>Mistura homogênea</b><span>Duas ou mais substâncias, uma só fase (não dá para ver a separação): ar, água com sal, aço inox.</span></div>
     <div><span class="em">🥗</span><b>Mistura heterogênea</b><span>Duas ou mais fases visíveis: água e óleo, granito, concreto.</span></div>
   </div>
-  <div class="ex" data-ex data-q="qg-01"><div class="q">ED1 · questão 1: defina a) matéria; b) substância simples e composta; c) mistura homogênea e heterogênea; d) átomo; e) elemento.</div>
+  <div class="ex" data-ex data-q="qg-01"><div class="q">ED1 · questão 1: Defina, com suas próprias palavras, cada um dos seguintes termos: a) matéria; b) substância simples e composta; c) mistura homogênea e heterogênea; d) átomo; e) elemento.</div>
     <ol><li>a) <b>Matéria</b>: tudo o que tem massa e ocupa espaço.</li><li>b) <b>Substância simples</b>: formada por átomos de um único elemento (O₂, Fe). <b>Composta</b>: dois ou mais elementos combinados em proporção fixa (H₂O, NaCl).</li><li>c) <b>Mistura homogênea</b>: duas ou mais substâncias numa única fase, aspecto uniforme (ar, aço inox). <b>Heterogênea</b>: duas ou mais fases distinguíveis (água e óleo, granito).</li><li>d) <b>Átomo</b>: a menor partícula de um elemento que mantém sua identidade; núcleo com prótons e nêutrons e eletrosfera com elétrons.</li><li>e) <b>Elemento</b>: conjunto de átomos com o mesmo número atômico Z.</li></ol>
     <div class="ans">Escreva com suas palavras: o que importa é a ideia de cada termo.</div></div>
   <h3>Jogo: separe nas caixas</h3>
@@ -705,7 +707,7 @@ body{font-size:1rem}
   <p>O símbolo vem do nome (às vezes em latim). A primeira letra é sempre maiúscula, a segunda minúscula: <b>Co</b> é cobalto, <b>CO</b> é monóxido de carbono. Toque para virar.</p>
   <div class="m1-flip" id="m1Sym"></div>
   <div class="cuid"><span class="k">Pegadinha</span>Os símbolos estranhos vêm do latim: K = <i>kalium</i> (potássio), Na = <i>natrium</i> (sódio), Fe = <i>ferrum</i>, Pb = <i>plumbum</i> (chumbo, daí "encanador" = <i>plumber</i>), Au = <i>aurum</i>, Ag = <i>argentum</i>, Cu = <i>cuprum</i>, Hg = <i>hydrargyrum</i>.</div>
-  <div class="ex" data-ex data-q="qg-02"><div class="q">ED1 · questão 2: símbolo de a) potássio; b) boro; c) cloro; d) neônio; e) magnésio.</div>
+  <div class="ex" data-ex data-q="qg-02"><div class="q">ED1 · questão 2: Dê o símbolo químico dos seguintes elementos: a) potássio; b) boro; c) cloro; d) neônio; e) magnésio.</div>
     <ol><li>Potássio vem do latim <i>kalium</i> → <b>K</b>.</li><li>Boro → <b>B</b> (uma letra só).</li><li>Cloro → <b>Cl</b> (C sozinho é carbono).</li><li>Neônio → <b>Ne</b> (N sozinho é nitrogênio).</li><li>Magnésio → <b>Mg</b> (Mn é manganês, cuidado).</li></ol>
     <div class="ans">K · B · Cl · Ne · Mg</div></div>
   <div class="done-btn" data-done="materia"></div>
@@ -758,18 +760,18 @@ body{font-size:1rem}
       <div class="dinch" id="m1AtEx"></div>
     </div>
   </div>
-  <div class="ex" data-ex data-q="qg-03"><div class="q">ED1 · questão 5: complete a tabela (cada coluna é um átomo neutro). Dados: ⁴⁰Ca · p 38, n 50 · n 32, e 27 · e 87, A 223 · p 82, A 207.</div>
+  <div class="ex" data-ex data-q="qg-03"><div class="q">ED1 · questão 5: Preencha as lacunas da seguinte tabela, supondo que cada coluna represente um átomo neutro:<div class="tbl" style="margin:8px auto"><table><tr><th>Símbolo</th><td>⁴⁰Ca</td><td></td><td></td><td></td><td></td></tr><tr><th>Prótons</th><td></td><td>38</td><td></td><td></td><td>82</td></tr><tr><th>Nêutrons</th><td></td><td>50</td><td>32</td><td></td><td></td></tr><tr><th>Elétrons</th><td></td><td></td><td>27</td><td>87</td><td></td></tr><tr><th>Nº de massa</th><td></td><td></td><td></td><td>223</td><td>207</td></tr></table></div></div>
     <ol><li><b>⁴⁰Ca</b>: Z do cálcio = 20 → p = 20, e = 20 (neutro), n = A − Z = 40 − 20 = 20.</li>
       <li><b>p 38, n 50</b>: Z = 38 é o estrôncio (Sr). A = 38 + 50 = 88, e = 38 → ⁸⁸Sr.</li>
       <li><b>n 32, e 27</b>: neutro → p = e = 27 → cobalto (Co). A = 27 + 32 = 59 → ⁵⁹Co.</li>
       <li><b>e 87, A 223</b>: p = 87 → frâncio (Fr). n = 223 − 87 = 136 → ²²³Fr.</li>
       <li><b>p 82, A 207</b>: chumbo (Pb). n = 207 − 82 = 125, e = 82 → ²⁰⁷Pb.</li></ol>
     <div class="ans">⁴⁰Ca (20/20/20) · ⁸⁸Sr (38/50/38) · ⁵⁹Co (27/32/27) · ²²³Fr (87/136/87) · ²⁰⁷Pb (82/125/82)</div></div>
-  <div class="ex" data-ex data-q="qg-04"><div class="q">ED1 · questão 4: a) partículas principais; b) carga de cada uma; c) a mais pesada e a mais leve.</div>
+  <div class="ex" data-ex data-q="qg-04"><div class="q">ED1 · questão 4: a) Quais as principais partículas subatômicas de um átomo? b) Qual a carga, em unidades de carga eletrônica, de cada uma das partículas? c) Quais das partículas é a mais pesada? Qual é a menos pesada?</div>
     <ol><li>Próton, nêutron (no núcleo) e elétron (na eletrosfera).</li><li>Em unidades de carga eletrônica: próton +1, nêutron 0, elétron −1.</li><li>Mais pesada: <b>nêutron</b> (1,675 × 10⁻²⁷ kg, um tiquinho acima do próton). Mais leve: <b>elétron</b> (≈ 1/1836 do próton).</li></ol>
     <div class="ans">p⁺ +1 · n 0 · e⁻ −1 · mais pesada: nêutron · mais leve: elétron</div></div>
   <div class="ofi"><span class="k">Isótopos na indústria</span>O <b>⁶⁰Co</b> (cobalto com 33 nêutrons) emite raios gama e é usado na <b>gamagrafia</b>: a "radiografia" de soldas em vasos de pressão e tubulações. O <b>¹⁹²Ir</b> faz o mesmo em chapas mais finas. Mesmo elemento, nêutrons diferentes, comportamento nuclear diferente.</div>
-  <div class="ex" data-ex data-q="qg-05"><div class="q">ED1 · questão 3: resuma as evidências de cada modelo.</div>
+  <div class="ex" data-ex data-q="qg-05"><div class="q">ED1 · questão 3: Faça um resumo das evidências usadas por cada um dos cientistas que propuseram um modelo para o átomo.</div>
     <ol><li><b>Dalton (1803)</b>: leis das reações (conservação da massa, proporções fixas) → átomo maciço, indivisível; átomos iguais do mesmo elemento.</li>
       <li><b>Thomson (1897/1904)</b>: raios catódicos são desviados por campos elétricos e têm massa → existem partículas negativas (elétrons, q/m = 1,76 × 10⁸ C/g); "pudim de passas".</li>
       <li><b>Rutherford (1911)</b>: folha de ouro → a maioria das alfas atravessa, poucas voltam → núcleo pequeno, denso e positivo; eletrosfera quase vazia.</li>
@@ -816,10 +818,10 @@ body{font-size:1rem}
     <tr><td>Acima do limiar, sai na hora, mesmo com luz fraca</td><td>É um choque fóton–elétron, não um "aquecimento" lento</td></tr>
     <tr><td>A energia cinética do elétron cresce em linha reta com ν</td><td>E<sub>c</sub> = hν − φ</td></tr></table></div>
   <div class="ofi"><span class="k">Onde você usa isso</span>Sensores fotoelétricos de esteira e de cortina de segurança de prensa, células solares, fotômetros. E a <b>dualidade onda-partícula</b>: a luz difrata (onda) e arranca elétrons (partícula).</div>
-  <div class="ex" data-ex data-q="qg-07"><div class="q">ED1 · questão 6: a) o que é energia quantizada? b) energia de um fóton de 526 nm.</div>
+  <div class="ex" data-ex data-q="qg-07"><div class="q">ED1 · questão 6: a) O que significa dizer que a energia é quantizada? b) Qual a energia de um fóton de comprimento de onda de 526 nm?</div>
     <ol><li>a) Quantizada = só pode existir em valores discretos (pacotes de tamanho hν), como degraus de uma escada e não uma rampa.</li><li>b) λ = 526 nm = 526 × 10⁻⁹ m = 5,26 × 10⁻⁷ m.</li><li>E = hc/λ = (6,626 × 10⁻³⁴ × 3,00 × 10⁸) / 5,26 × 10⁻⁷.</li><li>Numerador: 1,988 × 10⁻²⁵ J·m. Dividindo: 3,78 × 10⁻¹⁹ J.</li></ol>
     <div class="ans">E ≈ 3,78 × 10⁻¹⁹ J (luz verde)</div></div>
-  <div class="ex" data-ex data-q="qg-08"><div class="q">ED1 · questão 8: laser de 4,69 × 10¹⁴ s⁻¹. a) energia de um fóton; b) energia de um pulso com 5,0 × 10¹⁷ fótons; c) quantos fótons há num pulso de 1,3 × 10⁻² J?</div>
+  <div class="ex" data-ex data-q="qg-08"><div class="q">ED1 · questão 8: a) Um laser emite luz com frequência de 4,69 × 10¹⁴ s⁻¹. Qual é a energia da radiação desse laser? b) Se o laser emite uma explosão ou pulso de energia contendo 5,0 × 10¹⁷ fótons de radiação, qual é a energia total desse pulso? c) Se o laser emite 1,3 × 10⁻² J de energia durante um pulso, quantos fótons são emitidos durante o pulso?</div>
     <ol><li>a) E = hν = 6,626 × 10⁻³⁴ × 4,69 × 10¹⁴ = <b>3,11 × 10⁻¹⁹ J</b> por fóton.</li><li>b) E<sub>total</sub> = nº de fótons × E = 5,0 × 10¹⁷ × 3,11 × 10⁻¹⁹ = <b>0,16 J</b>.</li><li>c) nº = E<sub>total</sub> / E = 1,3 × 10⁻² / 3,11 × 10⁻¹⁹ = <b>4,2 × 10¹⁶ fótons</b>.</li></ol>
     <div class="ans">3,11 × 10⁻¹⁹ J · 0,16 J · 4,2 × 10¹⁶ fótons</div></div>
   <div class="done-btn" data-done="luz"></div>
@@ -855,7 +857,7 @@ body{font-size:1rem}
   <div class="ex" data-ex data-q="qg-10"><div class="q">Slide: energia do fóton nas transições 1→2, 1→3 e 3→1.</div>
     <ol><li>1→2: ΔE = 2,18 × 10⁻¹⁸ (1/1 − 1/4) = 2,18 × 10⁻¹⁸ × 0,75 = <b>+1,64 × 10⁻¹⁸ J</b> (absorvido).</li><li>1→3: 2,18 × 10⁻¹⁸ (1 − 1/9) = 2,18 × 10⁻¹⁸ × 0,889 = <b>+1,94 × 10⁻¹⁸ J</b>.</li><li>3→1: mesmo tamanho, sinal trocado: <b>−1,94 × 10⁻¹⁸ J</b> (emitido).</li></ol>
     <div class="ans">+1,64 × 10⁻¹⁸ J · +1,94 × 10⁻¹⁸ J · −1,94 × 10⁻¹⁸ J</div></div>
-  <div class="ex" data-ex data-q="qg-11"><div class="q">ED1 · questão 7: a) diagramas 1→3, 2→6, 6→2; b) E para n = 2 e n = 6; c) λ de 6→2, absorvida ou emitida, visível? cor?</div>
+  <div class="ex" data-ex data-q="qg-11"><div class="q">ED1 · questão 7: Sobre transições eletrônicas, responda: a) Desenhe um diagrama de nível de energia para um processo quando um elétron no átomo de hidrogênio se move de: i) n = 1 para n = 3; ii) n = 2 para n = 6; iii) n = 6 para n = 2. b) Utilizando a equação Eₙ = (−2,18 × 10⁻¹⁸ J)·(1/n²), calcule a energia de um elétron no átomo de hidrogênio quando n = 2 e quando n = 6. c) Calcule o comprimento de onda da radiação quando o elétron se move de n = 6 para n = 2 e indique se é uma radiação absorvida ou emitida. Essa linha está na região visível do espectro eletromagnético? Se a resposta for sim, qual sua cor?</div>
     <ol><li>a) 1→3 e 2→6 são setas para <b>cima</b> (absorção); 6→2 é seta para <b>baixo</b> (emissão). Use o simulador acima para ver cada uma.</li>
       <li>b) E₂ = −2,18 × 10⁻¹⁸ / 2² = <b>−5,45 × 10⁻¹⁹ J</b> · E₆ = −2,18 × 10⁻¹⁸ / 36 = <b>−6,06 × 10⁻²⁰ J</b>.</li>
       <li>c) ΔE = E₂ − E₆ = −5,45 × 10⁻¹⁹ − (−6,06 × 10⁻²⁰) = <b>−4,84 × 10⁻¹⁹ J</b> → negativo: <b>emitida</b>.</li>
@@ -906,12 +908,12 @@ body{font-size:1rem}
   <div class="ex" data-ex data-q="qg-12"><div class="q">Slide: os 4 números quânticos de um elétron no orbital 5s: a) [5,0,−1,+½] b) [5,0,0,+½] c) [5,1,+1,+½] d) [5,0,+1,+½]</div>
     <ol><li>5s → n = 5 e s → l = 0.</li><li>l = 0 → m<sub>l</sub> só pode ser 0. Isso elimina a), c) e d).</li></ol>
     <div class="ans">b) [5, 0, 0, +½]</div></div>
-  <div class="ex" data-ex data-q="qg-13"><div class="q">ED1 · questão 9: quais são proibidos? a) {4, 2, −1, +½} b) {5, 0, −1, +½} c) {4, 4, −1, +½}</div>
+  <div class="ex" data-ex data-q="qg-13"><div class="q">ED1 · questão 9: Dentre os conjuntos de quatro números quânticos {n, l, mₗ, mₛ}, identifique os que são proibidos para um elétron em um átomo e explique por quê: a) {4, 2, −1, +1/2} b) {5, 0, −1, +1/2} c) {4, 4, −1, +1/2}.</div>
     <ol><li>a) n = 4 → l pode ir até 3; l = 2 ok; m<sub>l</sub> = −1 está entre −2 e +2; spin ok → <b>permitido</b> (é um elétron 4d).</li>
       <li>b) l = 0 (orbital s) → m<sub>l</sub> só pode ser 0, e veio −1 → <b>proibido</b>.</li>
       <li>c) n = 4 → l máximo = 3; l = 4 não existe → <b>proibido</b>.</li></ol>
     <div class="ans">a) permitido · b) proibido (m<sub>l</sub>) · c) proibido (l ≥ n)</div></div>
-  <div class="ex" data-ex data-q="qg-14"><div class="q">ED1 · questão 10: para n = 4, a) quantos subníveis; b) nomes; c) orbitais em cada um.</div>
+  <div class="ex" data-ex data-q="qg-14"><div class="q">ED1 · questão 10: a) Determine o número de subníveis no quarto nível, isto é, para n = 4. b) Dê nome para cada um desses subníveis. c) Quantos orbitais existem em cada um desses subníveis?</div>
     <ol><li>l vai de 0 a n − 1 = 3 → <b>4 subníveis</b>.</li><li>l = 0, 1, 2, 3 → <b>4s, 4p, 4d, 4f</b>.</li><li>2l + 1 → 4s: 1 · 4p: 3 · 4d: 5 · 4f: 7 (total 16 = 4²).</li></ol>
     <div class="ans">4 subníveis: 4s (1), 4p (3), 4d (5), 4f (7)</div></div>
   <div class="done-btn" data-done="quanticos"></div>
@@ -953,13 +955,13 @@ body{font-size:1rem}
   <div class="ex" data-ex data-q="qg-15"><div class="q">Exercício do slide: configuração de ₅B, ₁₂Mg, ₁₅P, ₃₅Br e ₃₇Rb.</div>
     <ol><li>B: 1s² 2s² 2p¹ = [He] 2s² 2p¹.</li><li>Mg: 1s² 2s² 2p⁶ 3s² = [Ne] 3s².</li><li>P: 1s² 2s² 2p⁶ 3s² 3p³ = [Ne] 3s² 3p³.</li><li>Br: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ = [Ar] 4s² 3d¹⁰ 4p⁵.</li><li>Rb: … 4s² 3d¹⁰ 4p⁶ 5s¹ = [Kr] 5s¹.</li></ol>
     <div class="ans">[He]2s²2p¹ · [Ne]3s² · [Ne]3s²3p³ · [Ar]4s²3d¹⁰4p⁵ · [Kr]5s¹</div></div>
-  <div class="ex" data-ex data-q="qg-16"><div class="q">ED1 · questão 11: fundamental ou excitado? a) C: 1s↑↓ 2s↑↓ 2p ↑↓ _ _ · b) N: 2p ↑ ↓ ↑ · c) Be: 1s↑↓ 2s↑ 2p↑ · d) O: 2p ↑↓ ↑ ↑</div>
+  <div class="ex" data-ex data-q="qg-16"><div class="q">ED1 · questão 11: Determine se as seguintes configurações eletrônicas representam o estado fundamental ou um estado excitado do átomo em questão.<img src="img/ed1-q11-quadriculas.png" alt="(a) C: 1s ↑↓, 2s ↑↓, 2p ↑↓ vazio vazio; (b) N: 1s ↑↓, 2s ↑↓, 2p ↑ ↓ ↑; (c) Be: 1s ↑↓, 2s ↑, 2p ↑ vazio vazio; (d) O: 1s ↑↓, 2s ↑↓, 2p ↑↓ ↑ ↑" style="display:block;max-width:min(100%,560px);margin:10px auto;background:#fff;border-radius:6px"></div>
     <ol><li>a) Os 2 elétrons 2p estão emparelhados num orbital com 2 vazios: viola a regra de Hund → <b>excitado</b> (o fundamental é 2p ↑ ↑ _).</li>
       <li>b) Três elétrons 2p separados, mas um com spin oposto: Hund pede spins paralelos → <b>excitado</b>.</li>
       <li>c) Um elétron saiu do 2s (mais baixo) e foi para o 2p sem o 2s estar cheio → <b>excitado</b> (fundamental: 1s² 2s²).</li>
       <li>d) 2p⁴: um par e dois desemparelhados com o mesmo spin → <b>fundamental</b>.</li></ol>
     <div class="ans">a) excitado · b) excitado · c) excitado · d) fundamental</div></div>
-  <div class="ex" data-ex data-q="qg-17"><div class="q">ED1 · questão 12: completa e condensada de Be, P, I, K, Te, Mg²⁺, P³⁻, Cr³⁺, Cl⁻.</div>
+  <div class="ex" data-ex data-q="qg-17"><div class="q">ED1 · questão 12: Faça a configuração eletrônica completa e condensada para os seguintes átomos/íons: a) Be b) P c) I d) K e) Te f) Mg²⁺ g) P³⁻ h) Cr³⁺ i) Cl⁻</div>
     <ol><li>Be (4): 1s² 2s² = [He] 2s².</li><li>P (15): 1s² 2s² 2p⁶ 3s² 3p³ = [Ne] 3s² 3p³.</li>
       <li>I (53): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁵ = [Kr] 5s² 4d¹⁰ 5p⁵.</li><li>K (19): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ = [Ar] 4s¹.</li>
       <li>Te (52): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁴ = [Kr] 5s² 4d¹⁰ 5p⁴.</li>
@@ -968,10 +970,10 @@ body{font-size:1rem}
       <li>Cr³⁺: Cr = [Ar] 3d⁵ 4s¹ (exceção!). Tira primeiro o 4s¹, depois 2 do 3d → 1s² 2s² 2p⁶ 3s² 3p⁶ 3d³ = [Ar] 3d³.</li>
       <li>Cl⁻ (17 + 1 = 18 e⁻): 1s² 2s² 2p⁶ 3s² 3p⁶ = [Ne] 3s² 3p⁶.</li></ol>
     <div class="ans">Use o montador acima para conferir cada um (dá para escolher a carga).</div></div>
-  <div class="ex" data-ex data-q="qg-18"><div class="q">ED1 · questão 13: que elementos têm a) [Ar]3d¹⁰4s²4p¹ b) [Ne]3s¹ c) [Kr]5s² d) [Kr]4d¹⁰5s²5p⁴ e) [Ar]3d³4s² f) [He]2s²2p²?</div>
+  <div class="ex" data-ex data-q="qg-18"><div class="q">ED1 · questão 13: Que elementos têm as seguintes configurações eletrônicas de estado fundamental: a) [Ar]3d¹⁰4s²4p¹ b) [Ne]3s¹ c) [Kr]5s² d) [Kr]4d¹⁰5s²5p⁴ e) [Ar]3d³4s² f) [He]2s²2p²</div>
     <ol><li>Some os elétrons ao Z do gás nobre: Ar = 18, Ne = 10, Kr = 36, He = 2.</li><li>a) 18 + 13 = 31 → <b>Ga</b> · b) 10 + 1 = 11 → <b>Na</b> · c) 36 + 2 = 38 → <b>Sr</b>.</li><li>d) 36 + 16 = 52 → <b>Te</b> · e) 18 + 5 = 23 → <b>V</b> · f) 2 + 4 = 6 → <b>C</b>.</li></ol>
     <div class="ans">Ga · Na · Sr · Te · V · C</div></div>
-  <div class="ex" data-ex data-q="qg-19"><div class="q">ED1 · questão 14: quadrículas da valência e magnetismo de Na, Al, Fe, Sr, S.</div>
+  <div class="ex" data-ex data-q="qg-19"><div class="q">ED1 · questão 14: Faça a configuração de quadrículas para os elétrons de valência de cada um dos seguintes elementos e indique que tipo de propriedade magnética cada um possui: a) Na b) Al c) Fe d) Sr e) S.</div>
     <ol><li>Na: 3s [↑] → 1 desemparelhado → <b>paramagnético</b>.</li><li>Al: 3s [↑↓] 3p [↑][ ][ ] → 1 desemparelhado → <b>paramagnético</b>.</li>
       <li>Fe: 4s [↑↓] 3d [↑↓][↑][↑][↑][↑] → 4 desemparelhados → <b>paramagnético</b> (forte).</li><li>Sr: 5s [↑↓] → todos emparelhados → <b>diamagnético</b>.</li>
       <li>S: 3s [↑↓] 3p [↑↓][↑][↑] → 2 desemparelhados → <b>paramagnético</b>.</li></ol>
@@ -1034,16 +1036,16 @@ body{font-size:1rem}
   <div class="ex" data-ex data-q="qg-22"><div class="q">Slide: ordem decrescente de energia de ionização: a) S, Cl, Si; b) Co, Ti, Cr; c) Sb, Bi, P.</div>
     <ol><li>a) Mesmo período, cresce para a direita: <b>Cl &gt; S &gt; Si</b>.</li><li>b) Transição do 4º período, cresce para a direita: pela tendência Co &gt; Cr &gt; Ti. Os valores reais (Co 760, Ti 659, Cr 653 kJ/mol) mostram Ti e Cr quase empatados: nos metais de transição a tendência é fraca.</li><li>c) Mesmo grupo, diminui para baixo: <b>P &gt; Sb &gt; Bi</b>.</li></ol>
     <div class="ans">Cl &gt; S &gt; Si · Co &gt; Cr ≈ Ti · P &gt; Sb &gt; Bi</div></div>
-  <div class="ex" data-ex data-q="qg-23"><div class="q">ED1 · questão 15: ordem decrescente de energia de ionização: a) Sr, Mg, Ca; b) C, O, F; c) Cr, Zn, Ni.</div>
+  <div class="ex" data-ex data-q="qg-23"><div class="q">ED1 · questão 15: Coloque cada um dos seguintes conjuntos de elementos na ordem decrescente de energia de ionização. Explique sua escolha. a) estrôncio, magnésio, cálcio; b) carbono, oxigênio, flúor; c) cromo, zinco, níquel.</div>
     <ol><li>a) Grupo 2: descendo, o elétron fica mais longe e mais blindado → <b>Mg &gt; Ca &gt; Sr</b> (738 &gt; 590 &gt; 549 kJ/mol).</li><li>b) 2º período, Z<sub>ef</sub> cresce para a direita → <b>F &gt; O &gt; C</b> (1681 &gt; 1314 &gt; 1086).</li><li>c) 4º período: Zn tem 3d¹⁰ 4s² completos (muito estável) → <b>Zn &gt; Ni &gt; Cr</b> (906 &gt; 737 &gt; 653).</li></ol>
     <div class="ans">Mg &gt; Ca &gt; Sr · F &gt; O &gt; C · Zn &gt; Ni &gt; Cr</div></div>
-  <div class="ex" data-ex data-q="qg-24"><div class="q">ED1 · questão 16: explique a) Fe &gt; Fe²⁺ &gt; Fe³⁺; b) Cl⁻ &gt; Cl &gt; Cl⁺; c) Ca²⁺ &gt; Mg²⁺ &gt; Be²⁺.</div>
+  <div class="ex" data-ex data-q="qg-24"><div class="q">ED1 · questão 16: Explique as seguintes variações nos raios atômicos ou iônicos: a) Fe &gt; Fe²⁺ &gt; Fe³⁺ b) Cl⁻ &gt; Cl &gt; Cl⁺ c) Ca²⁺ &gt; Mg²⁺ &gt; Be²⁺</div>
     <ol><li>a) Mesmos 26 prótons segurando cada vez menos elétrons: menos repulsão e mais atração por elétron. O Fe²⁺ ainda perde a camada 4s inteira → encolhe bastante.</li><li>b) Mesmos 17 prótons: o Cl⁻ tem 1 elétron a mais (mais repulsão, nuvem expande); o Cl⁺ tem 1 a menos (contrai).</li><li>c) Mesma carga +2, mesmo grupo: descendo há mais camadas ocupadas (Ca²⁺ n = 3, Mg²⁺ n = 2, Be²⁺ n = 1).</li></ol>
     <div class="ans">a) e b): mesmo Z, menos elétrons = menor · c) mais camadas = maior</div></div>
-  <div class="ex" data-ex data-q="qg-25"><div class="q">ED1 · questão 17: Na, Mg⁺, Al²⁺ e Si³⁺. a) O que é série isoeletrônica? b) menor Z<sub>ef</sub> no elétron externo? c) maior?</div>
+  <div class="ex" data-ex data-q="qg-25"><div class="q">ED1 · questão 17: Os átomos e íons Na, Mg⁺, Al²⁺ e Si³⁺ fazem parte de uma série isoeletrônica. a) O que é uma série isoeletrônica? b) para qual destes átomos/íons a carga nuclear efetiva que atua sobre o elétron mais externo será a menor? c) Para qual será a maior?</div>
     <ol><li>a) Espécies com o <b>mesmo número de elétrons</b>: todas têm 11 (1s² 2s² 2p⁶ 3s¹).</li><li>Os 10 elétrons internos blindam igual em todas (S ≈ 10). Então Z<sub>ef</sub> ≈ Z − 10: Na 1 · Mg⁺ 2 · Al²⁺ 3 · Si³⁺ 4.</li><li>b) Menor: <b>Na</b> (Z = 11). c) Maior: <b>Si³⁺</b> (Z = 14).</li></ol>
     <div class="ans">mesmo nº de elétrons · menor Z<sub>ef</sub>: Na · maior: Si³⁺</div></div>
-  <div class="ex" data-ex data-q="qg-26"><div class="q">ED1 · questão 18: maior afinidade eletrônica: a) O ou F; b) P ou S; c) Li ou Na.</div>
+  <div class="ex" data-ex data-q="qg-26"><div class="q">ED1 · questão 18: Que elemento em cada um dos seguintes pares tem a maior afinidade eletrônica: a) oxigênio ou flúor b) fósforo ou enxofre c) lítio ou sódio?</div>
     <ol><li>a) F: mais à direita, falta 1 elétron para o gás nobre (−328 contra −141 kJ/mol).</li><li>b) S: o P tem 3p³ meio cheio, estável, e não "quer" o elétron extra (S −200 contra P −72).</li><li>c) Li: menor, o elétron chega mais perto do núcleo (−60 contra −53).</li></ol>
     <div class="ans">F · S · Li</div></div>
   <div class="done-btn" data-done="periodicas"></div>
@@ -1388,10 +1390,10 @@ body{font-size:1rem}
     <tr><td>k</td><td>CO₃²⁻</td><td>4 + 18 + 2 = 24</td><td>C</td><td>1 C=O + 2 C–O⁻ (ressonância)</td></tr>
     <tr><td>l</td><td>COCl₂</td><td>4 + 6 + 14 = 24</td><td>C</td><td>C=O e duas C–Cl</td></tr></table></div>
   <div class="m2-lw"><span class="m2-s" data-lw="H2O"></span><span class="m2-s" data-lw="NH3"></span><span class="m2-s" data-lw="PCl3"></span><span class="m2-s" data-lw="CO2"></span><span class="m2-s" data-lw="H2CO3"></span><span class="m2-s" data-lw="SCN"></span><span class="m2-s" data-lw="CH3Cl"></span><span class="m2-s" data-lw="CN"></span><span class="m2-s" data-lw="CH2Cl2"></span><span class="m2-s" data-lw="H2S"></span><span class="m2-s" data-lw="CO3"></span><span class="m2-s" data-lw="COCl2"></span></div>
-  <div class="ex" data-ex data-q="qg-e2-06a"><div class="q">Desenhe a estrutura de Lewis para as espécies abaixo, desconsiderando a expansão do octeto: (a) H₂O (b) NH₃ (c) PCl₃ (d) CO₂ (e) CO₃H₂ (f) CSN⁻</div>
+  <div class="ex" data-ex data-q="qg-e2-06a"><div class="q">Desenhe a estrutura de Lewis para as espécies abaixo. Desconsidere possibilidade de expansão do octeto. (a) H₂O (b) NH₃ (c) PCl₃ (d) CO₂ (e) CO₃H₂ (f) CSN⁻</div>
     <ol><li>a) 8 e⁻: H–O–H gasta 4, sobram 4 → 2 pares no O.</li><li>b) 8 e⁻: 3 N–H gastam 6, sobra 1 par no N.</li><li>c) 26 e⁻: 3 P–Cl gastam 6; 3 pares em cada Cl gastam 18; sobram 2 → 1 par no P.</li><li>d) 16 e⁻: O=C=O (veja o exemplo da aula).</li><li>e) 24 e⁻: o C no centro com 3 O; 2 desses O seguram um H cada. Com só simples o C fica com 6 → 1 par de um O vira dupla: C=O.</li><li>f) 16 e⁻: S–C–N gasta 4; completando S e N gasta 12; C fica com 4 → duas duplas S=C=N. Carga formal: S 0, C 0, N −1 (o negativo fica no N, mais eletronegativo) ✓</li></ol>
     <div class="ans">Veja os desenhos acima (a a f)</div></div>
-  <div class="ex" data-ex data-q="qg-e2-06b"><div class="q">Desenhe a estrutura de Lewis para as espécies abaixo, desconsiderando a expansão do octeto: (g) CH₃Cl (h) CN⁻ (i) CH₂Cl₂ (j) H₂S (k) CO₃²⁻ (l) COCl₂</div>
+  <div class="ex" data-ex data-q="qg-e2-06b"><div class="q">Desenhe a estrutura de Lewis para as espécies abaixo. Desconsidere possibilidade de expansão do octeto. (g) CH₃Cl (h) CN⁻ (i) CH₂Cl₂ (j) H₂S (k) CO₃²⁻ (l) COCl₂</div>
     <ol><li>g) 14 e⁻: 4 ligações no C gastam 8; sobram 6 → 3 pares no Cl.</li><li>h) 10 e⁻: C–N gasta 2; completar dá falta → tripla C≡N e 1 par em cada → [:C≡N:]⁻.</li><li>i) 20 e⁻: 4 ligações (8) + 3 pares em cada Cl (12).</li><li>j) 8 e⁻: igual à água, S no lugar do O.</li><li>k) 24 e⁻: 3 C–O gastam 6; 3 pares em cada O gastam 18; o C fica com 6 → 1 dupla. Como a dupla pode estar em qualquer O: 3 formas de ressonância, entre colchetes com 2−.</li><li>l) 24 e⁻: C central, C=O e 2 C–Cl (a dupla vai para o O: carga formal 0 em todos).</li></ol>
     <div class="ans">Veja os desenhos acima (g a l)</div></div>
 
@@ -1405,13 +1407,13 @@ body{font-size:1rem}
   <h3 data-q="8">Questão 8 · ΔH pelas entalpias de ligação</h3>
   <p class="m3-irp"><a class="m3-ir" href="#covalente">ver a aula →</a></p>
   <div class="ofi"><span class="k">Valores do slide (kJ/mol)</span>C–H 413 · C=C 614 · O–O 146 · C–O 358 · O–H 463 · C=O 799 · N–Cl 200 · C≡N 891 · Cl–Cl 242 · C–C 348 · N≡N 941</div>
-  <div class="ex" data-ex data-q="qg-e2-08a"><div class="q">Usando as entalpias de ligação, determine o ΔH da reação em fase gasosa (a) H₂C=CH₂ + H–O–O–H → HO–CH₂–CH₂–OH</div>
+  <div class="ex" data-ex data-q="qg-e2-08a"><div class="q">Usando as entalpias de ligação apresentadas na Tabela 8.4 (Química, a Ciência Central), determine o ΔH para cada uma das seguintes reações na fase gasosa: (a) H₂C=CH₂ + H–O–O–H → HO–CH₂–CH₂–OH</div>
     <ol><li>O que muda: a C=C vira C–C e a O–O se rompe; cada O se liga a um C (2 C–O novas). As 4 C–H e as 2 O–H continuam.</li><li>Rompidas: C=C + O–O = 614 + 146 = 760 kJ</li><li>Formadas: C–C + 2 C–O = 348 + 2 × 358 = 1064 kJ</li><li>ΔH = 760 − 1064 = −304 kJ</li></ol>
     <div class="ans">ΔH = −304 kJ (exotérmica)</div></div>
-  <div class="ex" data-ex data-q="qg-e2-08b"><div class="q">Usando as entalpias de ligação, determine o ΔH da reação em fase gasosa (b) H₂C=CH₂ + H–C≡N → H₃C–CH₂–C≡N</div>
+  <div class="ex" data-ex data-q="qg-e2-08b"><div class="q">Usando as entalpias de ligação apresentadas na Tabela 8.4 (Química, a Ciência Central), determine o ΔH para cada uma das seguintes reações na fase gasosa: (b) H₂C=CH₂ + H–C≡N → H₃C–CH₂–C≡N</div>
     <ol><li>O que muda: a C=C vira C–C; o H do HCN sai do C e vai para um C do eteno; o C do CN se liga ao outro C (C–C nova). A C≡N passa intacta.</li><li>Rompidas: C=C + C–H (do HCN) = 614 + 413 = 1027 kJ</li><li>Formadas: C–C (da dupla) + C–C (com o CN) + C–H (nova) = 348 + 348 + 413 = 1109 kJ</li><li>ΔH = 1027 − 1109 = −82 kJ</li></ol>
     <div class="ans">ΔH = −82 kJ (exotérmica)</div></div>
-  <div class="ex" data-ex data-q="qg-e2-08c"><div class="q">Usando as entalpias de ligação, determine o ΔH da reação em fase gasosa (c) 2 NCl₃ → N₂ + 3 Cl₂</div>
+  <div class="ex" data-ex data-q="qg-e2-08c"><div class="q">Usando as entalpias de ligação apresentadas na Tabela 8.4 (Química, a Ciência Central), determine o ΔH para cada uma das seguintes reações na fase gasosa: (c) 2 NCl₃ → N₂ + 3 Cl₂</div>
     <ol><li>Rompidas: cada NCl₃ tem 3 N–Cl; são 2 → 6 × 200 = 1200 kJ</li><li>Formadas: 1 N≡N + 3 Cl–Cl = 941 + 3 × 242 = 1667 kJ</li><li>ΔH = 1200 − 1667 = −467 kJ</li></ol>
     <div class="ans">ΔH = −467 kJ (exotérmica)</div></div>
 
@@ -1438,18 +1440,18 @@ body{font-size:1rem}
   <h3 data-q="11">Questão 11 · Polaridade e ponto de ebulição</h3>
   <p class="m3-irp"><a class="m3-ir" href="#intermol">ver a aula →</a></p>
   <div class="m2-lw"><span class="m2-s" data-lw="H2O"></span><span class="m2-s" data-lw="CH3OH"></span><span class="m2-s" data-lw="etanol"></span><span class="m2-s" data-lw="propanol"></span></div>
-  <div class="ex" data-ex data-q="qg-e2-11a"><div class="q">(I) H₂O, CH₃OH, CH₃CH₂OH, CH₃CH₂CH₂OH: (a) desenhe as estruturas de Lewis e coloque em ordem crescente de polaridade, justificando; (b) coloque em ordem de temperatura de ebulição, justificando.</div>
+  <div class="ex" data-ex data-q="qg-e2-11a"><div class="q">(a) Desenhe a estrutura de Lewis destas moléculas e as coloque em ordem crescente de polaridade. Justifique. (b) Agora, para cada grupo, coloque as moléculas em ordem de temperatura de ebulição. Justifique sua resposta em cada caso. Grupo (I) H₂O, CH₃OH, CH₃CH₂OH, CH₃CH₂CH₂OH</div>
     <ol><li>a) Todas têm o O–H polar. A cada C que entra, cresce a parte apolar (C–H) e a molécula fica "menos polar" no geral.</li><li>Polaridade crescente: CH₃CH₂CH₂OH &lt; CH₃CH₂OH &lt; CH₃OH &lt; H₂O.</li><li>b) Todas fazem ligação de H. Nos álcoois, cadeia maior → mais London → ferve mais alto. A água ferve mais que todos: cada molécula faz até 4 ligações de H (2 H + 2 pares).</li><li>PE crescente: CH₃OH (65 °C) &lt; CH₃CH₂OH (78 °C) &lt; CH₃CH₂CH₂OH (97 °C) &lt; H₂O (100 °C).</li></ol>
     <div class="ans">Polaridade: propanol &lt; etanol &lt; metanol &lt; água · PE: metanol &lt; etanol &lt; propanol &lt; água</div></div>
   <div class="m2-lw"><span class="m2-s" data-lw="CH3OH"></span><span class="m2-s" data-lw="CH3SH"></span><span class="m2-s" data-lw="CH3SeH"></span></div>
-  <div class="ex" data-ex data-q="qg-e2-11b"><div class="q">(II) CH₃OH, CH₃SH, CH₃SeH: ordem crescente de polaridade e ordem de temperatura de ebulição, justificando.</div>
+  <div class="ex" data-ex data-q="qg-e2-11b"><div class="q">(a) Desenhe a estrutura de Lewis destas moléculas e as coloque em ordem crescente de polaridade. Justifique. (b) Agora, para cada grupo, coloque as moléculas em ordem de temperatura de ebulição. Justifique sua resposta em cada caso. Grupo (II) CH₃OH, CH₃SH, CH₃SeH</div>
     <ol><li>a) A diferença está em O, S ou Se ligado ao H. Eletronegatividade: O (3,5) &gt; S (2,5) &gt; Se (2,4) → a ligação com o O é a mais polar.</li><li>Polaridade crescente: CH₃SeH &lt; CH₃SH &lt; CH₃OH.</li><li>b) Só o CH₃OH faz ligação de H (O na lista F, O, N) → o maior PE. Entre CH₃SH e CH₃SeH (só dipolo-dipolo + London), o Se é maior e tem mais elétrons → London mais forte.</li><li>PE crescente: CH₃SH (6 °C) &lt; CH₃SeH (25 °C) &lt; CH₃OH (65 °C).</li></ol>
     <div class="ans">Polaridade: CH₃SeH &lt; CH₃SH &lt; CH₃OH · PE: CH₃SH &lt; CH₃SeH &lt; CH₃OH</div></div>
   <div class="m2-lw"><span class="m2-s" data-lw="CH4"></span><span class="m2-s" data-lw="NH3"></span><span class="m2-s" data-lw="H2O"></span><span class="m2-s" data-lw="HF"></span><span class="m2-s" data-lw="PH3"></span><span class="m2-s" data-lw="NH4"></span></div>
-  <div class="ex" data-ex data-q="qg-e2-11c"><div class="q">(III) NH₃, HF, H₂O, CH₄: ordem crescente de polaridade e ordem de temperatura de ebulição, justificando.</div>
+  <div class="ex" data-ex data-q="qg-e2-11c"><div class="q">(a) Desenhe a estrutura de Lewis destas moléculas e as coloque em ordem crescente de polaridade. Justifique. (b) Agora, para cada grupo, coloque as moléculas em ordem de temperatura de ebulição. Justifique sua resposta em cada caso. Grupo (III) NH₃, HF, H₂O, CH₄</div>
     <ol><li>a) CH₄ é tetraédrico e simétrico → apolar. Nos outros, o H se liga a N (3,0), O (3,5) e F (4,0): quanto maior a diferença de eletronegatividade, mais polar.</li><li>Polaridade crescente: CH₄ &lt; NH₃ &lt; H₂O &lt; HF (medindo, H₂O e HF dão quase o mesmo μ, ≈ 1,8 D).</li><li>b) CH₄ só tem London → o mais baixo. Os outros três fazem ligação de H. A água faz mais ligações de H por molécula (2 H e 2 pares) que o HF (1 H) e a NH₃ (só 1 par) → a água é a mais alta.</li><li>PE crescente: CH₄ (−161 °C) &lt; NH₃ (−33 °C) &lt; HF (20 °C) &lt; H₂O (100 °C).</li></ol>
     <div class="ans">Polaridade: CH₄ &lt; NH₃ &lt; H₂O &lt; HF · PE: CH₄ &lt; NH₃ &lt; HF &lt; H₂O</div></div>
-  <div class="ex" data-ex data-q="qg-e2-11d"><div class="q">(IV) NH₃, PH₃, NH₄⁺: ordem crescente de polaridade e ordem de temperatura de ebulição, justificando.</div>
+  <div class="ex" data-ex data-q="qg-e2-11d"><div class="q">(a) Desenhe a estrutura de Lewis destas moléculas e as coloque em ordem crescente de polaridade. Justifique. (b) Agora, para cada grupo, coloque as moléculas em ordem de temperatura de ebulição. Justifique sua resposta em cada caso. Grupo (IV) NH₃, PH₃, NH₄⁺</div>
     <ol><li>a) NH₄⁺ é tetraédrico com 4 N–H iguais → os dipolos se cancelam (μ = 0, apesar de ser um íon). PH₃ e NH₃ são piramidais; o P (2,1) quase não difere do H (2,1) → PH₃ pouco polar; N (3,0) → NH₃ bem polar.</li><li>Polaridade crescente: NH₄⁺ &lt; PH₃ &lt; NH₃.</li><li>b) PH₃ só tem dipolo-dipolo fraco + London → o mais baixo. NH₃ faz ligação de H. O NH₄⁺ não existe sozinho: aparece em sais (NH₄Cl), sólidos iônicos presos por atração entre íons → o mais alto de todos.</li><li>PE crescente: PH₃ (−88 °C) &lt; NH₃ (−33 °C) &lt; NH₄⁺ (sal sólido).</li></ol>
     <div class="ans">Polaridade: NH₄⁺ &lt; PH₃ &lt; NH₃ · PE: PH₃ &lt; NH₃ &lt; NH₄⁺</div></div>
 
@@ -1482,7 +1484,7 @@ body{font-size:1rem}
 
   <h3 data-q="16">Questão 16 · Propanol × isopropanol</h3>
   <p class="m3-irp"><a class="m3-ir" href="#intermol">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-e2-16"><div class="q">O álcool propílico (CH₃CH₂CH₂OH) e o álcool isopropílico [(CH₃)₂CHOH] têm pontos de ebulição de 97,2 °C e 82,5 °C, respectivamente. Explique por que o ponto de ebulição do álcool propílico é mais alto apesar de ambos terem a fórmula molecular C₃H₈O.</div>
+  <div class="ex" data-ex data-q="qg-e2-16"><div class="q">O álcool propílico (CH₃CH₂CH₂OH) e o álcool isopropílico [(CH₃)₂CHOH] têm pontos de ebulição de 97,2 °C e 82,5 °C, respectivamente. Explique por que o ponto de ebulição do álcool propílico é mais alto apesar de ambos terem a fórmula molecular C₃H₈O?</div>
     <ol><li>Os dois fazem ligação de H (os dois têm O–H) e têm o mesmo número de elétrons.</li><li>A diferença é a <b>forma</b>: o propílico é uma cadeia reta, comprida; o isopropílico é ramificado, mais compacto (quase uma bola).</li><li>Cadeia reta encosta mais na vizinha → mais área de contato → London mais forte. No isopropílico o OH também fica mais "escondido" entre os CH₃, atrapalhando a ligação de H.</li></ol>
     <div class="ans">Cadeia reta = mais contato = forças maiores → propílico ferve mais alto</div></div>
 
@@ -2282,17 +2284,18 @@ body{font-size:1rem}
 <section class="view read" id="v-ed3" hidden>
   <div class="eyebrow">Módulo 3 · Lista da professora</div>
   <h2>Estudo Dirigido 3 resolvido</h2>
-  <p class="lede">As 12 questões do 3º Estudo Dirigido, passo a passo. Cada bloco tem um atalho para a aula daquele assunto. Tente antes de abrir os passos.</p>
+  <p class="lede">As 12 questões do 3º Estudo Dirigido, com o enunciado completo de cada uma e a resolução passo a passo. Cada bloco tem um atalho para a aula daquele assunto. Tente antes de abrir os passos.</p>
   <div class="ofi"><span class="k">Massas atômicas usadas</span>H 1,008 · C 12,01 · N 14,01 · O 16,00 · Na 22,99 · Mg 24,31 · P 30,97 · S 32,07 · Cl 35,45 · K 39,10 · Ca 40,08 · Pb 207,2 (g/mol). Se a professora mandar arredondar (H = 1, Mg = 24,3…), a última casa pode mudar um pouco.</div>
 
   <h3 data-q="1">Questão 1 · Balanceamento: os conceitos</h3>
   <p class="m3-irp"><a class="m3-ir" href="#reacoes">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-43"><div class="q">a) Qual lei é usada no balanceamento? b) Por que os índices não podem ser modificados? c) Símbolos de gás, líquido, sólido e solução aquosa.</div>
+  <div class="ex" data-ex data-q="qg-43"><div class="q">1. a) Qual o princípio científico ou lei usada no processo de balanceamento de equações? b) No balanceamento de equações, por que os índices inferiores nas fórmulas químicas não podem ser modificados? c) Quais são os símbolos usados para representar gases, líquidos, sólidos e soluções aquosas em equações químicas?</div>
     <ol><li>a) A <b>lei da conservação da massa</b> (Lavoisier): numa reação os átomos não são criados nem destruídos, só rearranjados. Por isso o número de átomos de cada elemento tem de ser igual nos dois lados.</li><li>b) O índice faz parte da <b>identidade</b> da substância. Mudar o índice troca a substância: H₂O é água, H₂O₂ é água oxigenada. Para balancear só se mexe nos <b>coeficientes</b>, que mudam a quantidade e não a substância.</li><li>c) Gás <b>(g)</b> · líquido <b>(l)</b> · sólido <b>(s)</b> · solução aquosa <b>(aq)</b>.</li></ol>
     <div class="ans">Conservação da massa · índice define a substância · (g), (l), (s), (aq)</div></div>
 
   <h3 data-q="2">Questão 2 · Balanceie as reações</h3>
   <p class="m3-irp"><a class="m3-ir" href="#reacoes">praticar no balanceador →</a></p>
+  <div class="enun"><span class="k">Enunciado · questão 2</span>Faça o balanceamento das seguintes reações:<br>a) SO₂(g) + O₂(g) → SO₃(g)<br>b) P₂O₅(s) + H₂O(l) → H₃PO₄<br>c) CH₄(g) + Cl₂(g) → CCl₄(l) + HCl(g)<br>d) Al₄C₃(s) + H₂O(l) → Al(OH)₃(s) + CH₄(g)<br>e) C₄H₁₀O(l) + O₂(g) → CO₂(g) + H₂O(g)<br>f) Fe(OH)₃(s) + H₂SO₄(aq) → Fe₂(SO₄)₃(aq) + H₂O(l)<br>g) Mg₃N₂(g) + H₂SO₄(aq) → MgSO₄(aq) + (NH₄)₂SO₄(aq)<br>h) Al(s) + Cl₂(g) → AlCl₃(s)<br>i) C₂H₄(g) + O₂(g) → CO₂(g) + H₂O(g)<br>j) Li(s) + N₂(g) → Li₃N(s)<br>k) PbCO₃(s) → PbO(s) + CO₂(g)<br>l) C₇H₈O₂(l) + O₂(g) → CO₂(g) + H₂O(g)</div>
   <div class="tbl"><table><tr><th></th><th>Equação balanceada</th><th>Como pensar</th></tr>
     <tr><td>a</td><td><b>2</b> SO₂ + O₂ → <b>2</b> SO₃</td><td>O: 2 + 2 ≠ 3. Dobre SO₂ e SO₃: 4 + 2 = 6 ✓</td></tr>
     <tr><td>b</td><td>P₂O₅ + <b>3</b> H₂O → <b>2</b> H₃PO₄</td><td>P: 2 → 2 H₃PO₄. H: 6 → 3 H₂O. O: 5 + 3 = 8 ✓</td></tr>
@@ -2306,13 +2309,14 @@ body{font-size:1rem}
     <tr><td>j</td><td><b>6</b> Li + N₂ → <b>2</b> Li₃N</td><td>N: 2 → 2 Li₃N. Li: 6</td></tr>
     <tr><td>k</td><td>PbCO₃ → PbO + CO₂</td><td>Já está balanceada (tudo 1)</td></tr>
     <tr><td>l</td><td>C₇H₈O₂ + <b>8</b> O₂ → <b>7</b> CO₂ + <b>4</b> H₂O</td><td>C: 7. H: 8 → 4 H₂O. O à direita: 18; à esquerda já tem 2 → faltam 16 = 8 O₂</td></tr></table></div>
-  <div class="ex" data-ex data-q="qg-44"><div class="q">Passo a passo da mais trabalhosa: d) Al₄C₃ + H₂O → Al(OH)₃ + CH₄</div>
+  <div class="ex" data-ex data-q="qg-44"><div class="q">2. Faça o balanceamento das seguintes reações: d) Al₄C₃(s) + H₂O(l) → Al(OH)₃(s) + CH₄(g)</div>
     <ol><li>Comece pelo composto mais complicado, Al₄C₃ (coeficiente 1). Ele traz 4 Al e 3 C.</li><li>Al: 4 → <b>4</b> Al(OH)₃. C: 3 → <b>3</b> CH₄.</li><li>O: os 4 Al(OH)₃ têm 12 O, e o único reagente com O é a água → <b>12</b> H₂O.</li><li>Confira o H: esquerda 12 × 2 = 24 · direita 4 × 3 + 3 × 4 = 24 ✓</li></ol>
     <div class="ans">Al₄C₃ + 12 H₂O → 4 Al(OH)₃ + 3 CH₄</div></div>
   <div class="cuid"><span class="k">Dica para combustões (e, i, l)</span>Ordem MACHO (aqui só C → H → O, como no propeno do slide). Se o combustível já tem oxigênio (C₄H₁₀O, C₇H₈O₂), desconte esses átomos antes de calcular o O₂.</div>
 
   <h3 data-q="3">Questão 3 · Massas molares</h3>
   <p class="m3-irp"><a class="m3-ir" href="#massa">ver a aula →</a></p>
+  <div class="enun"><span class="k">Enunciado · questão 3</span>Determine as massas molares de cada um dos seguintes compostos:<br>a) N₂ &nbsp; b) K &nbsp; c) CO₂ &nbsp; d) H₂CO₃ &nbsp; e) HCl &nbsp; f) Na₃PO₄ &nbsp; g) Mg(OH)₂ &nbsp; h) (NH₄)₂CO₃ &nbsp; i) Mg(C₂H₃O₂)₂ &nbsp; j), k), l) e m):<img src="img/ed3-q3-estruturas.png" alt="Estruturas j, k, l e m da questão 3 do ED3" style="display:block;max-width:min(100%,560px);margin:10px auto;background:#fff;border-radius:6px"></div>
   <div class="tbl"><table><tr><th></th><th>Substância</th><th>Conta</th><th>MM (g/mol)</th></tr>
     <tr><td>a</td><td>N₂</td><td>2 × 14,01</td><td><b>28,02</b></td></tr>
     <tr><td>b</td><td>K</td><td>direto da tabela</td><td><b>39,10</b></td></tr>
@@ -2327,7 +2331,7 @@ body{font-size:1rem}
     <tr><td>k</td><td>C₅H₈O</td><td>5 × 12,01 + 8 × 1,008 + 16,00</td><td><b>84,11</b></td></tr>
     <tr><td>l</td><td>acetofenona · C₈H₈O</td><td>8 × 12,01 + 8 × 1,008 + 16,00</td><td><b>120,14</b></td></tr>
     <tr><td>m</td><td>sertralina · C₁₇H₁₇Cl₂N</td><td>17 × 12,01 + 17 × 1,008 + 2 × 35,45 + 14,01</td><td><b>306,22</b></td></tr></table></div>
-  <div class="ex" data-ex data-q="qg-45"><div class="q">Como tirar a fórmula molecular das estruturas desenhadas (j, k, l, m)</div>
+  <div class="ex" data-ex data-q="qg-45"><div class="q">3. Determine as massas molares de cada um dos seguintes compostos: j), k), l) e m), as estruturas desenhadas:<img src="img/ed3-q3-estruturas.png" alt="Estruturas j, k, l e m da questão 3 do ED3" style="display:block;max-width:min(100%,560px);margin:10px auto;background:#fff;border-radius:6px"></div>
     <ol><li><b>j)</b> H₃C–CH₂–CH₂–CH₃: conte direto. 4 C e 3 + 2 + 2 + 3 = 10 H → <b>C₄H₁₀</b>.</li>
       <li><b>k)</b> H₃C–C(=O)–C(=CH₂)–CH₃: carbonos: CH₃, C=O, C, CH₂, CH₃ = 5 C. Hidrogênios: 3 + 0 + 0 + 2 + 3 = 8. Um O → <b>C₅H₈O</b>.</li>
       <li><b>l)</b> Em estrutura de linhas, cada vértice é um carbono e os H não aparecem: complete cada C até 4 ligações. Anel benzênico: 6 C, 5 H (um vértice está ligado ao grupo). Grupo C(=O)–CH₃: 2 C, 3 H, 1 O → <b>C₈H₈O</b>.</li>
@@ -2336,90 +2340,90 @@ body{font-size:1rem}
 
   <h3 data-q="4">Questão 4 · Mol, massa e partículas</h3>
   <p class="m3-irp"><a class="m3-ir" href="#conv">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-46"><div class="q">a) Massa de 1,73 mol de CaH₂.</div>
+  <div class="ex" data-ex data-q="qg-46"><div class="q">4. Calcule as seguintes quantidades: a) massa, em gramas, de 1,73 mol de CaH₂.</div>
     <ol><li>MM(CaH₂) = 40,08 + 2 × 1,008 = 42,10 g/mol.</li><li>m = n · MM = 1,73 × 42,10.</li></ol><div class="ans">m ≈ 72,8 g (72,7 g com Ca = 40 e H = 1, como na aula)</div></div>
-  <div class="ex" data-ex data-q="qg-47"><div class="q">b) Quantidade de matéria de Mg(NO₃)₂ em 3,25 g.</div>
+  <div class="ex" data-ex data-q="qg-47"><div class="q">4. Calcule as seguintes quantidades: b) quantidade de matéria de Mg(NO₃)₂ em 3,25 g dessa substância.</div>
     <ol><li>MM = 24,31 + 2 × 14,01 + 6 × 16,00 = 148,33 g/mol.</li><li>n = m / MM = 3,25 ÷ 148,33.</li></ol><div class="ans">n ≈ 0,0219 mol</div></div>
-  <div class="ex" data-ex data-q="qg-48"><div class="q">c) Número de moléculas em 0,772 mol de HCHO₂.</div>
+  <div class="ex" data-ex data-q="qg-48"><div class="q">4. Calcule as seguintes quantidades: c) número de moléculas em 0,772 mol de HCHO₂.</div>
     <ol><li>N = n · N<sub>A</sub> = 0,772 × 6,022 × 10²³.</li></ol><div class="ans">N ≈ 4,65 × 10²³ moléculas</div></div>
-  <div class="ex" data-ex data-q="qg-49"><div class="q">d) Número de íons NO₃⁻ em 4,88 × 10⁻³ mol de Al(NO₃)₃.</div>
+  <div class="ex" data-ex data-q="qg-49"><div class="q">4. Calcule as seguintes quantidades: d) número de íons NO₃⁻ em 4,88 × 10⁻³ mol de Al(NO₃)₃.</div>
     <ol><li>Cada Al(NO₃)₃ tem 3 NO₃⁻ → n(NO₃⁻) = 3 × 4,88 × 10⁻³ = 1,464 × 10⁻² mol.</li><li>N = 1,464 × 10⁻² × 6,022 × 10²³.</li></ol><div class="ans">N ≈ 8,82 × 10²¹ íons</div></div>
-  <div class="ex" data-ex data-q="qg-50"><div class="q">e) Massa de 2,50 × 10⁻² mol de MgCl₂.</div>
+  <div class="ex" data-ex data-q="qg-50"><div class="q">4. Calcule as seguintes quantidades: e) massa, em gramas, de 2,50 × 10⁻² mol de MgCl₂.</div>
     <ol><li>MM(MgCl₂) = 24,31 + 2 × 35,45 = 95,21 g/mol.</li><li>m = 2,50 × 10⁻² × 95,21.</li></ol><div class="ans">m ≈ 2,38 g</div></div>
-  <div class="ex" data-ex data-q="qg-51"><div class="q">f) Quantidade de matéria de NH₄Cl em 76,5 g.</div>
+  <div class="ex" data-ex data-q="qg-51"><div class="q">4. Calcule as seguintes quantidades: f) quantidade de matéria de NH₄Cl em 76,5 g dessa substância.</div>
     <ol><li>MM(NH₄Cl) = 14,01 + 4 × 1,008 + 35,45 = 53,49 g/mol.</li><li>n = 76,5 ÷ 53,49.</li></ol><div class="ans">n ≈ 1,43 mol</div></div>
 
   <h3 data-q="5">Questão 5 · Reagente limitante</h3>
   <p class="m3-irp"><a class="m3-ir" href="#esteq">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-52"><div class="q">2 NaOH(s) + CO₂(g) → Na₂CO₃(s) + H₂O(l), com 1,70 mol de NaOH e 1,00 mol de CO₂. a) limitante; b) mol de Na₂CO₃; c) sobra do excesso.</div>
+  <div class="ex" data-ex data-q="qg-52"><div class="q">5. O hidróxido de sódio reage com dióxido de carbono como a seguir: 2 NaOH(s) + CO₂(g) → Na₂CO₃(s) + H₂O(l). a) Qual reagente é o reagente limitante quando 1,70 mol de NaOH reage com 1,00 mol de CO₂? b) Qual quantidade de matéria de Na₂CO₃ pode ser produzida? c) Qual quantidade de matéria do reagente em excesso sobra após a reação se completar?</div>
     <ol><li>a) Teste n / coeficiente: NaOH → 1,70 ÷ 2 = 0,850 · CO₂ → 1,00 ÷ 1 = 1,00. O menor é o do NaOH → <b>NaOH é o limitante</b>.</li><li>b) Pela razão 2 NaOH : 1 Na₂CO₃ → n(Na₂CO₃) = 1,70 × 1/2 = <b>0,850 mol</b>.</li><li>c) CO₂ que reagiu: 1,70 × 1/2 = 0,850 mol. Sobra 1,00 − 0,850 = <b>0,15 mol de CO₂</b>.</li></ol>
     <div class="ans">NaOH · 0,850 mol de Na₂CO₃ · sobram 0,15 mol de CO₂</div></div>
 
   <h3 data-q="6">Questão 6 · Neutralização, pureza e rendimento</h3>
   <p class="m3-irp"><a class="m3-ir" href="#esteq">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-53"><div class="q">a) Equação balanceada da neutralização do ácido sulfúrico com hidróxido de potássio.</div>
+  <div class="ex" data-ex data-q="qg-53"><div class="q">6. Para neutralizar ácido sulfúrico foi usado hidróxido de potássio: a) Escreva a equação química do processo descrito acima, devidamente balanceada.</div>
     <ol><li>Ácido + base → sal + água. O H₂SO₄ tem 2 H ionizáveis e o KOH tem 1 OH⁻: são precisos 2 KOH.</li></ol>
     <div class="ans">H₂SO₄(aq) + 2 KOH(aq) → K₂SO₄(aq) + 2 H₂O(l)</div></div>
-  <div class="ex" data-ex data-q="qg-54"><div class="q">b) Massa mínima de KOH puro para reagir com 0,294 g de H₂SO₄.</div>
+  <div class="ex" data-ex data-q="qg-54"><div class="q">6. Para neutralizar ácido sulfúrico foi usado hidróxido de potássio: b) Calcule a massa mínima de hidróxido de potássio puro necessária para reagir com 0,294 g de ácido sulfúrico.</div>
     <ol><li>MM(H₂SO₄) = 2 × 1,008 + 32,07 + 4 × 16,00 = 98,09 g/mol → n = 0,294 ÷ 98,09 = 3,00 × 10⁻³ mol.</li><li>Razão 1 : 2 → n(KOH) = 6,00 × 10⁻³ mol.</li><li>MM(KOH) = 39,10 + 16,00 + 1,008 = 56,11 g/mol → m = 6,00 × 10⁻³ × 56,11.</li></ol>
     <div class="ans">m ≈ 0,336 g de KOH</div></div>
-  <div class="ex" data-ex data-q="qg-55"><div class="q">c) E se o KOH comercial for 85 % m/m?</div>
+  <div class="ex" data-ex data-q="qg-55"><div class="q">6. Para neutralizar ácido sulfúrico foi usado hidróxido de potássio: c) O hidróxido de potássio comercial utilizado é vendido como sendo 85% m/m. Neste qual seria massa mínima necessária para reagir com 0,294 g de ácido sulfúrico?</div>
     <ol><li>Só 85 % do que você pesa é KOH. Para ter 0,336 g puros é preciso pesar <b>mais</b>.</li><li>m<sub>amostra</sub> = m<sub>pura</sub> ÷ 0,85 = 0,336 ÷ 0,85.</li></ol>
     <div class="ans">m ≈ 0,396 g de KOH comercial</div></div>
-  <div class="ex" data-ex data-q="qg-56"><div class="q">d) No item b foram obtidos 0,415 g de K₂SO₄. Qual o rendimento?</div>
+  <div class="ex" data-ex data-q="qg-56"><div class="q">6. Para neutralizar ácido sulfúrico foi usado hidróxido de potássio: d) No processo descrito no item b foram obtidos 0,415 g de sulfato de potássio. Calcule o rendimento deste processo.</div>
     <ol><li>Razão 1 H₂SO₄ : 1 K₂SO₄ → n teórico = 3,00 × 10⁻³ mol.</li><li>MM(K₂SO₄) = 2 × 39,10 + 32,07 + 4 × 16,00 = 174,27 g/mol → massa teórica = 3,00 × 10⁻³ × 174,27 = 0,522 g.</li><li>η = real / teórica × 100 = 0,415 ÷ 0,522 × 100.</li></ol>
     <div class="ans">Rendimento ≈ 79,4 %</div></div>
-  <div class="ex" data-ex data-q="qg-57"><div class="q">e) 10,0 g de H₂SO₄ com 15 g de KOH: quem está em excesso e quanto sobra?</div>
+  <div class="ex" data-ex data-q="qg-57"><div class="q">6. Para neutralizar ácido sulfúrico foi usado hidróxido de potássio: e) Ao se reagir 10,0 g de ácido sulfúrico com 15 g de hidróxido de potássio qual o reagente está em excesso e o excedente, em gramas deste reagente?</div>
     <ol><li>n(H₂SO₄) = 10,0 ÷ 98,09 = 0,102 mol · n(KOH) = 15 ÷ 56,11 = 0,267 mol.</li><li>Teste: H₂SO₄ → 0,102 ÷ 1 = 0,102 · KOH → 0,267 ÷ 2 = 0,134. O menor é o do ácido → H₂SO₄ é o limitante e o <b>KOH está em excesso</b>.</li><li>KOH que reage: 0,102 × 2 = 0,204 mol = 0,204 × 56,11 = 11,4 g.</li><li>Sobra: 15 − 11,4.</li></ol>
     <div class="ans">KOH em excesso · sobram ≈ 3,6 g</div></div>
 
   <h3 data-q="7">Questão 7 · Variação do Nox</h3>
   <p class="m3-cap" style="font-size:.9rem;color:var(--ink2)">Corrigida em sala na aula de eletroquímica de 23/11.</p>
   <p class="m3-irp"><a class="m3-ir" href="#redox">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-58"><div class="q">a) I₂O₅(s) + 5 CO(g) → I₂(s) + 5 CO₂(g)</div>
+  <div class="ex" data-ex data-q="qg-58"><div class="q">7. Em cada uma das seguintes equações de oxirredução balanceadas, identifique os elementos que sofrem variações no número de oxidação e indique o valor da variação em cada caso. a) I₂O₅(s) + 5 CO(g) → I₂(s) + 5 CO₂(g)</div>
     <ol><li>I₂O₅: 2 I + 5(−2) = 0 → I = +5. No I₂ (substância simples) = 0.</li><li>CO: C = +2. CO₂: C = +4. O continua −2.</li></ol>
     <div class="ans">I: +5 → 0 (variação −5, reduz) · C: +2 → +4 (variação +2, oxida)</div></div>
-  <div class="ex" data-ex data-q="qg-59"><div class="q">b) 2 Hg²⁺(aq) + N₂H₄(aq) → 2 Hg(l) + N₂(g) + 4 H⁺(aq)</div>
+  <div class="ex" data-ex data-q="qg-59"><div class="q">7. Em cada uma das seguintes equações de oxirredução balanceadas, identifique os elementos que sofrem variações no número de oxidação e indique o valor da variação em cada caso. b) 2 Hg²⁺(aq) + N₂H₄(aq) → 2 Hg(l) + N₂(g) + 4 H⁺(aq)</div>
     <ol><li>Hg²⁺ = +2 (íon monoatômico). Hg líquido = 0.</li><li>N₂H₄: 2 N + 4(+1) = 0 → N = −2. No N₂ = 0. O H é +1 dos dois lados.</li></ol>
     <div class="ans">Hg: +2 → 0 (variação −2, reduz) · N: −2 → 0 (variação +2, oxida)</div></div>
-  <div class="ex" data-ex data-q="qg-60"><div class="q">c) 3 H₂S(aq) + 2 H⁺(aq) + 2 NO₃⁻(aq) → 3 S(s) + 2 NO(g) + 4 H₂O(l)</div>
+  <div class="ex" data-ex data-q="qg-60"><div class="q">7. Em cada uma das seguintes equações de oxirredução balanceadas, identifique os elementos que sofrem variações no número de oxidação e indique o valor da variação em cada caso. c) 3 H₂S(aq) + 2 H⁺(aq) + 2 NO₃⁻(aq) → 3 S(s) + 2 NO(g) + 4 H₂O(l)</div>
     <ol><li>H₂S: 2(+1) + S = 0 → S = −2. No S sólido = 0.</li><li>NO₃⁻: N + 3(−2) = −1 → N = +5. NO: N = +2.</li></ol>
     <div class="ans">S: −2 → 0 (variação +2, oxida) · N: +5 → +2 (variação −3, reduz)</div></div>
-  <div class="ex" data-ex data-q="qg-61"><div class="q">d) Ba²⁺(aq) + 2 OH⁻(aq) + H₂O₂(aq) + 2 ClO₂(aq) → Ba(ClO₂)₂(s) + 2 H₂O(l) + O₂(g)</div>
+  <div class="ex" data-ex data-q="qg-61"><div class="q">7. Em cada uma das seguintes equações de oxirredução balanceadas, identifique os elementos que sofrem variações no número de oxidação e indique o valor da variação em cada caso. d) Ba²⁺(aq) + 2 OH⁻(aq) + H₂O₂(aq) + 2 ClO₂(aq) → Ba(ClO₂)₂(s) + 2 H₂O(l) + O₂(g)</div>
     <ol><li>ClO₂ (molécula neutra): Cl + 2(−2) = 0 → Cl = +4. No íon ClO₂⁻ do Ba(ClO₂)₂: Cl + 2(−2) = −1 → Cl = +3.</li><li>H₂O₂ é peróxido: O = −1. No O₂ = 0.</li><li>Ba (+2), H (+1) e o O dos OH⁻ e ClO₂ (−2) não mudam.</li></ol>
     <div class="ans">Cl: +4 → +3 (variação −1, reduz) · O do H₂O₂: −1 → 0 (variação +1, oxida)</div></div>
 
   <h3 data-q="8">Questão 8 · Concentração</h3>
   <p class="m3-irp"><a class="m3-ir" href="#solucoes">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-62"><div class="q">a) Concentração de 0,0345 mol de NH₄Cl em 400 mL de solução.</div>
+  <div class="ex" data-ex data-q="qg-62"><div class="q">8. Responda: a) Qual a concentração em quantidade de matéria de uma solução que contém 0,0345 mol de NH₄Cl em exatos 400 mL de solução.</div>
     <ol><li>V = 400 mL = 0,400 L.</li><li>C = n / V = 0,0345 ÷ 0,400.</li></ol><div class="ans">C = 0,0863 mol/L</div></div>
-  <div class="ex" data-ex data-q="qg-63"><div class="q">b) Mol de HNO₃ em 35,0 mL de solução 2,20 mol/L.</div>
+  <div class="ex" data-ex data-q="qg-63"><div class="q">8. Responda: b) Qual a quantidade de matéria de HNO₃ presente em 35,0 mL de uma solução de 2,20 mol/L de ácido nítrico?</div>
     <ol><li>V = 0,0350 L.</li><li>n = C · V = 2,20 × 0,0350.</li></ol><div class="ans">n = 0,0770 mol</div></div>
-  <div class="ex" data-ex data-q="qg-64"><div class="q">c) Volume de KOH 1,50 mol/L que fornece 0,125 mol.</div>
+  <div class="ex" data-ex data-q="qg-64"><div class="q">8. Responda: c) Quantos mililitros de uma solução de 1,50 mol/L de KOH são necessários para fornecer 0,125 mol de KOH?</div>
     <ol><li>V = n / C = 0,125 ÷ 1,50 = 0,0833 L.</li></ol><div class="ans">V = 83,3 mL</div></div>
 
   <h3 data-q="9">Questão 9 · Diluição</h3>
   <p class="m3-irp"><a class="m3-ir" href="#solucoes">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-65"><div class="q">Estoque de NaOH 14,8 mol/L. a) Volume para preparar 100,0 mL de solução 0,250 mol/L.</div>
+  <div class="ex" data-ex data-q="qg-65"><div class="q">9. Hidróxido de sódio (NaOH) é uma base muito utilizada na rotina de laboratório para neutralizações, titulações, entre outras operações. Considere que você tenha disponível no laboratório uma solução estoque de 14,8 mol/L de hidróxido de sódio. Responda: a) Quantos mililitros dessa solução você diluiria para preparar 100,0 mL de uma solução de 0,250 mol/L de NaOH?</div>
     <ol><li>C₁V₁ = C₂V₂ → V₁ = C₂V₂ / C₁.</li><li>V₁ = 0,250 × 100,0 ÷ 14,8.</li></ol><div class="ans">V₁ ≈ 1,69 mL do estoque (e completa até 100,0 mL)</div></div>
-  <div class="ex" data-ex data-q="qg-66"><div class="q">b) 10,0 mL do estoque diluídos para 0,250 L. Concentração final?</div>
+  <div class="ex" data-ex data-q="qg-66"><div class="q">9. Hidróxido de sódio (NaOH) é uma base muito utilizada na rotina de laboratório para neutralizações, titulações, entre outras operações. Considere que você tenha disponível no laboratório uma solução estoque de 14,8 mol/L de hidróxido de sódio. Responda: b) Se você tomar uma alíquota de 10,0 mL da solução estoque e diluir para um volume total de 0,250 L, qual será a concentração final da solução?</div>
     <ol><li>V₂ = 0,250 L = 250 mL (mesma unidade de V₁).</li><li>C₂ = C₁V₁ / V₂ = 14,8 × 10,0 ÷ 250.</li></ol><div class="ans">C₂ = 0,592 mol/L</div></div>
 
   <h3 data-q="10">Questão 10 · Célula voltaica Fe / Ag</h3>
   <p class="m3-irp"><a class="m3-ir" href="#pilhas">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-67"><div class="q">Fe(s) + 2 Ag⁺(aq) → Fe²⁺(aq) + 2 Ag(s). a) semirreações; b) ânodo e cátodo; c) sinais; d) sentido dos elétrons; e) migração dos íons.</div>
+  <div class="ex" data-ex data-q="qg-67"><div class="q">10. Uma célula voltaica similar àquela mostrada na Figura 20.5 (Capítulo 20 – Química: a ciência central – Brown) é construída. Um compartimento de eletrodo consiste em uma lâmina de prata colocada em uma solução de AgNO₃, e o outro tem uma lâmina de ferro colocada em uma solução de FeCl₂. A reação completa da célula é Fe(s) + 2Ag⁺(aq) → Fe²⁺(aq) + 2Ag(s). a) Escreva as semi-reações que ocorrem nos dois compartimentos de eletrodo. b) Qual eletrodo é o anódico e qual é o catódico? c) Indique os sinais dos eletrodos. d) Os elétrons passam do eletrodo de prata para o eletrodo de ferro ou do ferro para o de prata? e) Em quais sentidos os cátions e ânions migram pela solução?</div>
     <ol><li>a) Oxidação: <b>Fe(s) → Fe²⁺(aq) + 2 e⁻</b> · Redução: <b>Ag⁺(aq) + e⁻ → Ag(s)</b> (acontece 2 vezes para cada Fe).</li><li>b) O ferro oxida → eletrodo de <b>ferro é o ânodo</b>. A prata reduz → eletrodo de <b>prata é o cátodo</b>.</li><li>c) Ânodo (Fe) <b>negativo</b> · cátodo (Ag) <b>positivo</b>.</li><li>d) Os elétrons saem do <b>ferro</b> e vão pelo fio para a <b>prata</b>.</li><li>e) <b>Cátions</b> migram para o cátodo (compartimento da prata, onde o Ag⁺ está sendo consumido). <b>Ânions</b> migram para o ânodo (compartimento do ferro, onde está surgindo Fe²⁺).</li></ol>
     <div class="ans">Fe: ânodo (−), oxida · Ag: cátodo (+), reduz · e⁻ do Fe para a Ag</div></div>
 
   <h3 data-q="11">Questão 11 · Maior e menor fem</h3>
   <p class="m3-irp"><a class="m3-ir" href="#pilhas">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-68"><div class="q">Ag⁺/Ag +0,799 V · Cu²⁺/Cu +0,337 V · Ni²⁺/Ni −0,28 V · Cr³⁺/Cr −0,74 V. a) maior fem positiva; b) menor fem positiva.</div>
+  <div class="ex" data-ex data-q="qg-68"><div class="q">11. Dadas as seguintes semi-reações e os potenciais-padrão de redução associados: Ag⁺(aq) + e⁻ → Ag(s) E°red = +0,799 V · Cu²⁺(aq) + 2e⁻ → Cu(s) E°red = +0,337 V · Ni²⁺(aq) + 2e⁻ → Ni(s) E°red = −0,28 V · Cr³⁺(aq) + 3e⁻ → Cr(s) E°red = −0,74 V. a) Determine qual combinação dessas reações de semicélulas leva à reação de célula de maior fem positiva de célula e calcule o valor. b) Determine qual combinação dessas reações de semicélulas leva à reação de célula com a menor fem positiva de célula e calcule o valor.</div>
     <ol><li>E°<sub>cel</sub> = E°<sub>red</sub>(cátodo) − E°<sub>red</sub>(ânodo). A maior fem junta os dois extremos; a menor junta dois vizinhos.</li><li>a) Cátodo Ag (+0,799) e ânodo Cr (−0,74): E° = 0,799 − (−0,74) = <b>1,54 V</b>. Global: 3 Ag⁺ + Cr → 3 Ag + Cr³⁺.</li><li>b) Diferenças entre vizinhos: Ag/Cu = 0,799 − 0,337 = 0,462 V · Cu/Ni = 0,337 − (−0,28) = 0,617 V · Ni/Cr = −0,28 − (−0,74) = 0,46 V.</li><li>A menor é Ni (cátodo) com Cr (ânodo): <b>0,46 V</b>. Global: 3 Ni²⁺ + 2 Cr → 3 Ni + 2 Cr³⁺.</li></ol>
     <div class="ans">a) Ag⁺/Cr: 1,54 V · b) Ni²⁺/Cr: 0,46 V (Ag⁺/Cu fica praticamente empatada, 0,462 V)</div></div>
 
   <h3 data-q="12">Questão 12 · Bateria de chumbo e ácido</h3>
   <p class="m3-irp"><a class="m3-ir" href="#pilhas">ver a aula →</a></p>
-  <div class="ex" data-ex data-q="qg-69"><div class="q">382 g de Pb do ânodo viram PbSO₄. Que massa de PbO₂ é reduzida no cátodo?</div>
+  <div class="ex" data-ex data-q="qg-69"><div class="q">12. Durante um período de descarga de uma bateria de chumbo e ácido, 382 g de Pb do anodo são convertidos em PbSO₄(s). Qual massa de PbO₂ é reduzida no catodo durante esse mesmo período?</div>
     <ol><li>Global da descarga: Pb + PbO₂ + 2 H₂SO₄ → 2 PbSO₄ + 2 H₂O. Cada Pb que oxida solta 2 e⁻ e cada PbO₂ que reduz recebe 2 e⁻ → proporção <b>1 : 1</b>.</li><li>n(Pb) = 382 ÷ 207,2 = 1,84 mol → n(PbO₂) = 1,84 mol.</li><li>MM(PbO₂) = 207,2 + 2 × 16,00 = 239,2 g/mol → m = 1,84 × 239,2.</li></ol>
     <div class="ans">m ≈ 441 g de PbO₂</div></div>
   <div class="done-btn" data-done="ed3"></div>
@@ -2907,6 +2911,6 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../js/anki.js" data-materia="qg" defer></script>
 <script src="../../js/aviso.js" defer></script>
 <script src="../../dados/cola-explica.js" defer></script>
-<script src="../../dados/quadros-qg.js?v=16" defer></script>
+<script src="../../dados/quadros-qg.js?v=17" defer></script>
 <script src="../../js/quadro.js?v=9" data-materia="qg" defer></script>
 </body></html>

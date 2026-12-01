@@ -70,6 +70,7 @@ window.FACULDADE = {
               caminho: "materias/qg/oficina-de-quimica.html",
               ciclo: "Reações e estequiometria",
               atualizacoes: [
+                { data: "2026-11-30", texto: "Estudos Dirigidos 1, 2 e 3: cada questão agora traz o enunciado completo, palavra por palavra, como está na lista (inclusive as quadrículas do ED1 e as estruturas desenhadas do ED3), também dentro dos quadros." },
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 34 e quadro) em Pilhas: exercício 10, a pilha de ferro e prata, no método da professora (Nox, semirreações, ânodo e cátodo, sinais, elétrons e ponte salina), com o desenho do quadro e o quadro resolvido." },
                 { data: "2026-11-30", texto: "Aula 30/11 em Soluções: dissociação × ionização (slide 4), reações de dupla troca com a tabela de solubilidade e a lista a–c (slides 11 e 13), as unidades de concentração C, 𝓜, % m/m, % m/v, ppm e ppb (slide 15), o Exercício 8 a–c (slide 16) e a diluição da professora (mols iniciais = mols finais, CuSO₄ e a lista do NaOH 14,8 mol/L), tudo com quadros." },
                 { data: "2026-11-27", texto: "Aula 27/11 (slide 29, quadro e tabela): como o potencial do zinco (−0,76 V) e do cobre (+0,34 V) são medidos contra o hidrogênio, conta passo a passo, como ler a tabela de potenciais e a tabela completa do slide." },
