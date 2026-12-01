@@ -67,8 +67,8 @@
     ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
     ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     scene = new THREE.Scene();
-    cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.set(4.5, 3.2, 9.5);
-    ctl = new THREE.OrbitControls(cam, cv); ctl.target.set(0, 1.1, 0); ctl.enableDamping = true; ctl.minDistance = 5; ctl.maxDistance = 18; ctl.update();
+    cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.set(5, 3.4, 11);
+    ctl = new THREE.OrbitControls(cam, cv); ctl.target.set(0, 1, 0); ctl.enableDamping = true; ctl.minDistance = 5; ctl.maxDistance = 18; ctl.update();
     scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, .9));
     const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(4, 8, 6); scene.add(dl);
 
