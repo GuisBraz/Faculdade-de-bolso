@@ -101,6 +101,13 @@ main{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-lef
 .q .enq-st,.q .enq-it,.en .enq-st,.en .enq-it{display:block;margin:8px 0}
 .q .enq-eqs,.en .enq-eqs{display:block;text-align:center;margin:14px 0;line-height:2}
 .q .enq-eqs>span,.en .enq-eqs>span{display:block}
+.b3-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}.b3-btns .on{background:var(--c1,#2453C7)!important;color:#fff!important;border-color:var(--c1,#2453C7)!important}
+.b3-msg{text-align:center;font-size:.8rem;color:#667;margin:4px 0 8px}
+.b3-inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}.b3-inst>div{background:var(--paper,#F7F9FC);border:1px solid #dde4ee;border-radius:8px;padding:8px 10px;text-align:center}.b3-inst span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#667}.b3-inst b{font-size:1.05rem;color:var(--ink,#14254A)}
+.b3-bar{height:10px;background:#e3e8f0;border-radius:6px;overflow:hidden;margin:4px 0}.b3-bar i{display:block;height:100%;background:linear-gradient(90deg,#C0392B,#B7791F 35%,#1E8449);transition:width .2s}
+.b3-dir{text-align:center;font-size:.9rem;margin:8px 0;color:var(--ink,#14254A)}
+.b3-leg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:.8rem;margin:6px 0}.b3-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.b3-pan{background:var(--hl2,#EEF3FB);border-radius:10px;padding:12px 16px;margin-top:10px}.b3-pan h4{margin:0 0 6px;text-align:center}.b3-eq{text-align:center;font-weight:600;margin:6px 0 10px;font-size:1.02rem}
 .enun .k{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c1,#2453C7);margin-bottom:4px}
 .ofi .k,.cuid .k{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c2);display:block;margin-bottom:2px}
 .cuid{border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:12px 16px 12px;margin:18px 0;position:relative;overflow:hidden}
@@ -2325,6 +2332,32 @@ body{font-size:1rem}
     </ul>
     <div class="cuid"><span class="k">Ligação com o ED3</span>A questão 12 do Estudo Dirigido 3 (382 g de Pb no ânodo, quanto PbO₂ no cátodo) sai direto dessas duas semirreações: as duas trocam os <b>mesmos 2 e⁻</b>, então cada Pb que oxida "puxa" exatamente um PbO₂ que reduz.</div>
   </div>
+  <h3>Modelo 3D: a bateria do carro do começo ao fim</h3>
+  <p>Uma célula da bateria aberta (a bateria tem seis dessas em série). Aperte <b>▶ Ciclo completo</b> para ver a sequência inteira, ou clique em cada etapa. Arraste para girar e dê zoom para chegar perto das placas.</p>
+  <div class="wid b3" id="b3">
+    <div class="b3-btns">
+      <button class="btn" data-b3="tour">▶ Ciclo completo</button>
+      <button class="ghost" data-b3="repouso">① Desligado</button>
+      <button class="ghost" data-b3="partida">② Partida</button>
+      <button class="ghost" data-b3="alternador">③ Alternador</button>
+      <button class="ghost" data-b3="farol">④ Farol aceso</button>
+      <button class="ghost" data-b3="reset">↺ Bateria cheia</button>
+    </div>
+    <canvas id="b3Cv" class="m1cv" style="aspect-ratio:16/10;touch-action:none;cursor:grab;width:100%;display:block" aria-label="Modelo 3D de uma célula de bateria de chumbo-ácido"></canvas>
+    <div class="b3-msg" id="b3Msg">Carregando o modelo 3D…</div>
+    <div class="b3-inst">
+      <div><span>Carga</span><div class="b3-bar"><i id="b3Q"></i></div><b id="b3Qv">100 %</b></div>
+      <div><span>Voltímetro (6 células)</span><b id="b3V">12,6 V</b></div>
+      <div><span>Densidade do ácido</span><b id="b3D">1,280 g/mL</b></div>
+      <div><span>No circuito</span><b id="b3Dv">circuito aberto</b></div>
+    </div>
+    <div class="b3-dir" id="b3Dir"></div>
+    <div class="b3-leg"><span><i style="background:#FFD23A"></i>elétron (e⁻)</span><span><i style="background:#E8C21A"></i>SO₄²⁻</span><span><i style="background:#E0567A"></i>H⁺</span><span><i style="background:#4FA3E0"></i>H₂O</span><span><i style="background:#fff;border:1px solid #99a"></i>camada de PbSO₄</span><span><i style="background:#6B3F22"></i>PbO₂</span><span><i style="background:#8C949E"></i>Pb</span></div>
+    <label class="m1lab">Velocidade <b id="b3Sv">1,0×</b><input type="range" id="b3S" min="0.2" max="3" step="0.1" value="1"></label>
+    <div class="b3-pan"><h4 id="b3T"></h4><div id="b3H"></div></div>
+    <button class="ghost" id="b3Cam" style="margin-top:6px">⟲ Centralizar a câmera</button>
+  </div>
+  <div class="cuid"><span class="k">A ideia que muda tudo</span>Não existem duas reações diferentes, uma para ligar e outra para recarregar. É <b>uma reação só</b>, que anda nos dois sentidos: <b>Pb + PbO₂ + 2 H₂SO₄ ⇌ 2 PbSO₄ + 2 H₂O</b>. Da esquerda para a direita ela anda sozinha (pilha, descarga: partida e faróis). Da direita para a esquerda só anda se alguém empurrar com uma tensão maior (eletrólise, carga: o alternador ou o carregador).</div>
   <div class="aula"><span class="k">Aula de 30/11 · slide 46 · bateria de íon-lítio</span>
     <p><b>Onde ela está.</b> É a bateria do celular, do notebook, da parafusadeira sem fio e do carro elétrico do slide. Também é recarregável, como a do carro a combustão, mas funciona de um jeito diferente: <b>não tem placa sendo "comida" nem ácido sendo gasto</b>. O que anda de um lado para o outro é o próprio <b>íon lítio (Li⁺)</b>.</p>
     <p><b>Os dois lados (o desenho do slide).</b></p>
@@ -2370,6 +2403,30 @@ body{font-size:1rem}
       <li><b>Comparando com o chumbo:</b> no chumbo-ácido as placas mudam de substância (viram PbSO₄) e o ácido é consumido. No íon-lítio as "garagens" (grafite e óxido) continuam as mesmas; só o lítio muda de endereço.</li>
     </ul>
     <div class="cuid"><span class="k">Cuidado na prova</span>Os sinais são os de sempre numa pilha: quem oxida (o lítio que sai do grafite) é o <b>ânodo, negativo</b>; quem reduz (o cobalto, +4 → +3) é o <b>cátodo, positivo</b>. E repare: quem muda de Nox no cátodo é o <b>Co</b>, não o Li. O Li entra e sai sempre como Li⁺.</div>
+  </div>
+  <div class="aula"><span class="k">Aula de 30/11 · corrosão · ferro e cobre</span>
+    <p><b>O que é.</b> Corrosão é uma <b>oxidação não desejada de um metal</b>: o metal perde elétrons e vira íon, que forma ferrugem, azinhavre etc. É exatamente uma pilha, só que ninguém pediu para ela funcionar. O metal faz o papel do <b>ânodo</b> (oxida) e quem rouba os elétrons, o <b>agente oxidante</b>, é quase sempre o <b>gás oxigênio dissolvido na água ou no ar úmido</b>.</p>
+    <p><b>Como a tabela explica (os retângulos do slide).</b> A professora marcou cinco linhas. Use a regra de sempre: de dois que disputam, quem está <b>mais em cima reduz</b> e quem está <b>mais embaixo oxida</b>.</p>
+    <div class="tbl"><table><tr><th>E°<sub>red</sub> (V)</th><th>Semirreação</th><th>Quem é no slide</th></tr>
+      <tr><td>+1,23</td><td>O₂(g) + 4 H⁺(aq) + 4 e⁻ → 2 H₂O(l)</td><td>o oxigênio em <b>meio ácido</b> (chuva ácida, ambiente industrial)</td></tr>
+      <tr><td>+0,40</td><td>O₂(g) + 2 H₂O(l) + 4 e⁻ → 4 OH⁻(aq)</td><td>o oxigênio em <b>meio neutro</b> (ar úmido, água comum)</td></tr>
+      <tr><td>+0,34</td><td>Cu²⁺(aq) + 2 e⁻ → Cu(s)</td><td>o <b>cobre</b></td></tr>
+      <tr><td>0</td><td>2 H⁺(aq) + 2 e⁻ → H₂(g)</td><td>a referência (ácido sem oxigênio)</td></tr>
+      <tr><td>−0,44</td><td>Fe²⁺(aq) + 2 e⁻ → Fe(s)</td><td>o <b>ferro</b></td></tr></table></div>
+    <p><b>O ferro (correntes, carro, vergalhão, tubulação do slide).</b> O ferro está em −0,44 V, <b>bem abaixo</b> das duas linhas do oxigênio. Então o O₂ reduz e o ferro oxida, com muita "altura de cachoeira":</p>
+    <div class="fx"><span class="tag">Ferrugem em meio neutro (ar úmido)</span>
+      <div class="eq sl-ion">ânodo: &nbsp;Fe(s) → Fe²⁺(aq) + 2 e⁻ &nbsp;(× 2)</div>
+      <div class="eq sl-ion">cátodo: &nbsp;O₂(g) + 2 H₂O(l) + 4 e⁻ → 4 OH⁻(aq)</div>
+      <div class="eq sl-ion">global: &nbsp;2 Fe + O₂ + 2 H₂O → 2 Fe²⁺ + 4 OH⁻ &nbsp;→&nbsp; 2 Fe(OH)₂</div>
+      <dl class="legend"><dt>× 2 no ferro</dt><dd>o O₂ pega 4 e⁻ e cada Fe solta 2: precisa de 2 Fe para cada O₂ (o mesmo "igualar os elétrons" das pilhas)</dd><dt>E°</dt><dd>0,40 − (−0,44) = <b>+0,84 V</b>. Em meio ácido fica ainda pior: 1,23 − (−0,44) = <b>+1,67 V</b>. Por isso ferro enferruja rápido perto do mar e em ambiente industrial</dd><dt>e a ferrugem?</dt><dd>o Fe(OH)₂ continua oxidando com o ar (Fe²⁺ → Fe³⁺) e vira o pó alaranjado, o óxido de ferro hidratado (Fe₂O₃ · x H₂O). Ele é poroso e solta da peça: deixa o metal de baixo exposto, e a corrosão continua</dd></dl></div>
+    <p><b>O cobre (Estátua da Liberdade, moedas do slide).</b> O cobre está em +0,34 V, ou seja, <b>acima do hidrogênio</b>: ácido sozinho (sem oxigênio) não ataca o cobre. Mas ele ainda está <b>abaixo das duas linhas do oxigênio</b>, então também corrói:</p>
+    <ul>
+      <li>Em meio neutro: 0,40 − 0,34 = <b>só 0,06 V</b>. A "cachoeira" é baixinha, então a corrosão é <b>muito lenta</b>: leva anos.</li>
+      <li>Em meio ácido: 1,23 − 0,34 = <b>0,89 V</b>, bem mais rápida (chuva ácida).</li>
+      <li>O resultado é a <b>pátina verde</b> (o azinhavre, um carbonato básico de cobre). A estátua da Liberdade era cor de cobre (a foto da esquerda) e ficou verde (a da direita). As moedas escurecem do mesmo jeito.</li>
+      <li>Diferença importante: a pátina do cobre é <b>compacta e gruda</b> no metal, então protege o que está embaixo. A ferrugem do ferro <b>solta</b> e não protege. Por isso a estátua está de pé há mais de 100 anos.</li>
+    </ul>
+    <div class="cuid"><span class="k">Resumo para a prova</span>Corrosão = <b>oxidação não desejada de um metal</b>. Agente oxidante: <b>O₂ dissolvido na água ou no ar úmido</b>. Corrói todo metal que está <b>abaixo</b> do O₂ na tabela: quanto mais abaixo (ferro, −0,44), mais rápido; quanto mais perto (cobre, +0,34), mais devagar. Ácido piora, porque o O₂ sobe de +0,40 para +1,23 V.</div>
   </div>
   <div class="curio">
     <div><span class="em">🔩</span><b>Corrosão galvânica</b><span>Dois metais diferentes em contato, com umidade, formam uma pilha. O de menor E°<sub>red</sub> vira ânodo e é corroído: parafuso de aço carbono em chapa de inox ou de cobre enferruja muito mais rápido.</span></div>
@@ -3006,6 +3063,7 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../js/quimica-m1.js?v=3" defer></script>
 <script src="../../js/quimica-m2.js?v=1" defer></script>
 <script src="../../js/quimica-m3.js?v=7" defer></script>
+<script src="../../js/bateria3d.js?v=1" defer></script>
 <script src="../../dados/cartas.js" defer></script>
 <script src="../../js/anki.js" data-materia="qg" defer></script>
 <script src="../../js/aviso.js" defer></script>
