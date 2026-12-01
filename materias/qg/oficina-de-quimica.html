@@ -2276,6 +2276,50 @@ body{font-size:1rem}
     <tr><td><b>Cátodo (+)</b></td><td>PbO₂(s) + 4 H⁺(aq) + SO₄²⁻(aq) + 2 e⁻ → PbSO₄(s) + 2 H₂O(l)</td></tr>
     <tr><td><b>Global</b></td><td>Pb(s) + PbO₂(s) + 2 H₂SO₄(aq) → 2 PbSO₄(s) + 2 H₂O(l)</td></tr></table></div>
   <p>Cada célula dá cerca de 2 V; seis em série dão os 12 V. Repare na proporção <b>1 Pb : 1 PbO₂</b> e que o ácido é consumido na descarga. Recarregar é forçar a reação no sentido contrário com uma fonte externa.</p>
+  <div class="aula"><span class="k">Aula de 30/11 · slide 43 · bateria de automóvel</span>
+    <p><b>Como ela é por dentro.</b> A bateria do carro é uma pilha que dá para recarregar. Cada "gomo" dela (uma <b>célula</b>) tem dois tipos de placa mergulhados em <b>ácido sulfúrico</b> diluído (H₂SO₄ em água, que fica como H⁺ e SO₄²⁻ soltos):</p>
+    <ul>
+      <li><b>Placa negativa:</b> uma grade de chumbo preenchida com <b>chumbo esponjoso</b> (Pb). Esponjoso porque é cheio de poros: mais área encostando no ácido, mais reação ao mesmo tempo, mais corrente.</li>
+      <li><b>Placa positiva:</b> uma grade de chumbo preenchida com <b>dióxido de chumbo</b> (PbO₂), um pó marrom-escuro.</li>
+    </ul>
+    <p>As placas ficam intercaladas (positiva, negativa, positiva…) e separadas por uma folha isolante, como no desenho do slide. Não tem ponte salina: as duas placas ficam no <b>mesmo</b> ácido. Isso funciona porque os dois reagentes são <b>sólidos presos nas placas</b>: o Pb e o PbO₂ não se encostam, então os elétrons só conseguem passar de um para o outro pelo fio de fora (o farol, o motor de arranque).</p>
+    <svg viewBox="0 0 560 300" style="width:100%;max-width:560px;display:block;margin:12px auto" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Uma célula da bateria de chumbo: placa positiva de PbO2 e placa negativa de chumbo esponjoso mergulhadas em ácido sulfúrico">
+  <defs><marker id="batA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14254A"/></marker></defs>
+  <path d="M120 70V280H440V70" fill="none" stroke="#14254A" stroke-width="2.5"/>
+  <rect x="122" y="100" width="316" height="178" fill="#5AA9E6" opacity=".18"/>
+  <text x="280" y="268" text-anchor="middle" font-size="13" fill="#14254A">H₂SO₄(aq) → H⁺ e SO₄²⁻ soltos na água</text>
+  <rect x="170" y="60" width="34" height="180" rx="3" fill="#7A4B2A" stroke="#14254A" stroke-width="1.5"/>
+  <rect x="356" y="60" width="34" height="180" rx="3" fill="#9AA3AF" stroke="#14254A" stroke-width="1.5"/>
+  <path d="M187 60V30H373V60" fill="none" stroke="#14254A" stroke-width="2"/>
+  <rect x="258" y="16" width="44" height="28" rx="5" fill="#fff" stroke="#14254A" stroke-width="2"/><text x="280" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#14254A">farol</text>
+  <path d="M350 22H312" stroke="#14254A" stroke-width="2" marker-end="url(#batA)"/><path d="M250 22H212" stroke="#14254A" stroke-width="2" marker-end="url(#batA)"/>
+  <text x="330" y="14" text-anchor="middle" font-size="12" fill="#14254A">e⁻</text><text x="229" y="14" text-anchor="middle" font-size="12" fill="#14254A">e⁻</text>
+  <text x="187" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PbO₂</text>
+  <text x="373" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#14254A">Pb</text>
+  <text x="60" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#2453C7">CÁTODO</text><text x="60" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#2453C7">(+)</text>
+  <text x="60" y="184" text-anchor="middle" font-size="11" fill="#2453C7">placa positiva</text><text x="60" y="198" text-anchor="middle" font-size="11" fill="#2453C7">reduz</text>
+  <text x="500" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#C0392B">ÂNODO</text><text x="500" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#C0392B">(−)</text>
+  <text x="500" y="184" text-anchor="middle" font-size="11" fill="#C0392B">placa negativa</text><text x="500" y="198" text-anchor="middle" font-size="11" fill="#C0392B">oxida</text>
+  <text x="187" y="292" text-anchor="middle" font-size="11" fill="#14254A">grade com PbO₂</text><text x="373" y="292" text-anchor="middle" font-size="11" fill="#14254A">chumbo esponjoso</text>
+</svg>
+    <p><b>O que acontece em cada placa (descarga, quando você liga o carro).</b> Use o mesmo raciocínio do exercício do ferro e da prata: olhe o Nox do chumbo.</p>
+    <div class="fx"><span class="tag">Ânodo · placa negativa · oxidação</span>
+      <div class="eq sl-ion">Pb<sub>(s)</sub> + SO₄²⁻<sub>(aq)</sub> &nbsp;→&nbsp; PbSO₄<sub>(s)</sub> + 2 e⁻</div>
+      <dl class="legend"><dt>Nox do Pb</dt><dd>0 (chumbo metálico) → <b>+2</b> (no PbSO₄, porque o sulfato é 2−). Subiu: perdeu 2 elétrons → <b>oxidação</b> → é o <b>ânodo</b>, o polo <b>negativo</b></dd><dt>o SO₄²⁻</dt><dd>vem do ácido e "abraça" o Pb²⁺ que acabou de se formar. O PbSO₄ não dissolve (lembra da tabela de solubilidade? sulfato de chumbo é exceção), então ele <b>gruda na própria placa</b> como um pó branco</dd></dl></div>
+    <div class="fx"><span class="tag">Cátodo · placa positiva · redução</span>
+      <div class="eq sl-ion">PbO₂<sub>(s)</sub> + 4 H⁺<sub>(aq)</sub> + SO₄²⁻<sub>(aq)</sub> + 2 e⁻ &nbsp;→&nbsp; PbSO₄<sub>(s)</sub> + 2 H₂O<sub>(l)</sub></div>
+      <dl class="legend"><dt>Nox do Pb</dt><dd>no PbO₂: Pb + 2·(−2) = 0 → Pb = <b>+4</b>. No PbSO₄: <b>+2</b>. Desceu: ganhou 2 elétrons → <b>redução</b> → é o <b>cátodo</b>, o polo <b>positivo</b></dd><dt>os 4 H⁺</dt><dd>os dois O do PbO₂ precisam ir para algum lugar: cada O pega 2 H⁺ e vira uma água. 2 O → 4 H⁺ → 2 H₂O</dd><dt>o SO₄²⁻</dt><dd>de novo prende o Pb²⁺ e vira PbSO₄ na placa</dd></dl></div>
+    <p><b>Somando (a linha vermelha do slide).</b> O ânodo solta 2 e⁻ e o cátodo pega 2 e⁻: os elétrons já estão iguais, então é só somar as duas linhas e cortar os 2 e⁻ dos dois lados:</p>
+    <div class="fx"><span class="tag">Equação global da descarga</span>
+      <div class="eq sl-ion">Pb<sub>(s)</sub> + PbO₂<sub>(s)</sub> + 4 H⁺<sub>(aq)</sub> + 2 SO₄²⁻<sub>(aq)</sub> &nbsp;→&nbsp; 2 PbSO₄<sub>(s)</sub> + 2 H₂O<sub>(l)</sub></div>
+      <dl class="legend"><dt>2 SO₄²⁻</dt><dd>um sulfato veio de cada semirreação</dd><dt>2 PbSO₄</dt><dd>um PbSO₄ em cada placa: no fim da descarga as <b>duas placas ficam iguais</b>, cobertas de PbSO₄. Sem diferença entre elas, acaba a "cachoeira": bateria arriada</dd><dt>4 H⁺ + 2 SO₄²⁻</dt><dd>é o mesmo que 2 H₂SO₄. Por isso a tabela lá em cima escreve a global com 2 H₂SO₄: são duas formas da mesma equação</dd></dl></div>
+    <ul>
+      <li><b>O ácido vai sendo gasto e vira água.</b> Quanto mais descarregada, mais fraca (menos densa) a solução. É assim que o densímetro de oficina mede a carga da bateria.</li>
+      <li><b>Quanto dá cada célula:</b> E°<sub>cel</sub> = E°<sub>red</sub>(PbO₂/PbSO₄) − E°<sub>red</sub>(PbSO₄/Pb) = +1,685 − (−0,356) ≈ <b>2,04 V</b>. Seis células em série: cerca de <b>12 V</b>.</li>
+      <li><b>Recarregar:</b> o alternador do carro empurra elétrons no sentido contrário. As duas reações andam de trás para frente: o PbSO₄ volta a ser Pb numa placa e PbO₂ na outra, e o ácido volta a ficar forte. Dá para fazer isso porque o PbSO₄ ficou <b>grudado na placa</b>, e não espalhado na solução.</li>
+    </ul>
+    <div class="cuid"><span class="k">Ligação com o ED3</span>A questão 12 do Estudo Dirigido 3 (382 g de Pb no ânodo, quanto PbO₂ no cátodo) sai direto dessas duas semirreações: as duas trocam os <b>mesmos 2 e⁻</b>, então cada Pb que oxida "puxa" exatamente um PbO₂ que reduz.</div>
+  </div>
   <div class="curio">
     <div><span class="em">🔩</span><b>Corrosão galvânica</b><span>Dois metais diferentes em contato, com umidade, formam uma pilha. O de menor E°<sub>red</sub> vira ânodo e é corroído: parafuso de aço carbono em chapa de inox ou de cobre enferruja muito mais rápido.</span></div>
     <div><span class="em">🛡️</span><b>Ânodo de sacrifício</b><span>Zinco (−0,76 V) oxida antes do ferro (−0,44 V). É por isso que a <b>galvanização</b> protege o aço mesmo riscada, e que cascos de navio e tubulações enterradas levam blocos de Zn ou Mg.</span></div>

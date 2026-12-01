@@ -70,6 +70,7 @@ window.FACULDADE = {
               caminho: "materias/qg/oficina-de-quimica.html",
               ciclo: "Reações e estequiometria",
               atualizacoes: [
+                { data: "2026-11-30", texto: "Aula 30/11 (slide 43) em Pilhas: a bateria de automóvel por dentro (placa de PbO₂ e de chumbo esponjoso no ácido sulfúrico), o Nox do chumbo em cada placa, a soma das semirreações, por que o ácido vira água, os 2 V por célula e a recarga, com desenho." },
                 { data: "2026-11-30", texto: "Enunciados dos estudos dirigidos e dos exercícios das aulas no formato da folha: texto de abertura, equações e dados centralizados um por linha e cada item (a, b, c…) na sua própria linha, também dentro dos quadros." },
                 { data: "2026-11-30", texto: "Estudos Dirigidos 1, 2 e 3: cada questão agora traz o enunciado completo, palavra por palavra, como está na lista (inclusive as quadrículas do ED1 e as estruturas desenhadas do ED3), também dentro dos quadros." },
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 34 e quadro) em Pilhas: exercício 10, a pilha de ferro e prata, no método da professora (Nox, semirreações, ânodo e cátodo, sinais, elétrons e ponte salina), com o desenho do quadro e o quadro resolvido." },
