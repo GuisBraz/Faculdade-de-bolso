@@ -296,9 +296,17 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
       <a href="#mola" data-m="mola">2.12 · Massa-mola</a>
       <a href="#curva" data-m="curva">2.13 · Curva de U</a>
       <a href="#termica" data-m="termica">2.14 · Energia térmica</a>
-      <a href="#momento" data-m="momento">3.1 · Momento linear</a>
-      <a href="#impulso" data-m="impulso">3.2 · Impulso</a>
-      <a href="#colisoes" data-m="colisoes">3.3 · Colisões</a>
+      <a href="#cm" data-m="cm">3.1 · Centro de massa</a>
+      <a href="#momento" data-m="momento">3.2 · Momento linear</a>
+      <a href="#impulso" data-m="impulso">3.3 · Impulso</a>
+      <a href="#colisoes" data-m="colisoes">3.4 · Colisões</a>
+      <a href="#col2d" data-m="col2d">3.5 · Colisões 2D e foguetes</a>
+      <a href="#rotvar" data-m="rotvar">3.6 · Rotação</a>
+      <a href="#inercia" data-m="inercia">3.7 · Momento de inércia</a>
+      <a href="#torque" data-m="torque">3.8 · Torque</a>
+      <a href="#rolamento" data-m="rolamento">3.9 · Rolamento</a>
+      <a href="#momang" data-m="momang">3.10 · Momento angular</a>
+      <a href="#consang" data-m="consang">3.11 · Conservação de L</a>
       <a href="#lab">Laboratório</a>
       <a href="#problemas">Problemas resolvidos</a>
       <a href="#quiz">Quiz</a>
@@ -313,16 +321,16 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
 <section class="view" id="v-inicio">
   <div class="hero">
     <div>
-      <div class="eyebrow">Física I · Halliday, capítulos 2 a 8</div>
+      <div class="eyebrow">Física I · Halliday, capítulos 2 a 11</div>
       <h1>Nada se mexe <em>sem um motivo</em>. O motivo é a força.</h1>
-      <p class="lede">Do zero até a energia, na ordem certa para aprender. <b>Módulo 1</b>: movimento em linha reta, vetores e movimento no plano (capítulos 2, 3 e 4). <b>Módulo 2</b>: forças, leis de Newton, atrito, trabalho, energia e potência (capítulos 5 a 8). Cada fórmula explicada letra por letra, simuladores, exemplos com "Ver no quadro" e quiz.</p>
+      <p class="lede">Do zero até a rotação, na ordem certa para aprender. <b>Módulo 1</b>: movimento em linha reta, vetores e movimento no plano (capítulos 2, 3 e 4). <b>Módulo 2</b>: forças, leis de Newton, atrito, trabalho, energia e potência (capítulos 5 a 8). <b>Módulo 3</b>: centro de massa, momento, colisões, rotação, torque e momento angular (capítulos 9, 10 e 11). Cada fórmula explicada letra por letra, simuladores, exemplos com "Ver no quadro" e quiz.</p>
       <div class="btns"><a class="btn" href="#unidades" style="text-decoration:none">Começar do zero</a><button class="ghost" onclick="location.hash='lab'">Abrir o laboratório</button></div>
     </div>
     <div class="cv sim" id="heroSim" style="aspect-ratio:1/1"><canvas></canvas><div class="lbl">plano inclinado ao vivo</div></div>
   </div>
 
   <h3 style="margin-top:0">A trilha</h3>
-  <p class="read">Módulo 1 (aulas 1.1 a 1.14): capítulos 2, 3 e 4. Módulo 2 (aulas 2.1 a 2.14): capítulos 5 e 6, depois o 7 (trabalho) e o 8 (energia). Marque cada aula como estudada no final da página.</p>
+  <p class="read">Módulo 1 (aulas 1.1 a 1.14): capítulos 2, 3 e 4. Módulo 2 (aulas 2.1 a 2.14): capítulos 5 e 6, depois o 7 (trabalho) e o 8 (energia). Módulo 3 (aulas 3.1 a 3.11): capítulo 9 (centro de massa e momento linear), 10 (rotação) e 11 (rolamento, torque e momento angular). Marque cada aula como estudada no final da página.</p>
   <div class="trail" id="trail"></div>
 
   <h3>O método que resolve quase tudo</h3>
@@ -1501,6 +1509,44 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
 </section>
 
 <!-- ================= MÓDULO 3 · CAP. 9 ================= -->
+<!-- ============ CENTRO DE MASSA: O PONTO QUE REPRESENTA O CORPO TODO ============ -->
+<section class="view read" id="v-cm" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 9-1 e 9-2</div>
+  <h2>Centro de massa: o ponto que representa o corpo todo</h2>
+  <p class="lede">Jogue um martelo girando no ar: o cabo e a cabeça fazem movimentos complicados, mas existe <b>um ponto</b> que descreve uma parábola perfeita, como se fosse uma bolinha. Esse ponto é o <b>centro de massa</b>, e ele transforma um corpo (ou um sistema de várias peças) numa partícula só.</p>
+  <h3>A ideia: uma média que dá mais voto a quem pesa mais</h3>
+  <p>Imagine uma gangorra com uma criança de um lado e um adulto do outro. Para equilibrar, o apoio não fica no meio: fica <b>mais perto do adulto</b>. O ponto de equilíbrio é o centro de massa. Ele é uma <b>média das posições</b>, só que cada posição "vota" com o peso da sua massa.</p>
+  <svg class="fig" viewBox="0 0 560 170" role="img" aria-label="Gangorra com massa pequena à esquerda e grande à direita; o centro de massa fica mais perto da grande">
+    <line x1="40" y1="120" x2="520" y2="120" stroke="currentColor" stroke-width="4"/>
+    <circle cx="60" cy="98" r="18" fill="#0C8587"/><text x="60" y="103" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">m₁</text>
+    <circle cx="490" cy="88" r="30" fill="#D9531A"/><text x="490" y="94" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">m₂</text>
+    <polygon points="380,122 364,150 396,150" fill="#6447BE"/><text x="380" y="166" text-anchor="middle" font-size="13" fill="currentColor">centro de massa</text>
+    <text x="60" y="140" text-anchor="middle" font-size="12" fill="currentColor">x₁</text><text x="490" y="140" text-anchor="middle" font-size="12" fill="currentColor">x₂</text>
+  </svg>
+  <div class="fx"><span class="tag">Fórmula 12.10 · centro de massa de partículas</span>
+    <div class="eq"><i>x</i><sub>cm</sub> = <span class="fr"><span><i>m</i>₁<i>x</i>₁ + <i>m</i>₂<i>x</i>₂ + … + <i>m<sub>n</sub>x<sub>n</sub></i></span><span><i>M</i></span></span></div><div class="eq"><i>y</i><sub>cm</sub> e <i>z</i><sub>cm</sub>: a mesma conta com os y e os z</div>
+    <dl class="legend"><dt>M</dt><dd>massa total: m₁ + m₂ + … + mₙ</dd><dt>xᵢ</dt><dd>posição de cada partícula, medida a partir da origem que <b>você</b> escolheu</dd><dt>leitura</dt><dd>some "massa × posição" de todo mundo e divida pela massa total. Com massas iguais vira a média comum</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Dica de prova</span>Escolha a origem em cima de uma das partículas: o termo dela vira zero e a conta encurta. E faça <b>um eixo de cada vez</b> (x, depois y): é exatamente a soma por componentes do capítulo 3.</div>
+  <h3>Corpos maciços: use a simetria</h3>
+  <p>Num corpo contínuo (uma chapa, uma barra) a soma vira integral, mas na prática quase sempre basta a <b>simetria</b>: se o corpo é homogêneo e tem um centro, um eixo ou um plano de simetria, o centro de massa está nele. Barra uniforme: no meio. Disco, esfera, aro: no centro geométrico. Chapa retangular: no cruzamento das diagonais.</p>
+  <div class="ofi"><span class="k">O truque da chapa com furo</span>Uma chapa com um pedaço recortado? Trate o recorte como uma peça de <b>massa negativa</b>: centro de massa = (m<sub>chapa inteira</sub>·x<sub>chapa</sub> − m<sub>recorte</sub>·x<sub>recorte</sub>) / (m<sub>chapa</sub> − m<sub>recorte</sub>). Na caldeiraria é assim que se acha o ponto de içamento de uma chapa com furos.</div>
+  <h3>Como o centro de massa se move (9-2)</h3>
+  <p>A força entre as peças de um sistema (uma empurrando a outra) aparece aos pares, com sinais opostos (3ª lei), e se cancela. Por isso o centro de massa só "sente" as <b>forças externas</b>:</p>
+  <div class="fx"><span class="tag">Fórmula 12.11 · 2ª lei de Newton para um sistema</span>
+    <div class="eq"><i>F</i>⃗<sub>res,ext</sub> = <i>M</i> · <i>a</i>⃗<sub>cm</sub></div>
+    <dl class="legend"><dt>F⃗res,ext</dt><dd>soma só das forças de fora do sistema (peso, normal, atrito com o chão…)</dd><dt>a⃗cm</dt><dd>aceleração do centro de massa</dd><dt>consequência</dt><dd>se as forças externas somam zero, o centro de massa <b>não acelera</b>: se estava parado, continua parado</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Como pensar</span>Dois patinadores parados puxam uma corda entre eles: as forças são internas. O centro de massa dos dois <b>fica parado</b>, então eles se encontram exatamente nele, mais perto do mais pesado. Uma granada que explode no ar: os pedaços voam, mas o centro de massa deles segue a parábola de antes.</div>
+  <div class="ex" data-ex><div class="q">Exemplo: três partículas estão no plano xy: m₁ = 2,0 kg em (0, 0), m₂ = 3,0 kg em (4,0 m, 0) e m₃ = 5,0 kg em (0, 6,0 m). Onde fica o centro de massa?</div>
+    <ol><li>Massa total: M = 2,0 + 3,0 + 5,0 = 10,0 kg.</li><li>Eixo x: x<sub>cm</sub> = (2,0·0 + 3,0·4,0 + 5,0·0)/10,0 = 12,0/10,0 = 1,2 m.</li><li>Eixo y: y<sub>cm</sub> = (2,0·0 + 3,0·0 + 5,0·6,0)/10,0 = 30,0/10,0 = 3,0 m.</li><li>Faz sentido: a massa de 5 kg, a maior, está lá em cima, e "puxa" o centro de massa para perto dela.</li></ol>
+    <div class="ans">r⃗<sub>cm</sub> = (1,2 m) î + (3,0 m) ĵ</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: dois patinadores, de 60 kg e 40 kg, estão parados sobre gelo liso, a 10 m um do outro, segurando as pontas de uma corda. Eles puxam a corda até se encontrarem. Onde se encontram?</div>
+    <ol><li>Forças da corda são internas e o gelo é liso: força externa horizontal = 0, então o centro de massa fica parado.</li><li>Origem no patinador de 60 kg: x<sub>cm</sub> = (60·0 + 40·10)/100 = 4,0 m.</li><li>Eles se encontram no centro de massa, que não se moveu.</li></ol>
+    <div class="ans">a 4,0 m do patinador de 60 kg (6,0 m do de 40 kg)</div></div>
+  <div class="done-btn" data-done="cm"></div>
+</section>
+
 <!-- ============ 3.1 MOMENTO LINEAR ============ -->
 <section class="view read" id="v-momento" hidden>
   <div class="eyebrow">Módulo 3 · Capítulo 9-2 e 9-3</div>
@@ -1665,6 +1711,245 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
       <label>tipo <select id="co-t"><option value="e">elástica</option><option value="c">completamente inelástica</option><option value="i">inelástica (e = 0,5)</option></select></label></div>
     <div class="out"></div></div>
   <div class="done-btn" data-done="colisoes"></div>
+</section>
+
+<!-- ============ COLISÕES EM DUAS DIMENSÕES E FOGUETES ============ -->
+<section class="view read" id="v-col2d" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 9-8 e 9-9</div>
+  <h2>Colisões em duas dimensões e foguetes</h2>
+  <p class="lede">Na sinuca as bolas raramente batem de frente: elas saem em ângulo. E um foguete no espaço não tem chão para empurrar. As duas situações se resolvem com a mesma ferramenta da aula anterior, a <b>conservação do momento</b>, agora usada em duas direções ou com massa que muda.</p>
+  <h3>Colisão em 2D: conserve o momento em cada eixo</h3>
+  <p>Momento é vetor. Se o sistema está isolado, ele se conserva <b>como vetor</b>, o que dá <b>duas equações</b>, uma para x e uma para y. É a decomposição em componentes do capítulo 3, de novo.</p>
+  <svg class="fig" viewBox="0 0 560 210" role="img" aria-label="Bola 1 chega pela esquerda, bate na bola 2 parada; bola 1 sai para cima a theta1 e bola 2 para baixo a theta2">
+    <defs><marker id="c2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <line x1="40" y1="105" x2="220" y2="105" stroke="#0C8587" stroke-width="3" marker-end="url(#c2a)"/><circle cx="250" cy="105" r="16" fill="#0C8587"/><text x="120" y="95" font-size="13" fill="currentColor">v₁ᵢ</text>
+    <circle cx="284" cy="105" r="16" fill="#D9531A"/><line x1="300" y1="105" x2="520" y2="105" stroke="currentColor" stroke-dasharray="4 4"/>
+    <line x1="270" y1="95" x2="430" y2="30" stroke="#0C8587" stroke-width="3" marker-end="url(#c2a)"/><text x="440" y="30" font-size="13" fill="currentColor">v₁f</text><text x="340" y="88" font-size="13" fill="#0C8587">θ₁</text>
+    <line x1="300" y1="115" x2="460" y2="190" stroke="#D9531A" stroke-width="3" marker-end="url(#c2a)"/><text x="468" y="196" font-size="13" fill="currentColor">v₂f</text><text x="350" y="128" font-size="13" fill="#D9531A">θ₂</text>
+  </svg>
+  <div class="fx"><span class="tag">Fórmula 12.12 · conservação em 2D (alvo parado)</span>
+    <div class="eq">eixo x: &nbsp;<i>m</i>₁<i>v</i>₁ᵢ = <i>m</i>₁<i>v</i>₁f cos θ₁ + <i>m</i>₂<i>v</i>₂f cos θ₂</div><div class="eq">eixo y: &nbsp;0 = <i>m</i>₁<i>v</i>₁f sen θ₁ − <i>m</i>₂<i>v</i>₂f sen θ₂</div>
+    <dl class="legend"><dt>θ₁, θ₂</dt><dd>ângulos de saída medidos a partir da direção de chegada (x); um vai para cima, o outro para baixo</dd><dt>por que 0 no y</dt><dd>antes da batida ninguém andava em y; então depois o "para cima" de um cancela o "para baixo" do outro</dd><dt>se for elástica</dt><dd>some a terceira equação: ½m₁v₁ᵢ² = ½m₁v₁f² + ½m₂v₂f²</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Como resolver</span>Monte as duas equações (x e y) e conte as incógnitas: com duas, o sistema fecha. Massas iguais, colisão elástica e alvo parado: as bolas saem <b>a 90° uma da outra</b> (θ₁ + θ₂ = 90°), o que todo jogador de sinuca sabe na prática.</div>
+  <div class="ex" data-ex><div class="q">Exemplo: um disco de 0,20 kg desliza a 3,0 m/s sobre uma mesa de ar e bate num disco igual, parado. Depois da batida, o primeiro sai a 2,6 m/s, 30° acima da direção inicial. Qual a velocidade (módulo e direção) do segundo?</div>
+    <ol><li>Massas iguais: elas se cancelam nas equações. Eixo x: 3,0 = 2,6·cos 30° + v₂ₓ → v₂ₓ = 3,0 − 2,25 = 0,75 m/s.</li><li>Eixo y: 0 = 2,6·sen 30° + v₂ᵧ → v₂ᵧ = −1,3 m/s (para baixo).</li><li>Módulo: v₂ = √(0,75² + 1,3²) = √2,25 = 1,5 m/s.</li><li>Direção: arctg(1,3 / 0,75) ≈ 60° abaixo do eixo x. Repare: 30° + 60° = 90°, colisão elástica de massas iguais.</li></ol>
+    <div class="ans">v₂ ≈ 1,5 m/s, a 60° abaixo da direção inicial</div></div>
+  <h3>Foguetes: massa que vai embora (9-9)</h3>
+  <p>Um foguete empurra gás para trás, e o gás empurra o foguete para frente (3ª lei). A cada segundo ele fica mais leve, por isso não dá para usar F = m·a com massa fixa: usa-se a conservação do momento entre o foguete e o gás que sai.</p>
+  <div class="fx"><span class="tag">Fórmula 12.13 · equações do foguete</span>
+    <div class="eq"><i>R</i> · <i>v</i><sub>rel</sub> = <i>M</i> · <i>a</i> &nbsp;&nbsp;(empuxo)</div><div class="eq"><i>v</i>f − <i>v</i>ᵢ = <i>v</i><sub>rel</sub> · ln(<i>M</i>ᵢ / <i>M</i>f)</div>
+    <dl class="legend"><dt>R</dt><dd>taxa de queima: quantos kg de combustível saem por segundo</dd><dt>v_rel</dt><dd>velocidade do gás em relação ao foguete</dd><dt>R·v_rel</dt><dd>é o <b>empuxo</b> (uma força, em N)</dd><dt>Mᵢ, Mf</dt><dd>massa no começo e no fim da queima; ln é o logaritmo natural (tecla ln)</dd></dl>
+  </div>
+  <div class="ex" data-ex><div class="q">Exemplo: um foguete de 1 000 kg (com combustível) parte do repouso no espaço. Ele queima combustível a 5,0 kg/s, soltando gás a 2 000 m/s em relação a ele, até ficar com 400 kg. Qual o empuxo e a velocidade final?</div>
+    <ol><li>Empuxo: T = R·v<sub>rel</sub> = 5,0 · 2 000 = 10 000 N.</li><li>Velocidade: v<sub>f</sub> = 0 + 2 000 · ln(1 000 / 400) = 2 000 · ln 2,5.</li><li>ln 2,5 ≈ 0,916 → v<sub>f</sub> ≈ 1 833 m/s.</li></ol>
+    <div class="ans">empuxo = 1,0 × 10⁴ N · v<sub>f</sub> ≈ 1,83 km/s</div></div>
+  <div class="done-btn" data-done="col2d"></div>
+</section>
+
+<!-- ============ ROTAÇÃO: AS MESMAS IDEIAS DO CAPÍTULO 2, GIRANDO ============ -->
+<section class="view read" id="v-rotvar" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 10-1 a 10-3</div>
+  <h2>Rotação: as mesmas ideias do capítulo 2, girando</h2>
+  <p class="lede">Até agora os corpos andavam de um lugar para outro (translação). Agora eles <b>giram</b>: roda, polia, eixo de motor, ventilador. A boa notícia: cada grandeza do movimento em linha reta tem uma "gêmea" na rotação, e as equações são as mesmas com outras letras.</p>
+  <h3>O tradutor: linha reta → rotação</h3>
+  <div class="tbl"><table>
+    <tr><th>Em linha reta (cap. 2)</th><th>Girando (cap. 10)</th><th>Unidade</th></tr>
+    <tr><td>posição x</td><td>posição angular <b>θ</b></td><td>rad</td></tr>
+    <tr><td>deslocamento Δx</td><td>deslocamento angular <b>Δθ</b></td><td>rad</td></tr>
+    <tr><td>velocidade v = dx/dt</td><td>velocidade angular <b>ω = dθ/dt</b></td><td>rad/s</td></tr>
+    <tr><td>aceleração a = dv/dt</td><td>aceleração angular <b>α = dω/dt</b></td><td>rad/s²</td></tr>
+  </table></div>
+  <div class="fx"><span class="tag">Fórmula 13.1 · ângulo em radianos</span>
+    <div class="eq">θ = <span class="fr"><span><i>s</i></span><span><i>r</i></span></span></div><div class="eq">1 volta = 360° = 2π rad</div>
+    <dl class="legend"><dt>s</dt><dd>comprimento do arco percorrido na borda</dd><dt>r</dt><dd>raio</dd><dt>por que radiano</dt><dd>é a unidade em que as fórmulas da rotação funcionam. Graus e rpm só no começo ou no fim: converta antes de usar</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Conversões que sempre aparecem</span>rpm → rad/s: multiplique por 2π e divida por 60. Ex.: 1 200 rpm = 1 200 · 2π/60 ≈ 125,7 rad/s. Voltas → rad: × 2π. Período (tempo de uma volta): T = 2π/ω.</div>
+  <h3>Aceleração angular constante: as 5 equações voltam</h3>
+  <p>Se α é constante, valem as mesmas 5 equações do capítulo 2-4, trocando x → θ, v → ω e a → α. A estratégia é a mesma: veja qual grandeza o problema <b>não dá nem pede</b> e use a equação que não tem ela.</p>
+  <div class="fx"><span class="tag">Fórmula 13.2 · rotação com α constante</span>
+    <div class="eq">ω = ω₀ + α<i>t</i></div><div class="eq">θ − θ₀ = ω₀<i>t</i> + ½α<i>t</i>²</div><div class="eq">ω² = ω₀² + 2α(θ − θ₀)</div><div class="eq">θ − θ₀ = ½(ω₀ + ω)<i>t</i></div><div class="eq">θ − θ₀ = ω<i>t</i> − ½α<i>t</i>²</div>
+    <dl class="legend"><dt>sinal</dt><dd>escolha um sentido de giro como positivo (o anti-horário costuma ser +). Freando: α tem sinal oposto a ω</dd></dl>
+  </div>
+  <h3>Ligando o giro com a linha reta (10-3)</h3>
+  <p>Cada ponto de um corpo que gira anda num círculo. Quanto <b>mais longe do eixo</b>, maior o círculo e mais rápido o ponto anda, embora o ângulo girado seja o mesmo para todos. É por isso que a ponta de uma pá de ventilador é a parte mais perigosa.</p>
+  <div class="fx"><span class="tag">Fórmula 13.3 · de angular para linear</span>
+    <div class="eq"><i>v</i> = ω · <i>r</i></div><div class="eq"><i>a</i><sub>t</sub> = α · <i>r</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>a</i><sub>r</sub> = <span class="fr"><span><i>v</i>²</span><span><i>r</i></span></span> = ω² · <i>r</i></div>
+    <dl class="legend"><dt>v</dt><dd>velocidade do ponto, tangente ao círculo</dd><dt>a_t</dt><dd>aceleração tangencial: muda o <b>tamanho</b> da velocidade (só existe se α ≠ 0)</dd><dt>a_r</dt><dd>aceleração radial (centrípeta), aponta para o eixo: muda a <b>direção</b>. Existe sempre que gira, a do MCU</dd><dt>ω e α</dt><dd><b>em rad</b>: só assim v = ωr funciona</dd></dl>
+  </div>
+  <div class="ex" data-ex><div class="q">Exemplo: um ventilador gira a 1 200 rpm. Desligado, ele para em 20 s, com desaceleração constante. Qual a aceleração angular e quantas voltas dá até parar?</div>
+    <ol><li>Converta: ω₀ = 1 200 · 2π/60 ≈ 125,7 rad/s · ω = 0 · t = 20 s.</li><li>α = (ω − ω₀)/t = (0 − 125,7)/20 ≈ −6,28 rad/s² (negativo: está freando).</li><li>Ângulo: θ − θ₀ = ½(ω₀ + ω)t = ½(125,7 + 0)·20 ≈ 1 257 rad.</li><li>Voltas: 1 257 / 2π ≈ 200 voltas.</li></ol>
+    <div class="ans">α ≈ −6,28 rad/s² · ≈ 200 voltas</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: a pá desse ventilador tem 0,15 m da ponta até o eixo. A 1 200 rpm, qual a velocidade da ponta e a aceleração radial dela?</div>
+    <ol><li>ω ≈ 125,7 rad/s (convertido acima).</li><li>v = ω·r = 125,7 · 0,15 ≈ 18,9 m/s (quase 68 km/h).</li><li>a<sub>r</sub> = ω²·r = 125,7² · 0,15 ≈ 2 370 m/s², mais de 240 vezes g.</li></ol>
+    <div class="ans">v ≈ 18,9 m/s · a<sub>r</sub> ≈ 2,37 × 10³ m/s²</div></div>
+  <div class="done-btn" data-done="rotvar"></div>
+</section>
+
+<!-- ============ ENERGIA DE ROTAÇÃO E MOMENTO DE INÉRCIA ============ -->
+<section class="view read" id="v-inercia" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 10-4 e 10-5</div>
+  <h2>Energia de rotação e momento de inércia</h2>
+  <p class="lede">Um volante de motor girando guarda energia, mesmo sem sair do lugar. Quanto? Depende de quão rápido gira e de <b>como a massa está espalhada</b> em volta do eixo. Essa "preguiça de girar" se chama <b>momento de inércia</b>.</p>
+  <div class="fx"><span class="tag">Fórmula 13.4 · energia cinética de rotação</span>
+    <div class="eq"><i>K</i> = ½ · <i>I</i> · ω²</div>
+    <dl class="legend"><dt>I</dt><dd>momento de inércia (kg·m²): a "massa" da rotação</dd><dt>ω</dt><dd>velocidade angular, em rad/s</dd><dt>compare</dt><dd>K = ½mv² na translação: m vira I, v vira ω</dd></dl>
+  </div>
+  <div class="fx"><span class="tag">Fórmula 13.5 · momento de inércia de partículas</span>
+    <div class="eq"><i>I</i> = Σ <i>m</i>ᵢ · <i>r</i>ᵢ² = <i>m</i>₁<i>r</i>₁² + <i>m</i>₂<i>r</i>₂² + …</div>
+    <dl class="legend"><dt>rᵢ</dt><dd>distância de cada massa até o <b>eixo de rotação</b> (não até a origem)</dd><dt>o r é ao quadrado</dt><dd>massa longe do eixo pesa muito mais na conta: o dobro da distância vale 4 vezes mais</dd></dl>
+  </div>
+  <div class="ofi"><span class="k">A intuição</span>Gire um martelo segurando pelo cabo e depois segurando perto da cabeça. Pelo cabo é muito mais difícil: a massa (a cabeça) está longe do eixo, então I é grande. <b>Mesma massa, eixo diferente, I diferente.</b> Por isso todo I vem acompanhado de "em relação a qual eixo".</div>
+  <h3>A tabela dos corpos que sempre aparecem</h3>
+  <div class="tbl"><table>
+    <tr><th>Corpo (massa M)</th><th>Eixo</th><th>I</th></tr>
+    <tr><td>aro / anel fino de raio R</td><td>pelo centro, perpendicular</td><td>M R²</td></tr>
+    <tr><td>cilindro maciço ou disco de raio R</td><td>pelo eixo do cilindro</td><td>½ M R²</td></tr>
+    <tr><td>esfera maciça de raio R</td><td>por um diâmetro</td><td>⅖ M R²</td></tr>
+    <tr><td>casca esférica fina de raio R</td><td>por um diâmetro</td><td>⅔ M R²</td></tr>
+    <tr><td>barra fina de comprimento L</td><td>pelo centro, perpendicular</td><td>¹⁄₁₂ M L²</td></tr>
+    <tr><td>barra fina de comprimento L</td><td>por uma ponta, perpendicular</td><td>⅓ M L²</td></tr>
+  </table></div>
+  <p>Repare no padrão: o aro (toda a massa na borda) tem o maior I; o disco e a esfera, com massa espalhada até o centro, têm menos. O número na frente do MR² mede "quanto da massa está longe".</p>
+  <div class="fx"><span class="tag">Fórmula 13.6 · teorema dos eixos paralelos</span>
+    <div class="eq"><i>I</i> = <i>I</i><sub>cm</sub> + <i>M</i> · <i>h</i>²</div>
+    <dl class="legend"><dt>I_cm</dt><dd>momento de inércia em relação a um eixo pelo <b>centro de massa</b> (o da tabela)</dd><dt>h</dt><dd>distância entre esse eixo e o eixo novo, paralelo a ele</dd><dt>uso</dt><dd>a tabela só dá eixos especiais; para qualquer outro eixo paralelo, some M·h²</dd></dl>
+  </div>
+  <div class="ex" data-ex><div class="q">Exemplo: uma barra fina e uniforme de 2,0 kg e 1,0 m gira em torno de um eixo perpendicular que passa por uma ponta. Calcule I pelos eixos paralelos e confira com a tabela. Qual a energia de rotação a 10 rad/s?</div>
+    <ol><li>Pelo centro (tabela): I<sub>cm</sub> = ¹⁄₁₂ · 2,0 · 1,0² ≈ 0,167 kg·m².</li><li>Da ponta ao centro: h = 0,50 m. I = 0,167 + 2,0 · 0,50² = 0,167 + 0,500 ≈ 0,667 kg·m².</li><li>Tabela (ponta): ⅓ · 2,0 · 1,0² ≈ 0,667 kg·m² ✓.</li><li>Energia: K = ½ · 0,667 · 10² ≈ 33 J.</li></ol>
+    <div class="ans">I ≈ 0,667 kg·m² · K ≈ 33 J</div></div>
+  <div class="done-btn" data-done="inercia"></div>
+</section>
+
+<!-- ============ TORQUE E A 2ª LEI DE NEWTON PARA A ROTAÇÃO ============ -->
+<section class="view read" id="v-torque" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 10-6 a 10-8</div>
+  <h2>Torque e a 2ª lei de Newton para a rotação</h2>
+  <p class="lede">Para abrir uma porta você empurra longe da dobradiça, e não perto dela. Para soltar um parafuso emperrado você usa uma chave de cabo longo. Os dois casos mostram que, para girar, não basta a força: importa <b>onde</b> e <b>em que direção</b> ela é aplicada. Isso é o <b>torque</b>.</p>
+  <svg class="fig" viewBox="0 0 560 190" role="img" aria-label="Chave de boca: força F aplicada na ponta, a uma distância r do eixo, fazendo ângulo phi">
+    <defs><marker id="tqa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9531A"/></marker></defs>
+    <circle cx="90" cy="120" r="22" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="90" cy="120" r="4" fill="currentColor"/>
+    <rect x="105" y="112" width="300" height="16" rx="6" fill="#0C8587" opacity=".85"/>
+    <line x1="400" y1="120" x2="470" y2="30" stroke="#D9531A" stroke-width="4" marker-end="url(#tqa)"/><text x="478" y="30" font-size="15" fill="#D9531A" font-weight="700">F</text>
+    <text x="250" y="150" text-anchor="middle" font-size="14" fill="currentColor">r (do eixo até onde a força age)</text>
+    <path d="M430 120 A30 30 0 0 0 418 96" fill="none" stroke="currentColor"/><text x="438" y="108" font-size="13" fill="currentColor">φ</text>
+    <text x="90" y="170" text-anchor="middle" font-size="13" fill="currentColor">eixo</text>
+  </svg>
+  <div class="fx"><span class="tag">Fórmula 13.7 · torque</span>
+    <div class="eq">τ = <i>r</i> · <i>F</i> · sen φ = <i>r</i> · <i>F</i><sub>t</sub> = <i>r</i><sub>⊥</sub> · <i>F</i></div>
+    <dl class="legend"><dt>r</dt><dd>distância do eixo até o ponto onde a força age</dd><dt>φ</dt><dd>ângulo entre r⃗ e F⃗</dd><dt>F_t</dt><dd>só a parte da força perpendicular a r⃗ (a que realmente gira)</dd><dt>r⊥</dt><dd>"braço de alavanca": distância do eixo até a linha da força</dd><dt>unidade</dt><dd>N·m</dd><dt>sinal</dt><dd>anti-horário +, horário −</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">As três leituras</span>φ = 90° (força perpendicular à chave): torque máximo, τ = rF. φ = 0° (puxando a chave para fora, na direção dela): τ = 0, não gira nada. Força que passa pelo eixo: também τ = 0, porque o braço r⊥ é zero.</div>
+  <div class="fx"><span class="tag">Fórmula 13.8 · 2ª lei de Newton para a rotação</span>
+    <div class="eq">τ<sub>res</sub> = <i>I</i> · α</div>
+    <dl class="legend"><dt>τ_res</dt><dd>soma dos torques (com sinal) em relação ao eixo</dd><dt>I</dt><dd>momento de inércia em relação ao <b>mesmo</b> eixo</dd><dt>compare</dt><dd>F = m·a: força vira torque, massa vira I, a vira α</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Receita: bloco pendurado numa polia (aparece muito)</span>① Diagrama de forças do bloco: m·g para baixo e a tração T para cima → m·g − T = m·a. ② Torque na polia: a corda puxa na borda → T·R = I·α. ③ A corda não escorrega: a = α·R. ④ Três equações, três incógnitas (a, T, α). Para um disco: I = ½MR², e a conta dá a = g·m/(m + M/2).</div>
+  <div class="fx"><span class="tag">Fórmula 13.9 · trabalho e potência na rotação</span>
+    <div class="eq"><i>W</i> = τ · Δθ &nbsp;&nbsp;(τ constante)</div><div class="eq"><i>W</i> = Δ<i>K</i> = ½<i>I</i>ω<sub>f</sub>² − ½<i>I</i>ω<sub>i</sub>²</div><div class="eq"><i>P</i> = τ · ω</div>
+    <dl class="legend"><dt>Δθ</dt><dd>ângulo girado, em rad</dd><dt>teorema</dt><dd>o trabalho dos torques vira energia cinética de rotação, igual ao cap. 7</dd><dt>P = τω</dt><dd>é como P = F·v: torque × velocidade angular. É assim que se lê a potência de um motor</dd></dl>
+  </div>
+  <div class="ex" data-ex><div class="q">Exemplo: um disco uniforme de 2,0 kg e raio 0,20 m gira sem atrito em torno do seu eixo, como polia. Uma corda enrolada nele segura um bloco de 1,0 kg, que é solto. Ache a aceleração do bloco, a tração e a aceleração angular do disco (g = 9,8 m/s²).</div>
+    <ol><li>Bloco: m·g − T = m·a → 9,8 − T = 1,0·a.</li><li>Disco: T·R = I·α, com I = ½·2,0·0,20² = 0,040 kg·m².</li><li>Sem escorregar: α = a/R. Então T·0,20 = 0,040·a/0,20 → T = 1,0·a.</li><li>Juntando: 9,8 − a = a → a = 4,9 m/s². T = 4,9 N. α = 4,9 / 0,20 = 24,5 rad/s².</li><li>Confere com a fórmula pronta: a = g·m/(m + M/2) = 9,8·1,0/(1,0 + 1,0) = 4,9 ✓</li></ol>
+    <div class="ans">a = 4,9 m/s² · T = 4,9 N · α = 24,5 rad/s²</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: um motor entrega 15 N·m de torque girando a 1 200 rpm. Qual a potência?</div>
+    <ol><li>ω = 1 200 · 2π/60 ≈ 125,7 rad/s.</li><li>P = τ·ω = 15 · 125,7 ≈ 1 885 W.</li></ol>
+    <div class="ans">P ≈ 1,9 kW (≈ 2,5 cv)</div></div>
+  <div class="done-btn" data-done="torque"></div>
+</section>
+
+<!-- ============ ROLAMENTO: ANDAR E GIRAR AO MESMO TEMPO ============ -->
+<section class="view read" id="v-rolamento" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 11-1 a 11-3</div>
+  <h2>Rolamento: andar e girar ao mesmo tempo</h2>
+  <p class="lede">Uma roda de carro faz duas coisas juntas: o centro dela <b>anda</b> (translação) e ela <b>gira</b> em volta do centro (rotação). Rolar sem deslizar é o casamento exato das duas: a cada volta, a roda avança exatamente o comprimento da sua borda.</p>
+  <svg class="fig" viewBox="0 0 560 230" role="img" aria-label="Roda rolando: o ponto de cima anda a 2v, o centro a v e o ponto de contato com o chão está parado">
+    <defs><marker id="rla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9531A"/></marker></defs>
+    <line x1="40" y1="200" x2="520" y2="200" stroke="currentColor" stroke-width="2"/>
+    <circle cx="200" cy="120" r="80" fill="none" stroke="#0C8587" stroke-width="5"/><circle cx="200" cy="120" r="5" fill="currentColor"/>
+    <line x1="200" y1="40" x2="380" y2="40" stroke="#D9531A" stroke-width="4" marker-end="url(#rla)"/><text x="390" y="45" font-size="15" fill="#D9531A" font-weight="700">2v (topo)</text>
+    <line x1="200" y1="120" x2="290" y2="120" stroke="#D9531A" stroke-width="4" marker-end="url(#rla)"/><text x="300" y="125" font-size="15" fill="#D9531A" font-weight="700">v (centro)</text>
+    <circle cx="200" cy="200" r="6" fill="#6447BE"/><text x="215" y="222" font-size="14" fill="#6447BE" font-weight="700">0 (contato: parado)</text>
+  </svg>
+  <div class="fx"><span class="tag">Fórmula 14.1 · rolar sem deslizar</span>
+    <div class="eq"><i>v</i><sub>cm</sub> = ω · <i>R</i> &nbsp;&nbsp;·&nbsp;&nbsp; <i>a</i><sub>cm</sub> = α · <i>R</i></div>
+    <dl class="legend"><dt>v_cm</dt><dd>velocidade do centro (a "velocidade do carro")</dd><dt>o ponto de contato</dt><dd>fica <b>parado</b> por um instante: é por isso que o atrito no rolamento é <b>estático</b> e não gasta energia</dd><dt>o topo</dt><dd>anda a 2v_cm, o dobro do centro</dd></dl>
+  </div>
+  <div class="fx"><span class="tag">Fórmula 14.2 · energia de quem rola</span>
+    <div class="eq"><i>K</i> = ½ · <i>I</i><sub>cm</sub> · ω² + ½ · <i>M</i> · <i>v</i><sub>cm</sub>²</div>
+    <dl class="legend"><dt>1º termo</dt><dd>energia de girar em torno do centro</dd><dt>2º termo</dt><dd>energia de andar</dd><dt>importante</dt><dd>quem rola divide a energia entre andar e girar, por isso anda mais devagar que um bloco deslizando sem atrito</dd></dl>
+  </div>
+  <h3>Descendo a rampa: quem chega primeiro?</h3>
+  <p>Solte um aro, um disco e uma esfera maciça da mesma rampa. Todos rolam sem deslizar. Pela conservação da energia (m·g·h vira as duas parcelas de K), a aceleração ao longo da rampa é:</p>
+  <div class="fx"><span class="tag">Fórmula 14.3 · rolando numa rampa de ângulo θ</span>
+    <div class="eq"><i>a</i><sub>cm</sub> = <span class="fr"><span><i>g</i> · sen θ</span><span>1 + <i>I</i><sub>cm</sub> / (<i>M R</i>²)</span></span></div><div class="eq"><i>v</i> no pé da rampa = √( <span class="fr"><span>2<i>gh</i></span><span>1 + <i>I</i><sub>cm</sub> / (<i>M R</i>²)</span></span> )</div>
+    <dl class="legend"><dt>I_cm/(MR²)</dt><dd>o número da tabela: aro = 1, disco = ½, esfera maciça = ⅖</dd><dt>resultado</dt><dd>quanto <b>menor</b> esse número, mais rápido: <b>esfera</b> ganha, depois o disco, e o aro chega por último. Massa e raio não importam!</dd><dt>ioiô (11-3)</dt><dd>é o mesmo raciocínio, só que "descendo na vertical" pela corda: troque sen θ por 1 e R pelo raio do eixo onde a corda enrola</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Atenção ao atrito</span>É o atrito estático da rampa que faz o corpo <b>girar</b>. Sem atrito ele desceria deslizando, sem girar, e chegaria com v = √(2gh), mais rápido. No rolamento sem deslizar ele não gasta energia: a energia mecânica se conserva.</div>
+  <div class="ex" data-ex><div class="q">Exemplo: uma esfera maciça desce rolando, sem deslizar, uma rampa de 1,5 m de altura e 30° de inclinação. Qual a velocidade no pé da rampa e a aceleração? Compare com um bloco deslizando sem atrito.</div>
+    <ol><li>Esfera maciça: I<sub>cm</sub>/(MR²) = ⅖ = 0,4.</li><li>Velocidade: v = √(2·9,8·1,5 / 1,4) = √21 ≈ 4,58 m/s.</li><li>Aceleração: a = 9,8·sen 30°/1,4 = 4,9/1,4 = 3,5 m/s².</li><li>Bloco sem atrito: v = √(2·9,8·1,5) = √29,4 ≈ 5,42 m/s. A esfera é mais lenta porque parte da energia ficou no giro.</li></ol>
+    <div class="ans">esfera: v ≈ 4,58 m/s, a = 3,5 m/s² · bloco: v ≈ 5,42 m/s</div></div>
+  <div class="done-btn" data-done="rolamento"></div>
+</section>
+
+<!-- ============ TORQUE COMO VETOR E MOMENTO ANGULAR ============ -->
+<section class="view read" id="v-momang" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 11-4 a 11-7</div>
+  <h2>Torque como vetor e momento angular</h2>
+  <p class="lede">Assim como a translação tem o momento linear p = mv, a rotação tem o seu: o <b>momento angular</b>. Ele mede "quanto movimento de giro" um corpo tem em torno de um ponto. E, para trabalhar com ele em 3D, o torque vira vetor, usando o produto vetorial do capítulo 3.</p>
+  <div class="fx"><span class="tag">Fórmula 14.4 · torque como vetor</span>
+    <div class="eq">τ⃗ = <i>r</i>⃗ × <i>F</i>⃗ &nbsp;&nbsp;·&nbsp;&nbsp; |τ⃗| = <i>r F</i> sen φ</div>
+    <dl class="legend"><dt>r⃗</dt><dd>vetor do ponto de referência (a origem) até onde a força age</dd><dt>direção</dt><dd>perpendicular ao plano de r⃗ e F⃗: <b>regra da mão direita</b> (dedos de r⃗ para F⃗, o polegar aponta τ⃗)</dd><dt>conta</dt><dd>é o produto vetorial do capítulo 3-3, com o determinante de î, ĵ, k̂</dd></dl>
+  </div>
+  <div class="fx"><span class="tag">Fórmula 14.5 · momento angular de uma partícula</span>
+    <div class="eq">ℓ⃗ = <i>r</i>⃗ × <i>p</i>⃗ = <i>m</i> (<i>r</i>⃗ × <i>v</i>⃗)</div><div class="eq">ℓ = <i>r m v</i> sen φ = <i>r</i><sub>⊥</sub> · <i>m v</i></div>
+    <dl class="legend"><dt>ℓ⃗</dt><dd>momento angular (kg·m²/s), em relação a um ponto</dd><dt>r⊥</dt><dd>distância do ponto até a linha do movimento</dd><dt>surpresa</dt><dd>uma partícula andando em <b>linha reta</b> também tem momento angular em relação a um ponto fora da reta: r⊥·m·v</dd></dl>
+  </div>
+  <div class="fx"><span class="tag">Fórmula 14.6 · 2ª lei de Newton na forma angular</span>
+    <div class="eq">τ⃗<sub>res</sub> = <span class="fr"><span><i>d</i><i>L</i>⃗</span><span><i>dt</i></span></span></div>
+    <dl class="legend"><dt>L⃗</dt><dd>momento angular total do sistema</dd><dt>compare</dt><dd>F⃗ = dp⃗/dt da aula de momento linear. Torque é quem muda o momento angular</dd><dt>cuidado</dt><dd>τ⃗ e L⃗ em relação ao <b>mesmo</b> ponto</dd></dl>
+  </div>
+  <div class="fx"><span class="tag">Fórmula 14.7 · corpo rígido girando em torno de um eixo fixo</span>
+    <div class="eq"><i>L</i> = <i>I</i> · ω</div>
+    <dl class="legend"><dt>compare</dt><dd>p = m·v: massa vira I, velocidade vira ω</dd><dt>dica</dt><dd>é essa forma que você usa em quase todo problema de corpo rígido (roda, disco, patinadora)</dd></dl>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Translação</th><th>Rotação</th></tr>
+    <tr><td>massa m</td><td>momento de inércia I</td></tr>
+    <tr><td>força F</td><td>torque τ = r F sen φ</td></tr>
+    <tr><td>F = m·a</td><td>τ = I·α</td></tr>
+    <tr><td>momento p = m·v</td><td>momento angular L = I·ω</td></tr>
+    <tr><td>F = dp/dt</td><td>τ = dL/dt</td></tr>
+    <tr><td>K = ½mv²</td><td>K = ½Iω²</td></tr>
+    <tr><td>P = F·v</td><td>P = τ·ω</td></tr>
+  </table></div>
+  <div class="ex" data-ex><div class="q">Exemplo: uma partícula de 2,0 kg passa a 3,0 m/s em linha reta. A reta do movimento fica a 4,0 m da origem. Qual o momento angular dela em relação à origem?</div>
+    <ol><li>A distância da origem até a linha do movimento é r⊥ = 4,0 m.</li><li>ℓ = r⊥·m·v = 4,0 · 2,0 · 3,0 = 24 kg·m²/s.</li><li>Ele não muda enquanto ela anda em linha reta (nenhum torque): r cresce, mas sen φ diminui na mesma proporção.</li></ol>
+    <div class="ans">ℓ = 24 kg·m²/s</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: um vetor força F⃗ = (3î + 4ĵ) N age no ponto r⃗ = (2î) m. Qual o torque em relação à origem?</div>
+    <ol><li>τ⃗ = r⃗ × F⃗ = (2î) × (3î + 4ĵ) = 2·3 (î × î) + 2·4 (î × ĵ).</li><li>î × î = 0 e î × ĵ = k̂.</li><li>τ⃗ = 8 k̂ N·m: aponta para fora do plano xy, giro anti-horário.</li></ol>
+    <div class="ans">τ⃗ = (8 N·m) k̂</div></div>
+  <div class="done-btn" data-done="momang"></div>
+</section>
+
+<!-- ============ CONSERVAÇÃO DO MOMENTO ANGULAR ============ -->
+<section class="view read" id="v-consang" hidden>
+  <div class="eyebrow">Módulo 3 · Capítulo 11-8 e 11-9</div>
+  <h2>Conservação do momento angular</h2>
+  <p class="lede">Uma patinadora gira devagar com os braços abertos. Ela recolhe os braços e, sem ninguém empurrar, passa a girar muito mais rápido. Nenhuma força de fora fez isso: foi o <b>momento angular se conservando</b>.</p>
+  <div class="fx"><span class="tag">Fórmula 14.8 · conservação do momento angular</span>
+    <div class="eq">τ⃗<sub>ext</sub> = 0 &nbsp;⇒&nbsp; <i>L</i>⃗ = constante</div><div class="eq"><i>I</i>ᵢ · ωᵢ = <i>I</i>f · ωf</div>
+    <dl class="legend"><dt>condição</dt><dd>torque <b>externo</b> resultante nulo (forças internas não contam, como no momento linear)</dd><dt>patinadora</dt><dd>braços recolhidos: I diminui, então ω aumenta na mesma proporção</dd><dt>energia</dt><dd>K = ½Iω² <b>não</b> se conserva necessariamente: ao puxar os braços, ela faz trabalho com os músculos e K aumenta</dd></dl>
+  </div>
+  <div class="cuid"><span class="k">Receita</span>① Confira se não há torque externo em relação ao eixo (atrito no eixo desprezível, forças passando pelo eixo). ② Escreva L antes = L depois, somando I·ω de cada parte que gira (com sinal do sentido). ③ Peças que "grudam" ou "chegam" (uma pessoa pulando num carrossel, um disco caindo sobre outro): o I do conjunto final é a soma dos I. Uma partícula que chega andando contribui com r⊥·m·v.</div>
+  <div class="ofi"><span class="k">Onde você vê isso</span>O salto do mergulhador (encolhe o corpo para dar mais giros), o gato que cai sempre de pé, a roda de bicicleta girando que fica "firme" na mão, e o pião que não tomba enquanto gira. É também por isso que o <b>giroscópio</b> (11-9) não cai: o peso produz um torque que não derruba o eixo, só faz ele <b>girar de lado</b> devagar (precessão), com velocidade Ω = M·g·r/(I·ω).</div>
+  <div class="ex" data-ex><div class="q">Exemplo: uma patinadora gira a 2,0 rad/s com os braços abertos, com I = 3,0 kg·m². Ela recolhe os braços e o momento de inércia cai para 1,2 kg·m². Qual a nova velocidade angular? A energia cinética se conservou?</div>
+    <ol><li>Sem torque externo (gelo liso): Iᵢωᵢ = Ifωf → 3,0 · 2,0 = 1,2 · ωf.</li><li>ωf = 6,0 / 1,2 = 5,0 rad/s.</li><li>Energia antes: ½ · 3,0 · 2,0² = 6,0 J. Depois: ½ · 1,2 · 5,0² = 15 J.</li><li>K aumentou 9 J: veio do trabalho dos músculos ao puxar os braços para dentro. Momento angular conserva; energia não.</li></ol>
+    <div class="ans">ωf = 5,0 rad/s · K: 6,0 J → 15 J</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: um carrossel (disco) de I = 200 kg·m² gira a 1,0 rad/s. Uma criança de 25 kg, parada no chão, sobe e fica na borda, a 2,0 m do eixo. Qual a nova velocidade angular?</div>
+    <ol><li>A criança "parada" não tinha momento angular antes: Lᵢ = 200 · 1,0 = 200 kg·m²/s.</li><li>Depois, ela gira junto como uma partícula: I<sub>criança</sub> = m·r² = 25 · 2,0² = 100 kg·m².</li><li>I<sub>f</sub> = 200 + 100 = 300 kg·m². ωf = 200 / 300 ≈ 0,67 rad/s.</li></ol>
+    <div class="ans">ωf ≈ 0,67 rad/s</div></div>
+  <div class="done-btn" data-done="consang"></div>
 </section>
 
 <!-- ============ LAB ============ -->
@@ -1996,7 +2281,7 @@ function renderQuiz(){ const box=document.getElementById('quizBox'); box.innerHT
 function score(){ const n=Object.keys(qa).length, ok=Object.entries(qa).filter(([i,j])=>QUIZ[i][2]===j).length; document.getElementById('scoreTxt').textContent=ok+' certas · '+n+' de '+QUIZ.length+' respondidas'+(n===QUIZ.length?(ok>=QUIZ.length*.8?' · pronto para a prova!':ok>=QUIZ.length*.6?' · quase lá':' · revise os módulos'):'') }
 
 /* ===== progresso ===== */
-const MODS=[['unidades','Medidas e unidades','SI, prefixos e conversão'],['posicao','Posição e deslocamento','Δx, velocidade e rapidez médias'],['velinst','Velocidade instantânea','v = dx/dt e a regra do tombo'],['acel','Aceleração','a = dv/dt e o sinal que engana'],['muv','Aceleração constante','As 5 equações e a receita'],['queda','Queda livre','a = −g e a bola jogada para cima'],['graficos','Gráficos','Inclinação e área'],['vetores','Vetores','Componentes, módulo e ângulo'],['unitarios','Vetores unitários','î, ĵ, k̂ e soma por componentes'],['produtos','Produtos de vetores','Escalar e vetorial'],['mov2d','Movimento em 2D e 3D','r⃗, v⃗ e a⃗ por eixo'],['projetil','Projéteis','Dois movimentos independentes'],['mcu','Movimento circular uniforme','a = v²/r e o período'],['relativo','Movimento relativo','A velocidade depende de quem olha'],['forcas','Forças e vetores','Decompor e somar forças'],['newton','Leis de Newton','Inércia, F = ma, ação e reação'],['aplic','Aplicações','Peso, normal, tração, rampa, polia'],['atrito','Atrito','Estático, cinético e o ângulo crítico'],['arrasto','Arrasto','Velocidade terminal'],['circular','Movimento circular','Curvas e loops'],['trabalho','Energia cinética e trabalho','K = ½mv², W = Fd cos φ e W = ΔK'],['wpeso','Trabalho do peso e da mola','−mgh, Hooke e ½kx²'],['wvar','Força variável e potência','Área do gráfico e P = W/Δt'],['potencial','Energia potencial','U = mgy, U = ½kx² e forças conservativas'],['conserva','Conservação da energia','K + U constante, tobogãs e molas'],['mola','Sistema massa-mola','Lei de Hooke, ciclo −xm ↔ +xm, v máx em x0'],['curva','Curva de energia potencial','Retorno, equilíbrio e F = −dU/dx'],['termica','Energia térmica e potência','Atrito, ΔEt e P = ΔE/Δt'],['momento','Momento linear','p = mv, F = dp/dt e o sistema de partículas'],['impulso','Colisão e impulso','J = ∫F dt = Δp e a área do gráfico'],['colisoes','Colisões','Elástica, inelástica, completamente inelástica']];
+const MODS=[['unidades','Medidas e unidades','SI, prefixos e conversão'],['posicao','Posição e deslocamento','Δx, velocidade e rapidez médias'],['velinst','Velocidade instantânea','v = dx/dt e a regra do tombo'],['acel','Aceleração','a = dv/dt e o sinal que engana'],['muv','Aceleração constante','As 5 equações e a receita'],['queda','Queda livre','a = −g e a bola jogada para cima'],['graficos','Gráficos','Inclinação e área'],['vetores','Vetores','Componentes, módulo e ângulo'],['unitarios','Vetores unitários','î, ĵ, k̂ e soma por componentes'],['produtos','Produtos de vetores','Escalar e vetorial'],['mov2d','Movimento em 2D e 3D','r⃗, v⃗ e a⃗ por eixo'],['projetil','Projéteis','Dois movimentos independentes'],['mcu','Movimento circular uniforme','a = v²/r e o período'],['relativo','Movimento relativo','A velocidade depende de quem olha'],['forcas','Forças e vetores','Decompor e somar forças'],['newton','Leis de Newton','Inércia, F = ma, ação e reação'],['aplic','Aplicações','Peso, normal, tração, rampa, polia'],['atrito','Atrito','Estático, cinético e o ângulo crítico'],['arrasto','Arrasto','Velocidade terminal'],['circular','Movimento circular','Curvas e loops'],['trabalho','Energia cinética e trabalho','K = ½mv², W = Fd cos φ e W = ΔK'],['wpeso','Trabalho do peso e da mola','−mgh, Hooke e ½kx²'],['wvar','Força variável e potência','Área do gráfico e P = W/Δt'],['potencial','Energia potencial','U = mgy, U = ½kx² e forças conservativas'],['conserva','Conservação da energia','K + U constante, tobogãs e molas'],['mola','Sistema massa-mola','Lei de Hooke, ciclo −xm ↔ +xm, v máx em x0'],['curva','Curva de energia potencial','Retorno, equilíbrio e F = −dU/dx'],['termica','Energia térmica e potência','Atrito, ΔEt e P = ΔE/Δt'],['cm','Centro de massa','x_cm e o ponto que representa o corpo'],['momento','Momento linear','p = mv, F = dp/dt e o sistema de partículas'],['impulso','Colisão e impulso','J = ∫F dt = Δp e a área do gráfico'],['colisoes','Colisões','Elástica, inelástica, completamente inelástica'],['col2d','Colisões 2D e foguetes','Momento em cada eixo e empuxo'],['rotvar','Variáveis da rotação','θ, ω, α e v = ωr'],['inercia','Momento de inércia','K = ½Iω² e eixos paralelos'],['torque','Torque','τ = rF sen φ e τ = Iα'],['rolamento','Rolamento','v = ωR e a corrida na rampa'],['momang','Momento angular','ℓ = r × p e L = Iω'],['consang','Conservação de L','Iᵢωᵢ = Ifωf e a patinadora']];
 let done={};
 function load(){ try{ done=JSON.parse(localStorage.getItem('fis-done')||'{}'); qa=JSON.parse(localStorage.getItem('fis-quiz')||'{}') }catch(e){} }
 function save(){ try{ localStorage.setItem('fis-done',JSON.stringify(done)); localStorage.setItem('fis-quiz',JSON.stringify(qa)) }catch(e){} }
@@ -2009,7 +2294,7 @@ function renderProg(){ const n=MODS.filter(m=>done[m[0]]).length; document.getEl
     d.querySelector('button').onclick=()=>{ done[k]=!done[k]; save(); renderProg() } }) }
 
 /* ===== rotas ===== */
-const VIEWS=['inicio','unidades','posicao','velinst','acel','muv','queda','graficos','vetores','unitarios','produtos','mov2d','projetil','mcu','relativo','forcas','newton','aplic','atrito','arrasto','circular','trabalho','wpeso','wvar','potencial','conserva','mola','curva','termica','momento','impulso','colisoes','lab','problemas','quiz','cola'];
+const VIEWS=['inicio','unidades','posicao','velinst','acel','muv','queda','graficos','vetores','unitarios','produtos','mov2d','projetil','mcu','relativo','forcas','newton','aplic','atrito','arrasto','circular','trabalho','wpeso','wvar','potencial','conserva','mola','curva','termica','cm','momento','impulso','colisoes','col2d','rotvar','inercia','torque','rolamento','momang','consang','lab','problemas','quiz','cola'];
 let sims=[];
 function route(){ let h=location.hash.slice(1); if(!VIEWS.includes(h))h='inicio';
   VIEWS.forEach(v=>document.getElementById('v-'+v).hidden=v!==h);

@@ -137,11 +137,12 @@ window.FACULDADE = {
           ] },
         { id: "fis1", sigla: "Física I", nome: "Física I", ch: 60, icone: "fisica", area: "f", arquivos: [
             {
-              titulo: "Oficina de Física · Movimento, Força e Energia",
+              titulo: "Oficina de Física · Movimento, Força, Energia e Rotação",
               tipo: "site",
               caminho: "materias/fis1/oficina-de-fisica.html",
               ciclo: "2ª Prova", ate: "2026-11-04",
               atualizacoes: [
+                { data: "2026-12-04", texto: "Módulo 3 completo para a lista dos capítulos 9, 10 e 11: centro de massa (9-1 e 9-2), colisões em 2D e foguetes (9-8 e 9-9), variáveis da rotação e as 5 equações com α constante, energia de rotação e momento de inércia (tabela e eixos paralelos), torque e τ = Iα (com a receita da polia), rolamento e a corrida na rampa, momento angular e a conservação de L. Cada aula com fórmulas explicadas letra por letra e exemplos resolvidos com quadro." },
                 { data: "2026-11-23", texto: "Módulo 3 (cap. 9) com a aula de 23/11: momento linear (p = mv, F = dp/dt, sistema de partículas e centro de massa), colisão e impulso (J = ∫F dt = Δp e a área do gráfico F × t) e os tipos de colisão. 9 exemplos no quadro, calculadoras de impulso e de colisão, problemas, quiz e cola." },
                 { data: "2026-11-23", texto: "Discussão da aula nas três aulas do módulo 3: Newton e a 2ª lei com a quantidade de movimento, a mesa de sinuca, a aceleração do centro de massa, o impulso e as zonas de deformação dos carros, e o pêndulo de Newton, mais a conservação do momento como foi no quadro (F = 0 ⇒ J = 0 ⇒ P₀ = Pf)." },
                 { data: "2026-11-23", texto: "Exercício da aula resolvido no quadro: carro de 1,5 t a 100 km/h × caminhão de 20 t a 80 km/h, saindo juntos." },
