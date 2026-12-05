@@ -10,8 +10,9 @@
 
   /* linha "Rótulo: resto" → rótulo em azul; "(nota)" → cinza */
   function linha(l) {
-    l = esc(l).trim(); if (!l) return '';
+    l = esc(l).trim().replace(/(\S)\u20D7/g, '<span class="vt">$1</span>'); if (!l) return '';
     if (/^\([a-zà-ú][^()]{10,}\)\.?$/i.test(l)) return '<div class="ln nt">' + l + '</div>';
+    if (/:$/.test(l) && l.length < 80) return '<div class="ln"><span class="lb">' + l + '</span></div>';
     const m = l.match(/^([^=:→]{2,42}):\s*(.*)$/);
     if (m && !/^\s*$/.test(m[1]) && !/[0-9]\s*$/.test(m[1])) return '<div class="ln"><span class="lb">' + m[1] + ':</span>' + (m[2] ? ' ' + m[2] : '') + '</div>';
     return '<div class="ln">' + l + '</div>';
@@ -34,9 +35,9 @@
     });
   }
   function atividade(k, it, tag) {
-    const en = (it.enun || '').split('\n').map(x => '<span class="it">' + x + '</span>').join('');
+    const en = (it.enun || '').replace(/(\S)\u20D7/g, '<span class="vt">$1</span>').split('\n').map(x => '<span class="it">' + x + '</span>').join('');
     return '<section class="qp-at" id="' + k + '"><div class="ti">' + (it.titulo || nome(k)) + '</div>' + (tag ? '<div class="tg">' + tag + '</div>' : '') +
-      '<div class="en">' + en + '</div>' + (it.fig || '') + '<div class="rs">Resposta:</div>' +
+      '<div class="en">' + en + '</div>' + (it.fig ? '<div class="qp-fig" data-fig="' + it.fig + '"></div>' : '') + '<div class="rs">Resposta:</div>' +
       grupos(it).map(g => '<div class="gp">' + g.map(linha).join('') + '</div>').join('') +
       '<div class="fin">' + it.resp + '</div></section>';
   }
@@ -81,5 +82,6 @@
   $('#leg').textContent = ok.length + ' de ' + ks.length + ' resolvidos · os tracejados aguardam a foto do enunciado';
   $('#lista').innerHTML = ok.map(k => atividade(k, cap.itens[k], '')).join('') +
     (falta.length ? '<div class="qp-pend"><b>Ainda sem resolução:</b> ' + falta.map(nome).join(', ') + '.<br>Mande a foto do enunciado no chat que eu resolvo e coloco aqui.</div>' : '');
+  window.FIG_MOUNT && FIG_MOUNT();
   if (location.hash) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); el && el.scrollIntoView(); }, 50);
 })();

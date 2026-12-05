@@ -56,3 +56,4 @@ a{color:var(--royal)}
 .qp-pend b{color:var(--ink)}
 .qp-foot{text-align:center;font:500 .82rem var(--ui);color:var(--ink2);padding:20px 16px 28px;border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
 @media print{.qp-top,.qp-idx,.qp-leg,.qp-pend{display:none}.qp-at{break-inside:avoid-page}body{background:#fff}}
+.qp-at .vt{position:relative;display:inline-block}.qp-at .vt::after{content:"→";position:absolute;left:50%;transform:translateX(-50%);top:-.72em;font-size:.62em;line-height:1}
