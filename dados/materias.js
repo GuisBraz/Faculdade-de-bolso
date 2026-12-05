@@ -71,6 +71,7 @@ window.FACULDADE = {
               ciclo: "Reações e estequiometria",
               atualizacoes: [
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
+                { data: "2026-12-04", texto: "Eletrólise: a célula de Downs (eletrometalurgia do sódio) peça por peça: entrada de NaCl, ânodo de carbono e o Cl₂ saindo pelo funil, cátodo de ferro e o sódio líquido recolhido, e o anteparo que impede Na e Cl₂ de se encontrarem." },
                 { data: "2026-12-04", texto: "Eletrólise: slide da eletrólise ígnea do NaCl (eletrólito = composto iônico fundido, sem água; ânions vão para o ânodo, cátions para o cátodo; semirreações e global como no slide; o que significa E° = −4 V)." },
                 { data: "2026-12-04", texto: "Nova aula 8 · Eletrólise (aula de 04/12): o mapa célula voltaica × eletrolítica (espontânea, ΔG < 0, produz corrente × não espontânea, ΔG > 0, provocada por corrente), o gerador no desenho (traço longo +, traço curto −), a pegadinha dos sinais (ânodo é oxidação sempre: − na pilha, + na eletrólise), eletrólise ígnea do NaCl e aquosa com a ordem de descarga, NaCl e CuSO₄ resolvidos." },
                 { data: "2026-11-30", texto: "Aula 30/11 em Pilhas: corrosão do ferro e do cobre pela tabela de potenciais (O₂ em meio neutro e ácido, ferrugem, pátina verde, por que o cobre corrói devagar)." },
