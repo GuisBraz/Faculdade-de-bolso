@@ -101,7 +101,8 @@ main{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-lef
 .q .enq-st,.q .enq-it,.en .enq-st,.en .enq-it{display:block;margin:8px 0}
 .q .enq-eqs,.en .enq-eqs{display:block;text-align:center;margin:14px 0;line-height:2}
 .q .enq-eqs>span,.en .enq-eqs>span{display:block}
-.b3-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}.b3-btns .on{background:var(--c1,#2453C7)!important;color:#fff!important;border-color:var(--c1,#2453C7)!important}
+.b3-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}.dw-l{position:absolute;transform:translate(-50%,-50%);font:600 12px Inter,sans-serif;color:#fff;background:rgba(14,34,51,.85);border:1px solid;border-radius:6px;padding:2px 6px;white-space:nowrap;pointer-events:none}
+.b3-btns .on{background:var(--c1,#2453C7)!important;color:#fff!important;border-color:var(--c1,#2453C7)!important}
 .b3-msg{text-align:center;font-size:.8rem;color:#667;margin:4px 0 8px}
 .b3-inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}.b3-inst>div{background:var(--paper,#F7F9FC);border:1px solid #dde4ee;border-radius:8px;padding:8px 10px;text-align:center}.b3-inst span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#667}.b3-inst b{font-size:1.05rem;color:var(--ink,#14254A)}
 .b3-bar{height:10px;background:#e3e8f0;border-radius:6px;overflow:hidden;margin:4px 0}.b3-bar i{display:block;height:100%;background:linear-gradient(90deg,#C0392B,#B7791F 35%,#1E8449);transition:width .2s}
@@ -2563,6 +2564,16 @@ body{font-size:1rem}
     <p><b>Eletrometalurgia</b> é isso: usar eletricidade para tirar um metal do seu composto. É o único jeito de obter metais muito reativos, que estão lá embaixo na tabela de potenciais, como o sódio (−2,71 V) e o alumínio (−1,66 V). Nenhum agente redutor químico comum consegue "arrancar" esses metais dos seus íons.</p>
   </div>
   <div class="cuid"><span class="k">Para a prova</span>Na célula de Downs: <b>ânodo (+) = carbono → Cl₂</b> · <b>cátodo (−) = ferro → Na</b> · o anteparo separa os produtos · é <b>ígnea</b> (NaCl fundido, sem água). Se tivesse água, no cátodo sairia H₂ em vez de sódio (o Na⁺ perde a disputa para a água).</div>
+  <h3>Modelo 3D: a célula de Downs funcionando</h3>
+  <div class="wid dw" id="dw">
+    <div class="b3-btns"><button class="ghost" data-dw="0">① Liga a fonte</button><button class="ghost" data-dw="1">② Os íons andam</button><button class="ghost" data-dw="2">③ Ânodo: cloro</button><button class="ghost" data-dw="3">④ Cátodo: sódio</button><button class="ghost" data-dw="4">⑤ O anteparo</button><button class="ghost" data-dw="5">⑥ A reposição</button></div>
+    <div class="dw-st" id="dwSt" style="position:relative;border-radius:12px;overflow:hidden"><canvas id="dwCv" style="width:100%;aspect-ratio:16/10;display:block;touch-action:none"></canvas></div>
+    <p class="note" id="dwMsg" style="text-align:center">Carregando o modelo 3D…</p>
+    <p style="text-align:center;font-weight:600">Cl₂ formado: <span id="dwC">0</span> · Na formado: <span id="dwN">0</span> · explosões: <span id="dwB">0</span></p>
+    <div id="dwW" style="display:none;text-align:center;background:#fdecec;border:1px solid #c0392b;color:#8e1b10;border-radius:10px;padding:8px 10px;margin:6px 0"><b>Sem anteparo:</b> o Na(l) e o Cl₂(g) se encontram e voltam a ser NaCl, numa reação violenta (os clarões). Toda a energia gasta é perdida, por isso a tela de ferro é obrigatória.</div>
+    <div class="b3-btns"><button class="ghost" id="dwP">⏸ Pausar</button><label style="display:flex;align-items:center;gap:6px">velocidade <input type="range" id="dwS" min="0.2" max="3" step="0.1" value="1"> <span id="dwSv">1,0×</span></label><button class="ghost" id="dwA">Tirar o anteparo</button></div>
+    <div class="aula" style="text-align:center"><b id="dwT"></b><p id="dwH"></p></div>
+  </div>
   <h3>Eletrólise ígnea · aplicações: o alumínio</h3>
   <div class="aula"><span class="k">Aula de 04/12 · eletrometalurgia do alumínio · "sem água!"</span>
     <p>O alumínio é o metal mais usado depois do aço, e todo ele sai de eletrólise ígnea. O caminho tem duas etapas, do minério até o metal:</p>
@@ -2598,6 +2609,18 @@ body{font-size:1rem}
   <div class="ex" data-ex><div class="q">Exemplo: eletrólise aquosa do CuSO₄ (sulfato de cobre). O que se forma em cada eletrodo?</div>
     <ol><li><b>Quem está no recipiente:</b> Cu²⁺, SO₄²⁻ e a água.</li><li><b>Cátodo (−):</b> o Cu²⁺ é um metal comum, ganha da água: Cu²⁺ + 2 e⁻ → Cu(s). O cobre se deposita no eletrodo (é a base da <b>galvanoplastia</b>, que reveste peças com metal).</li><li><b>Ânodo (+):</b> o SO₄²⁻ tem oxigênio e perde para a água: 2 H₂O → O₂(g) + 4 H⁺ + 4 e⁻. Sai gás oxigênio.</li><li><b>O que sobra:</b> H⁺ com SO₄²⁻: a solução fica com ácido sulfúrico.</li></ol>
     <div class="ans">cátodo: Cu(s) depositado · ânodo: O₂(g) · solução: H₂SO₄</div></div>
+  <h3>Exemplo da aula: solução aquosa de NaF (animação)</h3>
+  <p>O slide da professora resolve a disputa pelos <b>potenciais de redução</b>. A receita é uma só: liste as possíveis reações de cada eletrodo com o E°red e aplique a regra do eletrodo.</p>
+  <div class="tbl"><table>
+    <tr><th>Eletrodo</th><th>Possíveis reações</th><th>E°red</th><th>Quem ganha</th></tr>
+    <tr><td rowspan="2"><b>Cátodo (−)</b><br>redução<br><small>maior E°red reduz</small></td><td>Na⁺(aq) + e⁻ → Na(s)</td><td>−2,71 V</td><td style="color:#c0392b">✗</td></tr>
+    <tr><td><b>2 H₂O(l) + 2 e⁻ → H₂(g) + 2 OH⁻(aq)</b></td><td>−0,83 V</td><td style="color:#1f8f4f">✓ (−0,83 &gt; −2,71)</td></tr>
+    <tr><td rowspan="3"><b>Ânodo (+)</b><br>oxidação<br><small>menor E°red oxida</small></td><td>2 F⁻(aq) → F₂(g) + 2 e⁻</td><td>+2,87 V</td><td style="color:#c0392b">✗</td></tr>
+    <tr><td>2 H₂O(l) → O₂(g) + 4 H⁺(aq) + 4 e⁻</td><td>+1,23 V</td><td style="color:#c0392b">✗</td></tr>
+    <tr><td><b>4 OH⁻(aq) → O₂(g) + 2 H₂O(l) + 4 e⁻</b></td><td>+0,40 V</td><td style="color:#1f8f4f">✓ (o menor)</td></tr>
+  </table></div>
+  <p style="text-align:center"><img src="img/eletrolise-aquosa-NaF.gif?v=1" alt="Animação 2D da eletrólise aquosa do NaF: elétrons no fio, íons migrando, H2 no cátodo e O2 no ânodo" loading="lazy" style="max-width:100%;border-radius:12px;border:1px solid #d6deea"></p>
+  <div class="cuid"><span class="k">O saldo</span>Somando (cátodo × 2 para igualar os 4 e⁻): <b>2 H₂O → 2 H₂(g) + O₂(g)</b>. Sai o dobro de H₂ em relação ao O₂, e o <b>NaF não é gasto</b>: o Na⁺ e o F⁻ só carregam a corrente. Na prática, eletrolisar NaF aquoso é decompor a água.</div>
   <div class="curio">
     <div><span class="em">🔩</span><b>Zincagem eletrolítica</b><span>A peça de aço vai no <b>cátodo (−)</b> de um banho com íons Zn²⁺: Zn²⁺ + 2 e⁻ → Zn sobre a peça. Cromagem e niquelação seguem a mesma ideia.</span></div>
     <div><span class="em">🔋</span><b>Recarregar uma bateria</b><span>É uma eletrólise: o carregador força a reação da pilha a andar de trás para frente (veja o modelo 3D da bateria em Pilhas).</span></div>
@@ -3234,6 +3257,7 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../js/quimica-m2.js?v=1" defer></script>
 <script src="../../js/quimica-m3.js?v=7" defer></script>
 <script src="../../js/bateria3d.js?v=2" defer></script>
+<script src="../../js/downs3d.js?v=1" defer></script>
 <script src="../../dados/cartas.js" defer></script>
 <script src="../../js/anki.js" data-materia="qg" defer></script>
 <script src="../../js/aviso.js" defer></script>
