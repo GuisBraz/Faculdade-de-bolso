@@ -71,6 +71,7 @@ window.FACULDADE = {
               ciclo: "Reações e estequiometria",
               atualizacoes: [
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
+                { data: "2026-12-05", texto: "Cálculo II · Módulo 3 no padrão novo: conteúdo das aulas 16 e 17 completo (setinhas interativas, área com integral dupla, exemplos 5 e 7), Problemas resolvidos em cartões (Lista de integral dupla com os 11 exercícios, Praticando das aulas 16 e 17 e a lista do Módulo 2), regiões interativas e sólidos 3D, quiz e cola com cada fórmula explicada." },
                 { data: "2026-12-05", texto: "Física I · capítulo 9 completo: exemplos 9.03, 9.07, 9.08 e problemas 3, 5, 13, 19, 23, 34, 41 e 57 resolvidos, cada um com figura interativa (animação e controles)." },
                 { data: "2026-12-05", texto: "Física I: Problemas resolvidos virou uma página de cartões, um por atividade do AVA (capítulos 2 a 11, com exemplos, problemas e prazo), cada um abrindo uma página inteiriça na estética do quadro. O treino no estilo da prova virou um cartão extra." },
                 { data: "2026-12-04", texto: "Exemplo da aula resolvido: niquelação de 11,74 g com 96,5 A (regra de três carga × massa, Q = 3,86·10⁴ C, Δt = 400 s)." },

@@ -57,3 +57,4 @@ a{color:var(--royal)}
 .qp-foot{text-align:center;font:500 .82rem var(--ui);color:var(--ink2);padding:20px 16px 28px;border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
 @media print{.qp-top,.qp-idx,.qp-leg,.qp-pend{display:none}.qp-at{break-inside:avoid-page}body{background:#fff}}
 .qp-at .vt{position:relative;display:inline-block}.qp-at .vt::after{content:"→";position:absolute;left:50%;transform:translateX(-50%);top:-.72em;font-size:.62em;line-height:1}
+.qp-aviso{max-width:62ch;margin:0 auto 14px;font:500 .92rem/1.5 Inter,system-ui,sans-serif;text-shadow:none;background:#FDECEC;border:1.5px solid #C93C3C;color:#7A1F1F;border-radius:10px;padding:8px 14px}

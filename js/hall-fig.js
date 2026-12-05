@@ -45,6 +45,7 @@
       show(); ct.appendChild(l);
     });
     (def.toggles || []).forEach(tg => { P[tg.id] = tg.v; const b = btn(tg.l(tg.v), () => { P[tg.id] = !P[tg.id]; b.textContent = tg.l(P[tg.id]); b.classList.toggle('on', P[tg.id]); }); b.classList.toggle('on', tg.v); });
+    if (def.drag) { let dn = null; cv.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', e => { if (!dn) return; def.drag(e.clientX - dn[0], e.clientY - dn[1], P, S); dn = [e.clientX, e.clientY]; }); cv.addEventListener('pointerup', () => dn = null); }
     if (def.click) cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); def.click((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H, P, S); });
     const fit = () => { const w = cv.clientWidth; if (!w) return; const d = Math.min(2, devicePixelRatio || 1); cv.width = w * d; cv.height = w * H / W * d; };
     new ResizeObserver(fit).observe(cv); fit();
@@ -266,9 +267,9 @@
     }
   };
 
-  window.FIG = FIG;
+  window.FIG = FIG; window.FIGU = { arrow, txt, ball, box, grid, panel, C, F, HAND, UI };
   const st = document.createElement('style'); st.textContent = '.qp-fig{margin:12px auto 6px;max-width:760px}.qf-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:8px;font:600 .82rem Inter,system-ui,sans-serif;color:#14254A;text-shadow:none}.qf-ct button{font:700 .8rem Inter,system-ui,sans-serif;border:1.5px solid #C9D6EA;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;color:#14254A}.qf-ct button:hover,.qf-ct button.on{border-color:#2453C7;color:#2453C7}.qf-ct label{display:flex;align-items:center;gap:6px}.qf-ct input[type=range]{width:120px;accent-color:#2453C7}.qf-ct b{color:#B7791F;min-width:4.5em;text-align:left}.qf-dica{font:500 .85rem/1.45 Inter,system-ui,sans-serif;color:#5B6B86;max-width:60ch;margin:6px auto 0;text-shadow:none}';
   document.head.appendChild(st);
-  const go = () => document.querySelectorAll('.qp-fig[data-fig]').forEach(el => { if (!el.dataset.on) { el.dataset.on = 1; mount(el); } });
+  const go = () => document.querySelectorAll('.qp-fig[data-fig]').forEach(el => { if (!el.dataset.on && FIG[el.dataset.fig]) { el.dataset.on = 1; mount(el); } });
   window.FIG_MOUNT = go; go();
 })();

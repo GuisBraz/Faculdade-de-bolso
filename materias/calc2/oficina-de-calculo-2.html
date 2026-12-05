@@ -314,6 +314,7 @@ a.btreino:hover{filter:brightness(1.08)}
 <link rel="stylesheet" href="../../css/fdb-v2.css?v=5">
 <script src="../../js/tema.js?v=1"></script>
 <script src="../../dados/aulas.js"></script>
+<script>(function(){const go=()=>{if(location.hash==="#lista")location.replace("problemas.html")};go();addEventListener("hashchange",go)})()</script>
 <script src="../../js/fdb-ui.js?v=2" defer></script>
 </head>
 <body>
@@ -345,7 +346,7 @@ a.btreino:hover{filter:brightness(1.08)}
       <a href="#regioes" data-m="regioes">3.2 · Regiões gerais</a>
       <a href="#inverter" data-m="inverter">3.3 · Inverter a ordem</a>
       <a href="#lab">Laboratório</a>
-      <a href="#lista">Lista resolvida</a>
+      <a href="#lista">Problemas resolvidos</a>
       <a href="#treino">Exercícios para treinar</a>
       <a href="#quiz">Quiz</a>
       <a href="#cola">Cola</a>
@@ -1071,6 +1072,19 @@ a.btreino:hover{filter:brightness(1.08)}
 <div class="ex" data-ex data-q="i34"><div class="q">Exemplo: calcule ∬<sub>D</sub> xy dA, onde D é a região limitada pela reta y = x − 1 e pela parábola y² = 2x + 6.</div>
 <ol><li>É a mesma região da área entre curvas (Módulo 1): em x precisaria dividir; em y é uma só. Tipo II: −2 ≤ y ≤ 4, y²/2 − 3 ≤ x ≤ y + 1.</li><li>De dentro (y congelado): ∫ xy dx = (x²/2)y, de y²/2 − 3 até y + 1 → (y/2)[(y + 1)² − (y²/2 − 3)²].</li><li>Expandindo: (y/2)(−y⁴/4 + 4y² + 2y − 8) = −y⁵/8 + 2y³ + y² − 4y.</li><li>De fora: ∫₋₂⁴ (−y⁵/8 + 2y³ + y² − 4y) dy = [−y⁶/48 + y⁴/2 + y³/3 − 2y²]₋₂⁴ = 36.</li></ol>
 <div class="ans">∬<sub>D</sub> xy dA = 36</div></div>
+<h3 data-n="3">A setinha decide a ordem</h3>
+<p>Resumo da professora (aula 17) para montar qualquer integral dupla em região geral:</p>
+<div class="rot"><div><span class="n">1</span><b>Esboce</b>Desenhe a região de integração e encontre os pontos de interseção das curvas.</div><div><span class="n">2</span><b>Faça as setinhas</b>Trace uma setinha atravessando a região para ver qual ordem é melhor.</div><div><span class="n">3</span><b>Vertical</b>Setinha vertical (↕) = integrar primeiro em <b>y</b> (dy dx). Ela entra numa curva de baixo e sai numa de cima: esses são os limites de dentro.</div><div><span class="n">4</span><b>Horizontal</b>Setinha horizontal (↔) = integrar primeiro em <b>x</b> (dx dy). Entra numa curva da esquerda e sai numa da direita.</div><div><span class="n">5</span><b>Escolha</b>Use a ordem em que a setinha <b>sempre</b> entra pela mesma curva e sai pela mesma curva. Se a curva muda no meio, aquela ordem exige dividir em duas integrais.</div></div>
+<p>No Exemplo 1 (entre y = 2x² e y = 1 + x²), a setinha vertical funciona numa integral só. Já a horizontal, acima de y = 1, entra e sai duas vezes da região (pelas duas pontas da parábola de cima): seriam necessárias <b>duas integrais</b>. Arraste a setinha e troque a direção para ver:</p>
+<div class="qp-fig" data-fig="k_ex1"></div>
+<h3 data-n="4">Área com integral dupla</h3>
+<p>Se a função integrada for a constante <b>f(x, y) = 1</b>, a integral dupla dá a <b>área</b> da região. O motivo: o sólido de base D e altura 1 é um "cilindro achatado" com volume = área da base × 1. O número é o mesmo; só muda a unidade (u.a. em vez de u.v.).</p>
+<div class="fx"><span class="tag">Área como integral dupla</span><div class="eq">∬<sub><i>D</i></sub> 1 <i>dA</i> = <i>A</i>(<i>D</i>)</div>
+<dl class="legend"><dt>D</dt><dd>a região do plano xy cuja área você quer</dd><dt>1</dt><dd>a "altura" constante do sólido: volume com altura 1 = área da base</dd><dt>dA</dt><dd>o pedacinho de área (dy dx ou dx dy, conforme a setinha)</dd><dt>A(D)</dt><dd>a área da região (u.a.)</dd></dl></div>
+<div class="qp-fig" data-fig="k_area"></div>
+<div class="ex" data-ex><div class="q">Exemplo 7 (aula 17): encontre a área da região R limitada por y = x e y = x² no primeiro quadrante.</div>
+<ol><li>Interseção: x = x² → x(x − 1) = 0 → x = 0 e x = 1.</li><li>Em cima (teste x = 1/2): y = x vale 0,5 e y = x² vale 0,25 → a reta y = x fica em cima.</li><li>Tipo I: 0 ≤ x ≤ 1 e x² ≤ y ≤ x. A = ∫₀¹ ∫<sub>x²</sub><sup>x</sup> 1 dy dx.</li><li>De dentro: ∫ 1 dy = y → x − x².</li><li>De fora: ∫₀¹ (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6.</li></ol>
+<div class="ans">A = 1/6 u.a.</div></div>
 <div class="tlink"><a class="btreino" href="#treino" data-g="g10">✍️ Exercícios para treinar <span aria-hidden="true">→</span></a><span>integrais duplas com conferência</span></div>
 <div class="done-btn" data-done="regioes"></div>
 </section>
@@ -1099,6 +1113,13 @@ a.btreino:hover{filter:brightness(1.08)}
 <div class="ex" data-ex data-q="i36"><div class="q">Exemplo: calcule ∫₀¹ ∫<sub>√y</sub><sup>1</sup> e<sup>x³</sup> dx dy invertendo a ordem.</div>
 <ol><li>∫ e<sup>x³</sup> dx não tem primitiva elementar. Leia a região: 0 ≤ y ≤ 1 e √y ≤ x ≤ 1, ou seja, y ≤ x² com 0 ≤ x ≤ 1.</li><li>Na vertical: 0 ≤ x ≤ 1 e 0 ≤ y ≤ x². Nova integral: ∫₀¹ ∫₀<sup>x²</sup> e<sup>x³</sup> dy dx.</li><li>De dentro: e<sup>x³</sup> · y |₀<sup>x²</sup> = x² e<sup>x³</sup>.</li><li>De fora com u = x³ (du = 3x² dx): (1/3)∫₀¹ eᵘ du = (e − 1)/3 ≈ 0,573.</li></ol>
 <div class="ans">(e − 1)/3 ≈ 0,573</div></div>
+<h3 data-n="3">Exemplos da aula 17</h3>
+<p>No Exemplo 4 da aula, ∫₀¹ ∫ₓ¹ sen(y²) dy dx, a região é o triângulo entre y = x, y = 1 e o eixo y. Troque a setinha: na vertical os limites de dentro são x e 1 (ordem original, impossível de integrar); na horizontal são 0 e y (ordem invertida, que funciona).</p>
+<div class="qp-fig" data-fig="k_ex4"></div>
+<div class="ex" data-ex><div class="q">Exemplo 5 (aula 17): esboce a região e mude a ordem de integração: ∫₁² ∫₀<sup>ln x</sup> f(x, y) dy dx.</div>
+<ol><li>Leia a região: 1 ≤ x ≤ 2 e 0 ≤ y ≤ ln x. É a área embaixo da curva y = ln x, entre x = 1 e x = 2.</li><li>Pontos importantes: em x = 1, ln 1 = 0; em x = 2, ln 2 ≈ 0,69. Então y vai de 0 a ln 2.</li><li>Setinha horizontal: para cada y, ela entra na curva y = ln x (isolando x: <b>x = e<sup>y</sup></b>) e sai na reta x = 2.</li><li>Nova ordem: 0 ≤ y ≤ ln 2 e e<sup>y</sup> ≤ x ≤ 2.</li></ol>
+<div class="ans">∫₀<sup>ln 2</sup> ∫<sub>e<sup>y</sup></sub><sup>2</sup> f(x, y) dx dy</div></div>
+<div class="qp-fig" data-fig="k_ex5"></div>
 <div class="tlink"><a class="btreino" href="#treino" data-g="g10">✍️ Exercícios para treinar <span aria-hidden="true">→</span></a><span>integrais duplas com conferência</span></div>
 <div class="done-btn" data-done="inverter"></div>
 </section>
@@ -1162,9 +1183,14 @@ a.btreino:hover{filter:brightness(1.08)}
     <div class="fx"><span class="tag">Ponto crítico</span><div class="eq"><i>f<sub>x</sub></i> = <i>f<sub>y</sub></i> = 0</div><p>fatore, não divida</p></div>
     <div class="fx"><span class="tag">Teste da 2ª derivada</span><div class="eq"><i>D</i> = <i>f<sub>xx</sub>f<sub>yy</sub></i> − <i>f<sub>xy</sub></i>²</div><p>D&gt;0, f<sub>xx</sub>&gt;0: mín · D&gt;0, f<sub>xx</sub>&lt;0: máx · D&lt;0: sela · D=0: ?</p></div>
     <div class="fx"><span class="tag">Onda e Laplace</span><div class="eq" style="font-size:1rem"><i>u<sub>tt</sub></i> = <i>c</i>²<i>u<sub>xx</sub></i> · <i>T<sub>xx</sub></i> + <i>T<sub>yy</sub></i> = 0</div><p>verifique substituindo as derivadas</p></div>
-    <div class="fx"><span class="tag">Integral dupla</span><div class="eq">∬<sub>R</sub> f dA = ∫∫ f dy dx</div><p>Fubini: de dentro para fora, a outra letra congelada</p></div>
-    <div class="fx"><span class="tag">Tipo I e tipo II</span><div class="eq" style="font-size:1rem">∫ₐᵇ∫<sub>g₁(x)</sub><sup>g₂(x)</sup> f dy dx · ∫꜀ᵈ∫<sub>h₁(y)</sub><sup>h₂(y)</sup> f dx dy</div><p>limites de fora: números · área: f = 1</p></div>
-    <div class="fx"><span class="tag">Inverter a ordem</span><div class="eq" style="font-size:1rem">leia → desenhe → releia</div><p>nunca só troque dx por dy</p></div>
+    <div class="fx"><span class="tag">Integral dupla</span><div class="eq">∬<sub>R</sub> f dA = lim Σ Σ f(x*ᵢⱼ, y*ᵢⱼ) ΔA</div><dl class="legend"><dt>R</dt><dd>a região do plano xy (o "chão")</dd><dt>f(x*, y*)</dt><dd>altura da caixinha, medida num ponto da célula</dd><dt>ΔA</dt><dd>área da base de cada caixinha (Δx·Δy)</dd><dt>lim</dt><dd>com mais e mais caixinhas, a soma vira o volume exato</dd></dl></div>
+    <div class="fx"><span class="tag">Volume</span><div class="eq">V = ∬<sub>R</sub> f(x, y) dA</div><dl class="legend"><dt>V</dt><dd>volume entre o chão R e o teto z = f(x, y) (vale quando f ≥ 0)</dd><dt>f</dt><dd>o teto: isole o z da superfície</dd></dl></div>
+    <div class="fx"><span class="tag">Fubini · retângulo</span><div class="eq">∬<sub>R</sub> f dA = ∫ₐᵇ∫꜀ᵈ f dy dx = ∫꜀ᵈ∫ₐᵇ f dx dy</div><dl class="legend"><dt>a, b</dt><dd>limites de x (R = [a, b] × [c, d])</dd><dt>c, d</dt><dd>limites de y</dd><dt>dy dx</dt><dd>dy está dentro: integra em y primeiro, com x congelado (e vice-versa)</dd></dl></div>
+    <div class="fx"><span class="tag">Propriedades</span><div class="eq" style="font-size:1rem">∬(f ± g) = ∬f ± ∬g · ∬ c f = c ∬ f</div><dl class="legend"><dt>±</dt><dd>a integral da soma é a soma das integrais</dd><dt>c</dt><dd>constante: sai para fora da integral</dd></dl></div>
+    <div class="fx"><span class="tag">Região tipo I</span><div class="eq" style="font-size:1rem">∫ₐᵇ ∫<sub>g₁(x)</sub><sup>g₂(x)</sup> f dy dx</div><dl class="legend"><dt>a, b</dt><dd>onde a região começa e termina em x (números)</dd><dt>g₁(x)</dt><dd>curva de baixo: onde a setinha vertical entra</dd><dt>g₂(x)</dt><dd>curva de cima: onde a setinha sai</dd></dl></div>
+    <div class="fx"><span class="tag">Região tipo II</span><div class="eq" style="font-size:1rem">∫꜀ᵈ ∫<sub>h₁(y)</sub><sup>h₂(y)</sup> f dx dy</div><dl class="legend"><dt>c, d</dt><dd>onde a região começa e termina em y (números)</dd><dt>h₁(y)</dt><dd>curva da esquerda, escrita como x = h₁(y)</dd><dt>h₂(y)</dt><dd>curva da direita, x = h₂(y)</dd></dl></div>
+    <div class="fx"><span class="tag">Área</span><div class="eq">A(D) = ∬<sub>D</sub> 1 dA</div><dl class="legend"><dt>1</dt><dd>altura constante: o volume com altura 1 tem o mesmo número que a área</dd><dt>A(D)</dt><dd>área da região D (u.a.)</dd></dl></div>
+    <div class="fx"><span class="tag">Inverter a ordem</span><div class="eq" style="font-size:1rem">leia → desenhe → releia</div><dl class="legend"><dt>leia</dt><dd>transforme os limites dados em desigualdades (ex.: 0 ≤ x ≤ 1, x ≤ y ≤ 1)</dd><dt>desenhe</dt><dd>cada desigualdade é uma curva: esboce a região</dd><dt>releia</dt><dd>com a setinha na outra direção, escreva os limites novos; nunca só troque dx por dy</dd></dl></div>
   </div>
 </section>
 
@@ -1547,7 +1573,14 @@ const QUIZ=[
  ["No método das cascas, a faixa auxiliar é…", ["perpendicular ao eixo de rotação", "sempre vertical", "sempre horizontal", "paralela ao eixo de rotação"], 3, "Casca: faixa paralela ao eixo; disco: perpendicular."],
  ["Na integral de dentro ∫ x² dy, o resultado é…", ["x²y", "x³/3", "2x", "x²/2"], 0, "Em dy, x é constante: ∫ c dy = c·y."],
  ["Numa região do tipo I, os limites da integral de dentro são…", ["x de 0 a 1", "curvas de x (y = g₁(x) até g₂(x))", "sempre números", "curvas de y"], 1, "Tipo I: reta vertical → y vai da curva de baixo à de cima."],
- ["Por que inverter a ordem em ∫₀¹∫ₓ¹ sen(y²) dy dx?", ["Porque a região muda", "Não precisa inverter", "∫ sen(y²) dy não tem primitiva elementar", "Porque a resposta fica positiva"], 2, "Na outra ordem aparece y sen(y²), que sai por substituição."]
+ ["Por que inverter a ordem em ∫₀¹∫ₓ¹ sen(y²) dy dx?", ["Porque a região muda", "Não precisa inverter", "∫ sen(y²) dy não tem primitiva elementar", "Porque a resposta fica positiva"], 2, "Na outra ordem aparece y sen(y²), que sai por substituição."],
+ ["Se f(x, y) ≥ 0 em R, o que ∬_R f dA representa?", ["A área de R", "O volume do sólido entre R e a superfície z = f(x, y)", "O comprimento da curva", "A média de f"], 1, "Cada caixinha tem base ΔA e altura f; somando tudo, dá o volume embaixo da superfície."],
+ ["O Teorema de Fubini garante que, num retângulo e com f contínua…", ["só a ordem dy dx funciona", "a integral dupla vale zero", "as duas ordens de integração dão o mesmo resultado", "precisa dividir em duas integrais"], 2, "No retângulo, ∫∫ f dy dx = ∫∫ f dx dy. Escolha a ordem que der menos trabalho."],
+ ["A setinha VERTICAL atravessando a região indica que você vai integrar primeiro em…", ["x", "y", "tanto faz", "z"], 1, "Vertical = y varia: integral de dentro em dy, com limites nas curvas de baixo e de cima."],
+ ["Numa região tipo II, os limites da integral de dentro são…", ["números", "funções de x", "funções de y (x = h₁(y) até h₂(y))", "sempre 0 e 1"], 2, "Tipo II: setinha horizontal, x vai de uma curva da esquerda até uma da direita, escritas como x = h(y)."],
+ ["∬_D 1 dA é igual a…", ["0", "o volume de D", "a área de D", "o perímetro de D"], 2, "Integrar a constante 1 dá a área: é um sólido de altura 1 sobre D."],
+ ["Ao inverter ∫₁² ∫₀^(ln x) f dy dx, os limites de x ficam…", ["de 1 a 2", "de eʸ a 2", "de 0 a ln x", "de ln y a 2"], 1, "A curva y = ln x, isolando x, vira x = eʸ; a setinha horizontal sai na reta x = 2."],
+ ["Por que, na lista, o Ex 8 (e^(−x²) sobre o triângulo) se resolve com dy primeiro?", ["Porque é mais curto", "Porque ∫ e^(−x²) dx não tem primitiva elementar", "Porque a região é um retângulo", "Porque dá zero"], 1, "Em dy, e^(−x²) é constante e sai um fator x, que permite a substituição u = −x²."],
 ];
 let qa={};
 function renderQuiz(){ const box=document.getElementById('quizBox'); box.innerHTML=QUIZ.map((q,i)=>'<div class="qz" data-i="'+i+'"><b>'+(i+1)+'. '+q[0]+'</b><div class="opts">'+q[1].map((o,j)=>'<button data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why" hidden></div></div>').join('');
@@ -1785,5 +1818,8 @@ renderTreino();
 </script>
 <script src="../../dados/quadros-calc2.js?v=17" defer></script>
 <script src="../../js/quadro.js?v=9" data-materia="calc2" defer></script>
+<script src="../../js/hall-fig.js?v=4" defer></script>
+<script src="../../js/calc-fig.js?v=2" defer></script>
+<script src="../../dados/calc2-figs-conteudo.js?v=1" defer></script>
 </body>
 </html>
