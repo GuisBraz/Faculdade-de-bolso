@@ -1,0 +1,58 @@
+/* FACULDADE DE BOLSO · páginas inteiras com a estética do quadro (gelo, letra de mão, paleta Rostag) */
+@font-face{font-family:'FDB Kalam';font-weight:400;font-display:swap;src:url('../fonts/kalam-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'FDB Kalam';font-weight:700;font-display:swap;src:url('../fonts/kalam-latin-700-normal.woff2') format('woff2')}
+:root{--ink:#14254A;--ink2:#5B6B86;--line:#C9D6EA;--royal:#2453C7;--cel:#5AA9E6;--ouro:#B7791F;--ok:#14A38B;--bad:#C93C3C;--gelo:#F7F9FC;
+ --hand:'FDB Kalam',Kalam,"Segoe Print","Comic Sans MS",cursive;--ui:Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--ui);background-color:var(--gelo);
+ background-image:radial-gradient(rgba(20,37,74,.06) 1px,transparent 1.3px),linear-gradient(165deg,#FBFCFE 0%,#F3F7FC 55%,#ECF2FA 100%);background-size:14px 14px,100% 100%;background-attachment:fixed}
+a{color:var(--royal)}
+.qp-top{position:sticky;top:0;z-index:20;background:rgba(251,252,254,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.qp-top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 18px}
+.qp-top .bk{font-weight:700;text-decoration:none;font-size:.9rem;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);background:#fff;white-space:nowrap}
+.qp-top .bk:hover{border-color:var(--royal);color:var(--royal)}
+.qp-top .tt{flex:1;text-align:center;font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qp-wrap{max-width:900px;margin:0 auto;padding:26px 18px 40px;font-family:var(--hand);text-align:center;text-shadow:0 0 .6px rgba(20,37,74,.3)}
+.qp-eye{font:700 .74rem var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--royal)}
+.qp-h1{font-family:var(--hand);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:6px auto 4px;padding-bottom:8px;border-bottom:2px solid rgba(20,37,74,.45);width:fit-content}
+.qp-lede{color:var(--ink2);font-size:1.12rem;max-width:56ch;margin:8px auto 22px}
+/* cartões do índice */
+.qp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;text-align:left;margin-top:10px}
+.qp-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.7);border:2px solid var(--line);border-top:5px solid var(--royal);border-radius:14px;padding:14px 16px 12px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.qp-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,37,74,.1);border-color:var(--royal)}
+.qp-card .cn{font:800 .72rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--royal)}
+.qp-card .ct{font-family:var(--hand);font-weight:700;font-size:1.35rem;line-height:1.15}
+.qp-card .cl{font:500 .82rem/1.45 var(--ui);color:var(--ink2)}
+.qp-card .cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1.5px dashed var(--line);font:600 .78rem var(--ui)}
+.qp-card .bar{height:6px;border-radius:9px;background:#E3EAF4;overflow:hidden;margin-top:2px}.qp-card .bar i{display:block;height:100%;background:var(--ok)}
+.qp-card.soon{border-top-color:var(--ouro)}.qp-card.soon .cn{color:var(--ouro)}
+.qp-card.tr{border-top-color:var(--cel)}
+.pill{font:700 .72rem var(--ui);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:#DDF4EE;color:#0B7A67}.pill.w{background:#FBEFD9;color:#8A5A12}.pill.g{background:#E8EEFB;color:var(--royal)}
+/* índice dentro do capítulo */
+.qp-idx{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:4px auto 6px;max-width:760px}
+.qp-idx a,.qp-idx span{font:700 .8rem var(--ui);text-decoration:none;border-radius:8px;padding:4px 10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.qp-idx a.ok{border-color:var(--ok);color:#0B7A67;background:#EAF8F4}
+.qp-idx span{color:var(--ink2);border-style:dashed;background:transparent}
+.qp-leg{font:500 .8rem var(--ui);color:var(--ink2);margin-bottom:18px}
+/* cada atividade: um trecho de quadro, página inteiriça */
+.qp-at{padding:26px 6px 30px;border-top:2px dashed rgba(36,83,199,.28);scroll-margin-top:70px}
+.qp-at:first-of-type{border-top:0}
+.qp-at .ti{font-weight:700;font-size:1.75rem;line-height:1.15;margin:0 auto 4px;padding-bottom:6px;border-bottom:1.5px solid rgba(20,37,74,.45);width:fit-content}
+.qp-at .tg{font:700 .7rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
+.qp-at .en{background:#E8EEFB;border:1.5px dashed var(--royal);border-radius:12px;padding:10px 18px 12px;margin:10px auto 14px;font-size:1.14rem;line-height:1.55;max-width:62ch}
+.qp-at .en::before{content:"Enunciado";display:block;font:700 .66rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--royal);margin-bottom:4px}
+.qp-at .en .it{display:block}
+.qp-at .rs{font-weight:700;font-size:1.25rem;color:var(--royal);margin:16px auto 4px;width:fit-content;border-bottom:2px dashed rgba(36,83,199,.35)}
+.qp-at .gp{margin:12px auto 0;max-width:62ch}
+.qp-at .ln{font-size:1.16rem;line-height:1.55;margin:1px 0}
+.qp-at .lb{color:var(--royal);font-weight:700}
+.qp-at .nt{font-size:.98rem;color:var(--ink2)}
+.qp-at .fin{display:block;margin:18px auto 4px;padding:9px 20px;border:2.6px solid var(--ouro);border-radius:12px;background:rgba(183,121,31,.09);font-weight:700;font-size:1.2rem;width:fit-content;max-width:100%}
+.qp-at .ok{color:var(--ok);font-weight:700}.qp-at .no{color:var(--bad);font-weight:700}
+.qp-at sub,.qp-at sup{font-size:.7em}
+.qp-at img,.qp-at svg{display:block;margin:10px auto;max-width:100%}
+.qp-pend{margin:30px auto 0;max-width:62ch;border:2px dashed var(--line);border-radius:14px;padding:14px 18px;font-size:1.08rem;color:var(--ink2)}
+.qp-pend b{color:var(--ink)}
+.qp-foot{text-align:center;font:500 .82rem var(--ui);color:var(--ink2);padding:20px 16px 28px;border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
+@media print{.qp-top,.qp-idx,.qp-leg,.qp-pend{display:none}.qp-at{break-inside:avoid-page}body{background:#fff}}

@@ -71,6 +71,7 @@ window.FACULDADE = {
               ciclo: "Reações e estequiometria",
               atualizacoes: [
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
+                { data: "2026-12-05", texto: "Física I: Problemas resolvidos virou uma página de cartões, um por atividade do AVA (capítulos 2 a 11, com exemplos, problemas e prazo), cada um abrindo uma página inteiriça na estética do quadro. O treino no estilo da prova virou um cartão extra." },
                 { data: "2026-12-04", texto: "Exemplo da aula resolvido: niquelação de 11,74 g com 96,5 A (regra de três carga × massa, Q = 3,86·10⁴ C, Δt = 400 s)." },
                 { data: "2026-12-04", texto: "Constante e Lei de Faraday: a regra de três de Millikan × Avogadro (F = 9,6485·10⁴ C/mol), o enunciado da Lei de Faraday e a fórmula m = M·Q/(n·F)." },
                 { data: "2026-12-04", texto: "Estequiometria das reações eletroquímicas: elétrons por semi-reação (Na⁺, Cu²⁺, Al³⁺), Q = i·Δt, constante de Faraday (96 500 C), receita de bolo e exemplo resolvido da massa de Cu depositada." },
