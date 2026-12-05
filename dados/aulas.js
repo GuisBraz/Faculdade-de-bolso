@@ -132,6 +132,7 @@ window.FDB_AULAS = {
       ["solucoes", "Soluções", "Concentração em mol/L e diluição"],
       ["redox", "Oxirredução", "Nox, quem oxida e quem reduz"],
       ["pilhas", "Pilhas e baterias", "Ânodo, cátodo, fem e chumbo-ácido"],
+      ["eletrolise", "Eletrólise", "Célula eletrolítica, sinais dos polos, ígnea e aquosa"],
       ["ed3", "Estudo dirigido 3", "As 12 questões da lista resolvidas"]
     ] },
     temas: { 1: "Estrutura atômica e tabela periódica", 2: "Ligações químicas, geometria e forças intermoleculares", 3: "Reações, estequiometria, soluções e eletroquímica" },

@@ -651,6 +651,7 @@ body{font-size:1rem}
       <a href="#solucoes" data-m="solucoes">5 · Soluções</a>
       <a href="#redox" data-m="redox">6 · Oxirredução</a>
       <a href="#pilhas" data-m="pilhas">7 · Pilhas</a>
+      <a href="#eletrolise" data-m="eletrolise">8 · Eletrólise</a>
       <a href="#ed3" data-m="ed3">Estudo dirigido 3</a>
       <a href="#tabela">Tabela periódica</a>
       <a href="#lab">⚗️ Lab</a>
@@ -2473,6 +2474,101 @@ body{font-size:1rem}
   <div class="done-btn" data-done="pilhas"></div>
 </section>
 
+<!-- ============ M3 · ELETRÓLISE ============ -->
+<section class="view read" id="v-eletrolise" hidden>
+  <div class="eyebrow">Módulo 3 · 3ª prova</div>
+  <h2>Eletrólise: a pilha ao contrário</h2>
+  <p class="lede">Na pilha, uma reação que <b>quer</b> acontecer produz corrente elétrica. Na eletrólise é o contrário: uma <b>corrente elétrica de fora</b> obriga uma reação que <b>não quer</b> acontecer. É assim que se faz alumínio, cloro, soda cáustica, cromagem e zincagem eletrolítica.</p>
+
+  <div class="aula"><span class="k">Aula de 04/12 · o mapa da célula eletroquímica</span>
+    <p>Toda célula eletroquímica é de um de dois tipos. A diferença é o <b>sentido</b> da conversão de energia:</p>
+    <div class="tbl"><table>
+      <tr><th></th><th>Célula voltaica ou galvânica</th><th>Célula eletrolítica</th></tr>
+      <tr><td><b>Ocorre</b></td><td>oxirredução <b>espontânea</b></td><td>oxirredução <b>não espontânea</b></td></tr>
+      <tr><td><b>Energia livre</b></td><td><b>ΔG &lt; 0</b></td><td><b>ΔG &gt; 0</b></td></tr>
+      <tr><td><b>Corrente elétrica</b></td><td>é <b>produzida</b> pela reação</td><td><b>provoca</b> a reação</td></tr>
+      <tr><td><b>Conversão</b></td><td>química → elétrica</td><td>elétrica → química</td></tr>
+      <tr><td><b>Exemplo</b></td><td>pilha, bateria (descarregando)</td><td>eletrólise, bateria recarregando</td></tr>
+    </table></div>
+    <p>Pense numa cachoeira. A água <b>desce sozinha</b> e pode girar uma turbina: é a pilha (ΔG &lt; 0). Para fazer a água <b>subir</b> de volta, é preciso uma bomba gastando energia: é a eletrólise (ΔG &gt; 0), e a bomba é o gerador.</p>
+  </div>
+  <div class="cuid"><span class="k">ΔG e o E°<sub>cel</sub> são a mesma informação</span>ΔG = −n·F·E. Se o E°<sub>cel</sub> calculado der <b>positivo</b>, ΔG é negativo: a reação é espontânea e funciona como pilha. Se der <b>negativo</b>, ΔG é positivo: ela só acontece com eletrólise, e o gerador precisa fornecer <b>pelo menos</b> aquela tensão.</div>
+
+  <h3>O gerador no desenho</h3>
+  <div class="aula"><span class="k">Aula de 04/12 · representação de um gerador elétrico</span>
+    <p>No esquema de circuito, o gerador (pilha ou fonte) é desenhado com dois tracinhos paralelos:</p>
+    <div class="m1-def">
+      <div><span class="em">➕</span><b>Traço longo</b><span>Representa o polo <b>positivo (+)</b>. O eletrodo ligado nele é o <b>ânodo</b>.</span></div>
+      <div><span class="em">➖</span><b>Traço curto</b><span>Representa o polo <b>negativo (−)</b>. O eletrodo ligado nele é o <b>cátodo</b>.</span></div>
+    </div>
+  </div>
+  <svg viewBox="0 0 560 300" style="width:100%;max-width:560px;display:block;margin:12px auto" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Célula eletrolítica: gerador com traço longo positivo ligado ao ânodo e traço curto negativo ligado ao cátodo">
+  <defs><marker id="elA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14254A"/></marker></defs>
+  <path d="M150 110V50H262M298 50H410V110" fill="none" stroke="#14254A" stroke-width="2.5"/>
+  <line x1="266" y1="30" x2="266" y2="70" stroke="#14254A" stroke-width="3"/><text x="252" y="24" font-size="13" font-weight="700" fill="#C0392B">+</text>
+  <line x1="294" y1="40" x2="294" y2="60" stroke="#14254A" stroke-width="7"/><text x="300" y="24" font-size="15" font-weight="700" fill="#2453C7">−</text>
+  <text x="280" y="92" text-anchor="middle" font-size="12" fill="#14254A">gerador (fonte externa)</text>
+  <path d="M200 40H240" stroke="#14254A" stroke-width="2" marker-end="url(#elA)"/><text x="200" y="34" font-size="12" fill="#14254A">e⁻</text>
+  <path d="M320 40H360" stroke="#14254A" stroke-width="2" marker-end="url(#elA)"/><text x="350" y="34" font-size="12" fill="#14254A">e⁻</text>
+  <path d="M100 130V280H460V130" fill="none" stroke="#14254A" stroke-width="2.5"/>
+  <rect x="102" y="150" width="356" height="128" fill="#5AA9E6" opacity=".2"/>
+  <rect x="138" y="110" width="24" height="140" rx="3" fill="#F4D6D2" stroke="#C0392B" stroke-width="2"/>
+  <rect x="398" y="110" width="24" height="140" rx="3" fill="#DDE3EC" stroke="#2453C7" stroke-width="2"/>
+  <text x="128" y="200" text-anchor="end" font-size="13" font-weight="700" fill="#C0392B">ÂNODO (+)</text><text x="128" y="218" text-anchor="end" font-size="11" fill="#C0392B">oxidação</text>
+  <text x="432" y="200" font-size="13" font-weight="700" fill="#2453C7">CÁTODO (−)</text><text x="432" y="218" font-size="11" fill="#2453C7">redução</text>
+  <text x="250" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#2453C7">cátions →</text>
+  <text x="310" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#C0392B">← ânions</text>
+  <text x="280" y="270" text-anchor="middle" font-size="11" fill="#14254A">composto fundido (ígnea) ou dissolvido em água (aquosa)</text>
+</svg>
+  <p>Veja o caminho dos elétrons: o gerador <b>puxa</b> elétrons do ânodo pelo polo + e <b>empurra</b> esses elétrons para o cátodo pelo polo −. Por isso, no ânodo, alguém <b>perde</b> elétrons (oxidação) e, no cátodo, alguém <b>ganha</b> (redução). Dentro do líquido, os <b>cátions</b> (+) são atraídos pelo cátodo (−) e os <b>ânions</b> (−) pelo ânodo (+), como ímãs: cargas opostas se atraem.</p>
+
+  <h3>A pegadinha dos sinais</h3>
+  <div class="aula"><span class="k">Aula de 04/12 · o mapa dos eletrodos</span>
+    <p>O nome do eletrodo vem da <b>reação</b>, e isso nunca muda. O que muda é o <b>sinal</b>:</p>
+    <div class="tbl"><table>
+      <tr><th>Eletrodo</th><th>Sempre ocorre</th><th>Na pilha é</th><th>Na eletrólise é</th></tr>
+      <tr><td><b>Ânodo</b></td><td><b>oxidação</b></td><td>polo <b>−</b></td><td>polo <b>+</b></td></tr>
+      <tr><td><b>Cátodo</b></td><td><b>redução</b></td><td>polo <b>+</b></td><td>polo <b>−</b></td></tr>
+    </table></div>
+  </div>
+  <div class="cuid"><span class="k">Como não confundir</span>Decore só uma coisa: <b>ânodo = oxidação, cátodo = redução</b> (<b>vogal com vogal</b>: <b>Â</b>nodo e <b>O</b>xidação · <b>consoante com consoante</b>: <b>C</b>átodo e <b>R</b>edução). Os sinais você deduz: na pilha, o ânodo <b>solta</b> elétrons para o fio, então ele é o lado com sobra de elétrons (−). Na eletrólise, o gerador <b>puxa</b> elétrons do ânodo, então ele está ligado ao polo + do gerador.</div>
+
+  <h3>Os dois tipos de eletrólise</h3>
+  <div class="aula"><span class="k">Aula de 04/12 · ígnea e aquosa</span>
+    <p>A professora separou a eletrólise em dois casos, conforme o que está no recipiente.</p>
+  </div>
+  <div class="m1-def">
+    <div><span class="em">🔥</span><b>Eletrólise ígnea</b><span>O composto iônico é <b>derretido</b> (fundido), sem água. Só existem os íons dele, então eles mesmos reagem nos eletrodos. "Ígneo" vem de fogo: precisa de temperatura alta (o NaCl funde a 801 °C).</span></div>
+    <div><span class="em">💧</span><b>Eletrólise aquosa</b><span>O composto está <b>dissolvido em água</b>. Aí a <b>água também disputa</b> os eletrodos, e às vezes é ela que reage no lugar do íon. É preciso saber quem "ganha" a disputa.</span></div>
+  </div>
+  <div class="fx"><span class="tag">Eletrólise ígnea do NaCl (cloreto de sódio fundido)</span>
+    <div class="eq sl-ion">NaCl(l) → Na⁺ + Cl⁻ &nbsp;(fundir separa os íons)</div>
+    <div class="eq sl-ion">cátodo (−): &nbsp;Na⁺ + e⁻ → Na(l) &nbsp;&nbsp;(× 2)</div>
+    <div class="eq sl-ion">ânodo (+): &nbsp;2 Cl⁻ → Cl₂(g) + 2 e⁻</div>
+    <div class="eq sl-ion">global: &nbsp;2 NaCl(l) → 2 Na(l) + Cl₂(g)</div>
+    <dl class="legend"><dt>× 2</dt><dd>o ânodo solta 2 e⁻, então o cátodo precisa de 2 Na⁺: iguale os elétrons, como nas pilhas</dd><dt>uso</dt><dd>é assim que se produz sódio metálico. O alumínio também é feito por eletrólise ígnea (da alumina, Al₂O₃), e por isso gasta tanta energia elétrica</dd></dl></div>
+  <h3>Na aquosa: quem ganha a disputa com a água</h3>
+  <p>Com água presente, em cada eletrodo há dois candidatos: o íon e a própria água. A regra prática (a ordem de descarga) é:</p>
+  <div class="tbl"><table>
+    <tr><th>Eletrodo</th><th>Reage o íon</th><th>Reage a água no lugar</th><th>A reação da água</th></tr>
+    <tr><td><b>Cátodo (−)</b><br>disputa entre cátions</td><td>metais "comuns": Cu²⁺, Ag⁺, Ni²⁺, Zn²⁺, Fe²⁺… e o H⁺ dos ácidos</td><td>metais alcalinos (Li⁺, Na⁺, K⁺), alcalinoterrosos (Mg²⁺, Ca²⁺, Ba²⁺) e Al³⁺</td><td>2 H₂O + 2 e⁻ → H₂(g) + 2 OH⁻</td></tr>
+    <tr><td><b>Ânodo (+)</b><br>disputa entre ânions</td><td>ânions sem oxigênio: Cl⁻, Br⁻, I⁻ (e o OH⁻)</td><td>ânions com oxigênio (SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻) e o F⁻</td><td>2 H₂O → O₂(g) + 4 H⁺ + 4 e⁻</td></tr>
+  </table></div>
+  <div class="cuid"><span class="k">Por que é assim</span>É a mesma tabela de potenciais das pilhas. Na⁺ (−2,71 V) e Al³⁺ (−1,66 V) estão muito <b>embaixo</b>: têm pouquíssima vontade de receber elétrons, e a água (−0,83 V) ganha deles. Já Cu²⁺ (+0,34 V) e Ag⁺ (+0,80 V) estão bem acima da água e ganham a disputa no cátodo.</div>
+  <div class="ex" data-ex><div class="q">Exemplo: eletrólise aquosa do NaCl (a salmoura). O que se forma em cada eletrodo e o que sobra na solução?</div>
+    <ol><li><b>Quem está no recipiente:</b> Na⁺ e Cl⁻ do sal e a água.</li><li><b>Cátodo (−):</b> a disputa é entre Na⁺ e água. O Na⁺ é alcalino e perde: reage a água, 2 H₂O + 2 e⁻ → H₂(g) + 2 OH⁻. Sai gás hidrogênio.</li><li><b>Ânodo (+):</b> a disputa é entre Cl⁻ e água. O Cl⁻ não tem oxigênio e ganha: 2 Cl⁻ → Cl₂(g) + 2 e⁻. Sai gás cloro.</li><li><b>O que sobra:</b> os Na⁺ ficaram na água, e agora há OH⁻ que veio do cátodo: a solução vira <b>NaOH</b>, a soda cáustica.</li><li><b>Global:</b> 2 NaCl + 2 H₂O → H₂ + Cl₂ + 2 NaOH. É o processo da indústria de cloro-soda.</li></ol>
+    <div class="ans">cátodo: H₂(g) · ânodo: Cl₂(g) · solução: NaOH</div></div>
+  <div class="ex" data-ex><div class="q">Exemplo: eletrólise aquosa do CuSO₄ (sulfato de cobre). O que se forma em cada eletrodo?</div>
+    <ol><li><b>Quem está no recipiente:</b> Cu²⁺, SO₄²⁻ e a água.</li><li><b>Cátodo (−):</b> o Cu²⁺ é um metal comum, ganha da água: Cu²⁺ + 2 e⁻ → Cu(s). O cobre se deposita no eletrodo (é a base da <b>galvanoplastia</b>, que reveste peças com metal).</li><li><b>Ânodo (+):</b> o SO₄²⁻ tem oxigênio e perde para a água: 2 H₂O → O₂(g) + 4 H⁺ + 4 e⁻. Sai gás oxigênio.</li><li><b>O que sobra:</b> H⁺ com SO₄²⁻: a solução fica com ácido sulfúrico.</li></ol>
+    <div class="ans">cátodo: Cu(s) depositado · ânodo: O₂(g) · solução: H₂SO₄</div></div>
+  <div class="curio">
+    <div><span class="em">🔩</span><b>Zincagem eletrolítica</b><span>A peça de aço vai no <b>cátodo (−)</b> de um banho com íons Zn²⁺: Zn²⁺ + 2 e⁻ → Zn sobre a peça. Cromagem e niquelação seguem a mesma ideia.</span></div>
+    <div><span class="em">🔋</span><b>Recarregar uma bateria</b><span>É uma eletrólise: o carregador força a reação da pilha a andar de trás para frente (veja o modelo 3D da bateria em Pilhas).</span></div>
+    <div><span class="em">🥫</span><b>Alumínio</b><span>Só sai por eletrólise ígnea da alumina. Por isso reciclar latinha economiza cerca de 95 % da energia.</span></div>
+  </div>
+  <div class="done-btn" data-done="eletrolise"></div>
+</section>
+
 <!-- ============ M3 · ESTUDO DIRIGIDO 3 ============ -->
 <section class="view read" id="v-ed3" hidden>
   <div class="eyebrow">Módulo 3 · Lista da professora</div>
@@ -3058,7 +3154,7 @@ function renderQuiz(){ const box=$('quizBox'); box.innerHTML=QUIZ.map((q,i)=>'<d
 function score(){ const n=Object.keys(qa).length, ok=Object.entries(qa).filter(([i,j])=>QUIZ[i][2]===j).length; $('scoreTxt').textContent=ok+' certas · '+n+' de '+QUIZ.length+' respondidas'+(n===QUIZ.length?(ok>=12?' · mandou bem!':ok>=9?' · quase lá':' · revise os módulos'):'') }
 
 /* ========= progresso e rotas ========= */
-const MODS=[['materia','Matéria e elementos','Substâncias, misturas e símbolos'],['modelos','Modelos atômicos','De Dalton a Schrödinger, Rutherford e as partículas'],['luz','Luz e fótons','c = λν, E = hν e o efeito fotoelétrico'],['bohr','Átomo de Bohr','Órbitas, saltos e as linhas do hidrogênio'],['quanticos','Números quânticos','n, l, mₗ, mₛ e os orbitais em 3D'],['config','Configuração eletrônica','Pauling, Hund, Pauli, íons e exceções'],['periodicas','Propriedades periódicas','Raio, ionização, afinidade e Z efetiva'],['ed1','Estudo dirigido 1','Índice das 18 questões e treino'],['ligacoes','Ligação iônica','Octeto, Lewis, fórmulas e energia de rede'],['covalente','Ligação covalente','Estruturas de Lewis, carga formal, polaridade e entalpia'],['geometria','Geometria molecular','RPENV, arranjo, forma e polaridade em 3D'],['intermol','Forças intermoleculares','London, dipolo, ligação de H e ponto de ebulição'],['ed2','Estudo dirigido 2','As 17 questões resolvidas'],['reacoes','Reações e equações','Anatomia da equação, conservação da massa e balanceamento'],['massa','Massa molar e mol','u, g/mol, Avogadro e massa molecular'],['conv','Transformações','gramas ↔ mol ↔ partículas e os exercícios da aula'],['esteq','Estequiometria','Limitante, excesso, pureza e rendimento'],['solucoes','Soluções','Concentração em mol/L e diluição'],['redox','Oxirredução','Nox, quem oxida e quem reduz'],['pilhas','Pilhas e baterias','Ânodo, cátodo, fem e chumbo-ácido'],['ed3','Estudo dirigido 3','As 12 questões da lista resolvidas']];
+const MODS=[['materia','Matéria e elementos','Substâncias, misturas e símbolos'],['modelos','Modelos atômicos','De Dalton a Schrödinger, Rutherford e as partículas'],['luz','Luz e fótons','c = λν, E = hν e o efeito fotoelétrico'],['bohr','Átomo de Bohr','Órbitas, saltos e as linhas do hidrogênio'],['quanticos','Números quânticos','n, l, mₗ, mₛ e os orbitais em 3D'],['config','Configuração eletrônica','Pauling, Hund, Pauli, íons e exceções'],['periodicas','Propriedades periódicas','Raio, ionização, afinidade e Z efetiva'],['ed1','Estudo dirigido 1','Índice das 18 questões e treino'],['ligacoes','Ligação iônica','Octeto, Lewis, fórmulas e energia de rede'],['covalente','Ligação covalente','Estruturas de Lewis, carga formal, polaridade e entalpia'],['geometria','Geometria molecular','RPENV, arranjo, forma e polaridade em 3D'],['intermol','Forças intermoleculares','London, dipolo, ligação de H e ponto de ebulição'],['ed2','Estudo dirigido 2','As 17 questões resolvidas'],['reacoes','Reações e equações','Anatomia da equação, conservação da massa e balanceamento'],['massa','Massa molar e mol','u, g/mol, Avogadro e massa molecular'],['conv','Transformações','gramas ↔ mol ↔ partículas e os exercícios da aula'],['esteq','Estequiometria','Limitante, excesso, pureza e rendimento'],['solucoes','Soluções','Concentração em mol/L e diluição'],['redox','Oxirredução','Nox, quem oxida e quem reduz'],['pilhas','Pilhas e baterias','Ânodo, cátodo, fem e chumbo-ácido'],['eletrolise','Eletrólise','Célula eletrolítica, sinais, ígnea e aquosa'],['ed3','Estudo dirigido 3','As 12 questões da lista resolvidas']];
 let done={};
 function load(){ try{ done=JSON.parse(localStorage.getItem('qg-done')||'{}'); qa=JSON.parse(localStorage.getItem('qg-quiz')||'{}') }catch(e){} }
 function save(){ try{ localStorage.setItem('qg-done',JSON.stringify(done)); localStorage.setItem('qg-quiz',JSON.stringify(qa)) }catch(e){} }
@@ -3069,7 +3165,7 @@ function renderProg(){ const n=MODS.filter(m=>done[m[0]]).length; $('progtxt').t
   document.querySelectorAll('[data-done]').forEach(d=>{ const k=d.dataset.done, i=MODS.findIndex(m=>m[0]===k), nx=MODS[i+1];
     d.innerHTML='<button class="'+(done[k]?'isdone':'')+'">'+(done[k]?'✓ Estudado':'Marcar como estudado')+'</button>'+(nx?'<a href="#'+nx[0]+'">Próximo: '+nx[1]+' →</a>':'<a href="#lab">Agora vá para o laboratório de descobertas →</a>');
     d.querySelector('button').onclick=()=>{ done[k]=!done[k]; save(); renderProg() } }) }
-const VIEWS=['inicio','materia','modelos','luz','bohr','quanticos','config','periodicas','ed1','ligacoes','covalente','geometria','intermol','ed2','reacoes','massa','conv','esteq','solucoes','redox','pilhas','ed3','tabela','lab','quiz','cola'];
+const VIEWS=['inicio','materia','modelos','luz','bohr','quanticos','config','periodicas','ed1','ligacoes','covalente','geometria','intermol','ed2','reacoes','massa','conv','esteq','solucoes','redox','pilhas','eletrolise','ed3','tabela','lab','quiz','cola'];
 function route(){ let h=location.hash.slice(1); if(h==='mol'){ history.replaceState(null,'','#massa'); h='massa' } if(!VIEWS.includes(h))h='inicio';
   VIEWS.forEach(v=>$('v-'+v).hidden=v!==h);
   document.querySelectorAll('#nav a').forEach(a=>{ const on=a.getAttribute('href')==='#'+h; a.classList.toggle('on',on); if(on)a.scrollIntoView({block:'nearest',inline:'center'}) });
