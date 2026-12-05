@@ -2666,12 +2666,22 @@ body{font-size:1rem}
   <p>A carga do íon diz quantos elétrons cada átomo precisa. Por isso, com a mesma corrente e o mesmo tempo, sai muito mais sódio (em mols) do que alumínio.</p>
   <div class="fx"><span class="tag">Carga elétrica</span><div class="eq">Q = i · Δt</div>
     <dl class="legend"><dt>Q</dt><dd>carga elétrica que passou pelo circuito, em coulombs (C)</dd><dt>i</dt><dd>corrente elétrica, em ampères (A)</dd><dt>Δt</dt><dd>intervalo de tempo, em <b>segundos</b> (s): converta minutos e horas antes!</dd></dl></div>
-  <div class="fx"><span class="tag">Constante de Faraday</span><div class="eq">1 mol de e⁻ = 96 500 C</div>
-    <dl class="legend"><dt>F</dt><dd>carga de 1 mol de elétrons (6,02·10²³ × 1,6·10⁻¹⁹ C ≈ 96 500 C). É a ponte entre a eletricidade (C) e a química (mol).</dd></dl></div>
+  <h3>Constante e Lei de Faraday</h3>
+  <p><b>De onde vem a constante:</b> Millikan mediu a carga de <b>um</b> elétron. Multiplicando pelo número de elétrons de <b>um mol</b> (Avogadro), sai a carga de um mol de elétrons. É uma regra de três:</p>
+  <div class="tbl"><table>
+    <tr><th>Número de e⁻</th><th>Carga elétrica</th></tr>
+    <tr><td>1</td><td>1,60218 · 10⁻¹⁹ C</td></tr>
+    <tr><td>6,02214 · 10²³ mol⁻¹</td><td>F</td></tr>
+  </table></div>
+  <div class="fx"><span class="tag">Constante de Faraday</span><div class="eq">F = 9,6485 · 10⁴ C·mol⁻¹ ≈ 96 500 C/mol</div>
+    <dl class="legend"><dt>F</dt><dd>o módulo da carga elétrica de <b>um mol de elétrons</b> (9,65 · 10⁴ C·mol⁻¹). É a ponte entre a eletricidade (C) e a química (mol).</dd></dl></div>
+  <div class="cuid"><span class="k">Lei de Faraday</span>A massa de substância produzida num eletrodo é <b>proporcional à carga elétrica</b> que circula na cela eletrolítica <b>e à massa molar</b> dessa substância. Em outras palavras: dobrou a carga (mais corrente ou mais tempo), dobra a massa; metal mais "pesado" por mol, mais gramas pela mesma carga.</div>
+  <div class="fx"><span class="tag">Lei de Faraday em uma linha</span><div class="eq">m = (M · Q) / (n · F) = (M · i · Δt) / (n · F)</div>
+    <dl class="legend"><dt>m</dt><dd>massa formada no eletrodo (g)</dd><dt>M</dt><dd>massa molar da substância (g/mol)</dd><dt>Q</dt><dd>carga que passou (C) = i · Δt</dd><dt>n</dt><dd>número de elétrons da semi-reação (Na⁺: 1, Cu²⁺: 2, Al³⁺: 3)</dd><dt>F</dt><dd>96 500 C/mol</dd></dl></div>
   <div class="cuid"><span class="k">Analogia: a torneira de elétrons</span>A corrente é a vazão da torneira (quantos coulombs por segundo) e o tempo é quanto tempo ela fica aberta. Q = i · Δt é o volume total que caiu no balde. Dividindo por 96 500, você descobre quantos "baldes de 1 mol de e⁻" encheu. A semi-reação diz quantos baldes cada mol de metal consome.</div>
   <div class="ofi"><span class="k">Receita de bolo</span>① Converta o tempo para segundos → ② Q = i · Δt → ③ n(e⁻) = Q / 96 500 → ④ pela semi-reação, n(metal) = n(e⁻) / (nº de e⁻) → ⑤ massa = n · M.</div>
   <div class="ex" data-ex><div class="q">Exemplo: numa eletrólise de CuSO₄, uma corrente de 5 A passa durante 1 930 s. Qual a massa de cobre depositada no cátodo? (Cu = 63,5 g/mol; 1 mol de e⁻ = 96 500 C)</div>
-    <ol><li><b>Tempo em segundos:</b> já está, Δt = 1 930 s.</li><li><b>Carga:</b> Q = i · Δt = 5 · 1 930 = 9 650 C.</li><li><b>Mols de elétrons:</b> n(e⁻) = 9 650 / 96 500 = 0,1 mol de e⁻.</li><li><b>Semi-reação:</b> Cu²⁺ + 2 e⁻ → Cu. 2 mol de e⁻ formam 1 mol de Cu, então n(Cu) = 0,1 / 2 = 0,05 mol.</li><li><b>Massa:</b> m = 0,05 · 63,5 = 3,175 g ≈ 3,18 g de Cu.</li></ol>
+    <ol><li><b>Tempo em segundos:</b> já está, Δt = 1 930 s.</li><li><b>Carga:</b> Q = i · Δt = 5 · 1 930 = 9 650 C.</li><li><b>Mols de elétrons:</b> n(e⁻) = 9 650 / 96 500 = 0,1 mol de e⁻.</li><li><b>Semi-reação:</b> Cu²⁺ + 2 e⁻ → Cu. 2 mol de e⁻ formam 1 mol de Cu, então n(Cu) = 0,1 / 2 = 0,05 mol.</li><li><b>Massa:</b> m = 0,05 · 63,5 = 3,175 g ≈ 3,18 g de Cu.</li><li><b>Conferindo com a fórmula:</b> m = (63,5 · 9 650) / (2 · 96 500) = 3,175 g ✓</li></ol>
     <div class="ans">m(Cu) ≈ 3,18 g</div></div>
   <div class="curio">
     <div><span class="em">🔩</span><b>Zincagem eletrolítica</b><span>A peça de aço vai no <b>cátodo (−)</b> de um banho com íons Zn²⁺: Zn²⁺ + 2 e⁻ → Zn sobre a peça. Cromagem e niquelação seguem a mesma ideia.</span></div>
