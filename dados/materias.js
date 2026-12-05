@@ -71,6 +71,7 @@ window.FACULDADE = {
               ciclo: "Reações e estequiometria",
               atualizacoes: [
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
+                { data: "2026-12-04", texto: "Galvanização (niquelação): eletrólise de NiSO₄(aq) com ânodo de Ni(s), semi-reações, soma zero (a corrente só transporta Ni do ânodo para o cátodo) e animação 2D." },
                 { data: "2026-12-04", texto: "Refino do cobre: animação da visão dos átomos (slide da professora) — Cu⁰ → Cu²⁺ → Cu⁰ no cátodo, Au/Ag/Pt formando a lama anódica e Fe/Zn/Ni ficando em solução." },
                 { data: "2026-12-04", texto: "Eletrólise aquosa · aplicações: refino eletrolítico do cobre (ânodo de cobre impuro perde massa, cátodo de cobre puro ganha, E°red Cu > E°red H₂O, lama anódica) com simulação 2D interativa (passos, corrente, velocidade, impurezas)." },
                 { data: "2026-12-04", texto: "Eletrólise: modelo 3D interativo da célula de Downs (6 passos, íons andando, Cl₂ subindo pelo funil, Na líquido indo ao reservatório, botão para tirar o anteparo) e o exemplo da aula da solução aquosa de NaF com tabela de E°red e animação 2D." },
