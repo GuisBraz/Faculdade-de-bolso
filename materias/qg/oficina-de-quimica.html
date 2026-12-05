@@ -2655,6 +2655,24 @@ body{font-size:1rem}
   </table></div>
   <p style="text-align:center"><img src="img/niquelacao.gif?v=1" alt="Animação da niquelação: Ni sai do ânodo, viaja como Ni2+ e forma a camada sobre a peça" loading="lazy" style="max-width:100%;border-radius:12px;border:1px solid #d6deea"></p>
   <div class="cuid"><span class="k">Soma zero: o que isso quer dizer</span>A <b>corrente apenas transporta Ni do ânodo para o cátodo</b>. Para cada Ni²⁺ que deposita na peça, entra outro Ni²⁺ vindo do ânodo, então a concentração da solução não muda. É o mesmo truque do refino do cobre: o ânodo é ativo e se gasta.</div>
+  <h3>Estequiometria das reações eletroquímicas</h3>
+  <p>Até aqui a pergunta era <i>o que</i> se forma em cada eletrodo. Agora é <b>quanto</b> se forma. A chave está nos elétrons da semi-reação: eles funcionam como a "moeda" da eletrólise.</p>
+  <div class="tbl"><table>
+    <tr><th>Semi-reação</th><th>Para formar 1 mol do metal…</th></tr>
+    <tr><td>Na⁺(aq) + e⁻ → Na(s)</td><td>gasta <b>1 mol de e⁻</b></td></tr>
+    <tr><td>Cu²⁺(aq) + 2 e⁻ → Cu(s)</td><td>gasta <b>2 mol de e⁻</b></td></tr>
+    <tr><td>Al³⁺(aq) + 3 e⁻ → Al(s)</td><td>gasta <b>3 mol de e⁻</b></td></tr>
+  </table></div>
+  <p>A carga do íon diz quantos elétrons cada átomo precisa. Por isso, com a mesma corrente e o mesmo tempo, sai muito mais sódio (em mols) do que alumínio.</p>
+  <div class="fx"><span class="tag">Carga elétrica</span><div class="eq">Q = i · Δt</div>
+    <dl class="legend"><dt>Q</dt><dd>carga elétrica que passou pelo circuito, em coulombs (C)</dd><dt>i</dt><dd>corrente elétrica, em ampères (A)</dd><dt>Δt</dt><dd>intervalo de tempo, em <b>segundos</b> (s): converta minutos e horas antes!</dd></dl></div>
+  <div class="fx"><span class="tag">Constante de Faraday</span><div class="eq">1 mol de e⁻ = 96 500 C</div>
+    <dl class="legend"><dt>F</dt><dd>carga de 1 mol de elétrons (6,02·10²³ × 1,6·10⁻¹⁹ C ≈ 96 500 C). É a ponte entre a eletricidade (C) e a química (mol).</dd></dl></div>
+  <div class="cuid"><span class="k">Analogia: a torneira de elétrons</span>A corrente é a vazão da torneira (quantos coulombs por segundo) e o tempo é quanto tempo ela fica aberta. Q = i · Δt é o volume total que caiu no balde. Dividindo por 96 500, você descobre quantos "baldes de 1 mol de e⁻" encheu. A semi-reação diz quantos baldes cada mol de metal consome.</div>
+  <div class="ofi"><span class="k">Receita de bolo</span>① Converta o tempo para segundos → ② Q = i · Δt → ③ n(e⁻) = Q / 96 500 → ④ pela semi-reação, n(metal) = n(e⁻) / (nº de e⁻) → ⑤ massa = n · M.</div>
+  <div class="ex" data-ex><div class="q">Exemplo: numa eletrólise de CuSO₄, uma corrente de 5 A passa durante 1 930 s. Qual a massa de cobre depositada no cátodo? (Cu = 63,5 g/mol; 1 mol de e⁻ = 96 500 C)</div>
+    <ol><li><b>Tempo em segundos:</b> já está, Δt = 1 930 s.</li><li><b>Carga:</b> Q = i · Δt = 5 · 1 930 = 9 650 C.</li><li><b>Mols de elétrons:</b> n(e⁻) = 9 650 / 96 500 = 0,1 mol de e⁻.</li><li><b>Semi-reação:</b> Cu²⁺ + 2 e⁻ → Cu. 2 mol de e⁻ formam 1 mol de Cu, então n(Cu) = 0,1 / 2 = 0,05 mol.</li><li><b>Massa:</b> m = 0,05 · 63,5 = 3,175 g ≈ 3,18 g de Cu.</li></ol>
+    <div class="ans">m(Cu) ≈ 3,18 g</div></div>
   <div class="curio">
     <div><span class="em">🔩</span><b>Zincagem eletrolítica</b><span>A peça de aço vai no <b>cátodo (−)</b> de um banho com íons Zn²⁺: Zn²⁺ + 2 e⁻ → Zn sobre a peça. Cromagem e niquelação seguem a mesma ideia.</span></div>
     <div><span class="em">🔋</span><b>Recarregar uma bateria</b><span>É uma eletrólise: o carregador força a reação da pilha a andar de trás para frente (veja o modelo 3D da bateria em Pilhas).</span></div>

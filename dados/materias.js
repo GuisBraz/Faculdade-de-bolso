@@ -71,6 +71,7 @@ window.FACULDADE = {
               ciclo: "Reações e estequiometria",
               atualizacoes: [
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
+                { data: "2026-12-04", texto: "Estequiometria das reações eletroquímicas: elétrons por semi-reação (Na⁺, Cu²⁺, Al³⁺), Q = i·Δt, constante de Faraday (96 500 C), receita de bolo e exemplo resolvido da massa de Cu depositada." },
                 { data: "2026-12-04", texto: "Galvanização (niquelação): eletrólise de NiSO₄(aq) com ânodo de Ni(s), semi-reações, soma zero (a corrente só transporta Ni do ânodo para o cátodo) e animação 2D." },
                 { data: "2026-12-04", texto: "Refino do cobre: animação da visão dos átomos (slide da professora) — Cu⁰ → Cu²⁺ → Cu⁰ no cátodo, Au/Ag/Pt formando a lama anódica e Fe/Zn/Ni ficando em solução." },
                 { data: "2026-12-04", texto: "Eletrólise aquosa · aplicações: refino eletrolítico do cobre (ânodo de cobre impuro perde massa, cátodo de cobre puro ganha, E°red Cu > E°red H₂O, lama anódica) com simulação 2D interativa (passos, corrente, velocidade, impurezas)." },
