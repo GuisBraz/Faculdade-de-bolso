@@ -32,7 +32,8 @@
     let t = 0, run = !!def.dur && def.auto !== false, last = performance.now(), vis = false, S = def.init ? def.init(P) : {};
     const btn = (lab, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.onclick = fn; ct.appendChild(b); return b; };
     let bp, ts;
-    if (def.dur) {
+    if (def.loop) { run = true; bp = btn('⏸ Pausar', () => { run = !run; bp.textContent = run ? '⏸ Pausar' : '▶ Animar'; }); btn('↺ Do início', () => { t = 0; S = def.init ? def.init(P) : {}; }); }
+    if (def.dur && !def.loop) {
       bp = btn(run ? '⏸ Pausar' : '▶ Animar', () => { if (t >= def.dur) t = 0; run = !run; bp.textContent = run ? '⏸ Pausar' : '▶ Animar'; });
       btn('↺ Do início', () => { t = 0; S = def.init ? def.init(P) : {}; run = true; bp.textContent = '⏸ Pausar'; });
       const l = document.createElement('label'); l.innerHTML = 't <input type="range" min="0" max="' + def.dur + '" step="0.01" value="0"> <span></span>'; ct.appendChild(l);
@@ -41,7 +42,7 @@
     (def.params || []).forEach(p => {
       const l = document.createElement('label'); l.innerHTML = p.l + ' <input type="range" min="' + p.min + '" max="' + p.max + '" step="' + p.st + '" value="' + p.v + '"> <b></b>';
       const i = l.querySelector('input'), o = l.querySelector('b'); const show = () => o.textContent = F(+i.value, p.d === undefined ? 1 : p.d) + (p.u ? ' ' + p.u : '');
-      i.oninput = () => { P[p.id] = +i.value; show(); if (def.init && def.reinit !== false) { S = def.init(P); if (def.dur) { t = 0; run = true; bp.textContent = '⏸ Pausar'; } } };
+      i.oninput = () => { P[p.id] = +i.value; show(); if (def.init && def.reinit !== false) { S = def.init(P); if (def.dur || def.loop) { t = 0; run = true; bp.textContent = '⏸ Pausar'; } } };
       show(); ct.appendChild(l);
     });
     (def.toggles || []).forEach(tg => { P[tg.id] = tg.v; const b = btn(tg.l(tg.v), () => { P[tg.id] = !P[tg.id]; b.textContent = tg.l(P[tg.id]); b.classList.toggle('on', P[tg.id]); }); b.classList.toggle('on', tg.v); });
@@ -52,7 +53,8 @@
     new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting), { rootMargin: '100px' }).observe(el);
     (function loop(n) {
       requestAnimationFrame(loop); const dt = Math.min(.05, (n - last) / 1000); last = n; if (!vis) return;
-      if (def.dur && run) { t += dt * (def.speed || 1); if (def.step) def.step(P, S, dt * (def.speed || 1), t); if (t >= def.dur) { t = def.dur; run = false; bp.textContent = '▶ Animar'; } if (ts) ts.value = t; }
+      if (def.loop && run) { t += dt; if (def.step) def.step(P, S, dt, t); }
+      if (def.dur && !def.loop && run) { t += dt * (def.speed || 1); if (def.step) def.step(P, S, dt * (def.speed || 1), t); if (t >= def.dur) { t = def.dur; run = false; bp.textContent = '▶ Animar'; } if (ts) ts.value = t; }
       if (ts) ts.parentNode.querySelector('span').textContent = F(t, 2) + ' s';
       g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
       def.draw(g, W, H, P, t, S);
