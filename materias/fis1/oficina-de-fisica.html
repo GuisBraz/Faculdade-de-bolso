@@ -1880,6 +1880,18 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
     <div class="eq"><i>K</i> = ½ · <i>I</i><sub>cm</sub> · ω² + ½ · <i>M</i> · <i>v</i><sub>cm</sub>²</div>
     <dl class="legend"><dt>1º termo</dt><dd>energia de girar em torno do centro</dd><dt>2º termo</dt><dd>energia de andar</dd><dt>importante</dt><dd>quem rola divide a energia entre andar e girar, por isso anda mais devagar que um bloco deslizando sem atrito</dd></dl>
   </div>
+  <h3>Como o professor montou (aula de 07/12)</h3>
+  <p>Quando a roda dá um giro de ângulo θ, o ponto de contato P percorre no chão o mesmo comprimento do arco: <b>s = θ·R</b>. Dividindo pelo tempo, a velocidade do centro fica <b>v<sub>cm</sub> = ω·R</b>. O professor mostrou o rolamento como a <b>soma de dois movimentos</b>:</p>
+  <div class="tbl"><table><tr><th>Movimento</th><th>Topo</th><th>Centro</th><th>Ponto P (chão)</th></tr>
+    <tr><td><b>Rotação pura</b> (gira sem andar)</td><td>+v<sub>cm</sub></td><td>0</td><td>−v<sub>cm</sub></td></tr>
+    <tr><td><b>Translação pura</b> (anda sem girar)</td><td>v<sub>cm</sub></td><td>v<sub>cm</sub></td><td>v<sub>cm</sub></td></tr>
+    <tr><td><b>Rolamento</b> (soma)</td><td><b>2v<sub>cm</sub></b></td><td>v<sub>cm</sub></td><td><b>0</b></td></tr></table></div>
+  <div class="qp-fig" data-fig="f_rol"></div>
+  <p><b>Energia cinética no rolamento, pelo ponto P.</b> Como P está parado, a roda está, naquele instante, girando em torno de P. Então K = ½·I<sub>P</sub>·ω². Pelo <b>teorema dos eixos paralelos</b>, I<sub>P</sub> = I<sub>cm</sub> + M·R² (h = R, a distância do centro até P):</p>
+  <div class="fx"><span class="tag">Dedução do quadro · K no rolamento</span>
+    <div class="eq"><i>K</i> = ½ (<i>I</i><sub>cm</sub> + <i>MR</i>²) ω² = ½ <i>I</i><sub>cm</sub>ω² + ½ <i>MR</i>²ω²</div><div class="eq">fazendo <i>v</i> = ω<i>R</i>: &nbsp;<i>K</i> = ½ <i>I</i><sub>cm</sub>ω² + ½ <i>M</i><i>v</i><sub>cm</sub>²</div>
+    <dl class="legend"><dt>I_P</dt><dd>momento de inércia em relação ao ponto de contato P</dd><dt>I_cm + MR²</dt><dd>teorema dos eixos paralelos: o eixo foi do centro até P, a uma distância h = R</dd><dt>MR²ω²</dt><dd>como ωR = v_cm, vira Mv_cm²: a parte de "andar"</dd></dl>
+  </div>
   <h3>Descendo a rampa: quem chega primeiro?</h3>
   <p>Solte um aro, um disco e uma esfera maciça da mesma rampa. Todos rolam sem deslizar. Pela conservação da energia (m·g·h vira as duas parcelas de K), a aceleração ao longo da rampa é:</p>
   <div class="fx"><span class="tag">Fórmula 14.3 · rolando numa rampa de ângulo θ</span>
@@ -1914,6 +1926,20 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
     <div class="eq"><i>L</i> = <i>I</i> · ω</div>
     <dl class="legend"><dt>compare</dt><dd>p = m·v: massa vira I, velocidade vira ω</dd><dt>dica</dt><dd>é essa forma que você usa em quase todo problema de corpo rígido (roda, disco, patinadora)</dd></dl>
   </div>
+  <h3>A dedução do quadro (aula de 07/12)</h3>
+  <p><b>2ª Lei de Newton para rotações.</b> O professor partiu da versão linear e fez o mesmo caminho para o momento angular:</p>
+  <div class="fx"><span class="tag">Linear → angular</span>
+    <div class="eq"><i>F</i>⃗<sub>R</sub> = <span class="fr"><span><i>d</i><i>p</i>⃗</span><span><i>dt</i></span></span> = <i>m</i> <span class="fr"><span><i>d</i><i>v</i>⃗</span><span><i>dt</i></span></span> ⇒ <i>F</i>⃗ = <i>m</i><i>a</i>⃗</div>
+    <div class="eq"><span class="fr"><span><i>d</i>ℓ⃗</span><span><i>dt</i></span></span> = <i>m</i> ( <i>r</i>⃗ × <span class="fr"><span><i>d</i><i>v</i>⃗</span><span><i>dt</i></span></span> + <span class="fr"><span><i>d</i><i>r</i>⃗</span><span><i>dt</i></span></span> × <i>v</i>⃗ ) = <i>m</i> ( <i>r</i>⃗ × <i>a</i>⃗ + <i>v</i>⃗ × <i>v</i>⃗ )</div>
+    <div class="eq"><i>v</i>⃗ × <i>v</i>⃗ = 0 &nbsp;⇒&nbsp; <span class="fr"><span><i>d</i>ℓ⃗</span><span><i>dt</i></span></span> = <i>r</i>⃗ × <i>m</i><i>a</i>⃗ = <i>r</i>⃗ × <i>F</i>⃗<sub>R</sub> &nbsp;⇒&nbsp; <b>τ⃗<sub>R</sub> = dℓ⃗/dt</b></div>
+    <dl class="legend"><dt>regra do produto</dt><dd>derivar ℓ⃗ = m(r⃗ × v⃗) é como derivar um produto: deriva o 1º e mantém o 2º, mais mantém o 1º e deriva o 2º</dd><dt>dv⃗/dt</dt><dd>é a aceleração a⃗</dd><dt>dr⃗/dt</dt><dd>é a velocidade v⃗</dd><dt>v⃗ × v⃗ = 0</dt><dd>produto vetorial de um vetor com ele mesmo é zero (sen 0° = 0)</dd></dl>
+  </div>
+  <p><b>Sistema de partículas.</b> O momento angular total é a soma dos de cada partícula: <b>L⃗ = ℓ⃗₁ + ℓ⃗₂ + … + ℓ⃗ₙ = Σ ℓ⃗ᵢ</b>, e a derivada também se soma: dL⃗/dt = Σ dℓ⃗ᵢ/dt.</p>
+  <p><b>Corpo rígido.</b> Cada pedacinho gira em círculo com v = ω·r (v perpendicular a r, então sen θ = 1):</p>
+  <div class="fx"><span class="tag">Dedução do quadro · L = I·ω</span>
+    <div class="eq"><i>L</i> = Σ <i>r</i> · <i>m</i><i>v</i> = Σ <i>r</i> · <i>m</i> · ω<i>r</i> = Σ <i>m</i><i>r</i>² ω = ω · ( Σ <i>m</i>ᵢ<i>r</i>ᵢ² ) = <b><i>I</i> · ω</b></div>
+    <dl class="legend"><dt>ω</dt><dd>sai para fora da soma porque todos os pedaços do corpo rígido giram com o mesmo ω</dd><dt>Σ mᵢrᵢ²</dt><dd>é exatamente a definição do momento de inércia I</dd></dl>
+  </div>
   <div class="tbl"><table>
     <tr><th>Translação</th><th>Rotação</th></tr>
     <tr><td>massa m</td><td>momento de inércia I</td></tr>
@@ -1942,6 +1968,8 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
     <div class="eq">τ⃗<sub>ext</sub> = 0 &nbsp;⇒&nbsp; <i>L</i>⃗ = constante</div><div class="eq"><i>I</i>ᵢ · ωᵢ = <i>I</i>f · ωf</div>
     <dl class="legend"><dt>condição</dt><dd>torque <b>externo</b> resultante nulo (forças internas não contam, como no momento linear)</dd><dt>patinadora</dt><dd>braços recolhidos: I diminui, então ω aumenta na mesma proporção</dd><dt>energia</dt><dd>K = ½Iω² <b>não</b> se conserva necessariamente: ao puxar os braços, ela faz trabalho com os músculos e K aumenta</dd></dl>
   </div>
+  <div class="cuid"><span class="k">Como o professor escreveu</span>Se o torque externo = 0, temos L = constante: <b>L⃗ᵢ = L⃗<sub>f</sub></b>, ou seja, <b>I₀ω₀ = I<sub>f</sub>ω<sub>f</sub></b>. Vem direto de τ⃗ = dL⃗/dt: se o torque é zero, a derivada de L é zero, então L não muda.</div>
+  <div class="qp-fig" data-fig="f_cons"></div>
   <div class="cuid"><span class="k">Receita</span>① Confira se não há torque externo em relação ao eixo (atrito no eixo desprezível, forças passando pelo eixo). ② Escreva L antes = L depois, somando I·ω de cada parte que gira (com sinal do sentido). ③ Peças que "grudam" ou "chegam" (uma pessoa pulando num carrossel, um disco caindo sobre outro): o I do conjunto final é a soma dos I. Uma partícula que chega andando contribui com r⊥·m·v.</div>
   <div class="ofi"><span class="k">Onde você vê isso</span>O salto do mergulhador (encolhe o corpo para dar mais giros), o gato que cai sempre de pé, a roda de bicicleta girando que fica "firme" na mão, e o pião que não tomba enquanto gira. É também por isso que o <b>giroscópio</b> (11-9) não cai: o peso produz um torque que não derruba o eixo, só faz ele <b>girar de lado</b> devagar (precessão), com velocidade Ω = M·g·r/(I·ω).</div>
   <div class="ex" data-ex><div class="q">Exemplo: uma patinadora gira a 2,0 rad/s com os braços abertos, com I = 3,0 kg·m². Ela recolhe os braços e o momento de inércia cai para 1,2 kg·m². Qual a nova velocidade angular? A energia cinética se conservou?</div>
@@ -2564,5 +2592,7 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../dados/cola-explica.js" defer></script>
 <script src="../../dados/quadros-fis1.js?v=5" defer></script>
 <script src="../../js/quadro.js?v=9" data-materia="fis1" defer></script>
+<script src="../../js/hall-fig.js?v=4" defer></script>
+<script src="../../dados/fis1-figs-conteudo.js?v=1" defer></script>
 </body>
 </html>
