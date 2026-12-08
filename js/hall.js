@@ -39,7 +39,7 @@
   function atividade(k, it, tag) {
     const en = (it.enun || '').replace(/(\S)\u20D7/g, '<span class="vt">$1</span>').split('\n').map(x => '<span class="it">' + x + '</span>').join('');
     return '<section class="qp-at" id="' + k + '"><div class="ti">' + (it.titulo || nome(k)) + '</div>' + (tag ? '<div class="tg">' + tag + '</div>' : '') +
-      '<div class="en">' + en + '</div>' + [].concat(it.fig || []).map(f => '<div class="qp-fig" data-fig="' + f + '"></div>').join('') + '<div class="rs">Resposta:</div>' +
+      '<div class="en">' + en + '</div>' + [].concat(it.fig || []).map(f => f.startsWith('img:') ? '<img src="' + f.slice(4) + '" alt="figura da questão" style="max-width:100%;border-radius:10px;border:1.5px solid #C9D6EA;background:#fff">' : '<div class="qp-fig" data-fig="' + f + '"></div>').join('') + '<div class="rs">Resposta:</div>' +
       grupos(it).map(g => '<div class="gp">' + g.map(linha).join('') + '</div>').join('') +
       '<div class="fin">' + it.resp + '</div></section>';
   }
