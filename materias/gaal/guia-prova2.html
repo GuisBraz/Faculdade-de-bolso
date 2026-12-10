@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAAL · Guia da 2ª prova: retas e planos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" type="image/png" href="../../icons/logo-favicon-64.png">
+<style>
+:root{--gelo:#F4F7FA;--royal:#2453C7;--celeste:#5AA9E6;--ouro:#B7791F;--ink:#1B2A4A;--ink2:#56657D;--ok:#2E8B57;--bad:#C0392B;--line:#D5DEE8}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EEF3;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--royal)}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+header.top{background:var(--royal);color:#fff;padding:26px 16px 22px;text-align:center}
+header.top .eye{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:6px 0 6px;font:700 30px/1.2 Kalam,cursive}
+header.top p{margin:0 auto;max-width:640px;opacity:.95}
+header.top .back{display:inline-block;margin-top:10px;color:#fff;opacity:.85;font-size:14px}
+nav.chips{position:sticky;top:0;z-index:5;background:#E9EEF3;padding:10px 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--line)}
+nav.chips a{text-decoration:none;background:#fff;border:1.5px solid var(--celeste);color:var(--royal);padding:3px 12px;border-radius:20px;font-size:14px;font-weight:600}
+section{margin-top:28px}
+h2{font:700 26px/1.2 Kalam,cursive;color:var(--royal);text-align:center;margin:0 0 4px}
+.lede{text-align:center;color:var(--ink2);max-width:680px;margin:0 auto 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h3{margin:0 0 6px;font:700 21px/1.25 Kalam,cursive;color:var(--ink)}
+.tag{display:inline-block;background:var(--royal);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;font-weight:700;margin-right:6px;vertical-align:2px}
+.kw{background:#EEF5FC;border-left:4px solid var(--celeste);border-radius:6px;padding:6px 10px;margin:8px 0;font-size:15px}
+.ideia{font-size:15.5px}
+ol.rec{margin:8px 0;padding-left:22px}ol.rec li{margin:3px 0}
+.erro{background:#FDF1EF;border-left:4px solid var(--bad);border-radius:6px;padding:6px 10px;margin:8px 0;font-size:15px}
+.conf{background:#EEF7F1;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:8px 0;font-size:15px}
+table.t{border-collapse:collapse;margin:8px auto;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+table.t th{background:#EEF5FC;color:var(--royal)}
+.vt{position:relative;display:inline-block;font-style:italic}
+.vt::before{content:"";position:absolute;left:5%;right:5%;top:-.06em;border-top:1.5px solid currentColor}
+.vt::after{content:"";position:absolute;right:2%;top:-.24em;border:.17em solid transparent;border-left:.3em solid currentColor;border-right:0}
+.vt sub{font-style:normal}
+/* figuras 3D */
+.fig3{position:relative;background:var(--gelo);border:1px solid var(--line);border-radius:12px;margin:10px auto;max-width:520px}
+.fig3 canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.fig3 .dica{position:absolute;right:8px;bottom:6px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.8);padding:0 6px;border-radius:6px}
+.fig3 .leg{position:absolute;left:8px;top:6px;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px;line-height:1.45}
+/* quadro */
+.q{background:var(--gelo);border-radius:14px;padding:18px 14px;font-family:Kalam,cursive;text-align:center;font-size:17.5px;line-height:1.55;margin:14px 0;border:1px solid var(--line)}
+.q h3{font:700 23px/1.2 Kalam,cursive;color:var(--royal);margin:0 0 6px}
+.q .en{background:#fff;border:2px solid var(--celeste);border-radius:10px;padding:10px 14px;margin:0 auto 10px;max-width:660px;font-family:Inter,sans-serif;font-size:15px;text-align:left;line-height:1.6}
+.q .en .c{text-align:center;display:block;margin:4px 0}
+.q .en .it{display:block;margin:3px 0}
+.q .rc{color:var(--royal);margin-bottom:6px}
+.q .st{margin:12px 0 3px;font-weight:700}
+.q .n{display:inline-block;width:25px;height:25px;border-radius:50%;background:var(--royal);color:#fff;font-size:14px;line-height:25px;margin-right:6px}
+.q .fx{display:inline-block;border:1.5px solid var(--celeste);border-radius:6px;padding:0 8px;font-size:15px;color:var(--royal);margin:2px 4px;font-weight:400}
+.q .l{margin:2px 0}
+.q .nt{font-size:14.5px;color:#7A8597}
+.q .az{color:var(--royal)}.q .ok{color:var(--ok)}.q .no{color:var(--bad)}
+.q .duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.q .duo>div{border:2px dashed var(--celeste);border-radius:10px;padding:6px 10px;min-width:200px;flex:1;max-width:320px}
+.q .fim{display:inline-block;border:3px solid var(--ouro);background:#FFF8EC;color:var(--ouro);border-radius:12px;padding:6px 18px;font-size:20px;font-weight:700;margin-top:10px}
+.q .item{border-top:2px dashed var(--celeste);margin-top:16px;padding-top:10px}
+.q .it-t{font-weight:700;font-size:19px;color:var(--ink)}
+.q .rtag{display:inline-block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;background:#EEF5FC;color:var(--royal);border:1px solid var(--celeste);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.mat{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 14px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:0 8px;margin:4px 0;vertical-align:middle}
+.chave{display:inline-block;border-left:2px solid var(--ink);border-radius:10px 0 0 10px;padding:0 0 0 10px;text-align:left;margin:4px 0}
+/* treino */
+details{margin:8px 0;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+details summary{cursor:pointer;color:var(--royal);font-weight:600;font-size:14.5px}
+/* quiz */
+.qz{margin:12px 0}
+.qz .p{font-weight:600;margin-bottom:6px}
+.qz button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;margin:5px 0;cursor:pointer;color:var(--ink)}
+.qz button:hover{border-color:var(--celeste)}
+.qz button.cer{border-color:var(--ok);background:#EEF7F1}
+.qz button.err{border-color:var(--bad);background:#FDF1EF}
+.qz .fb{font-size:14.5px;margin-top:4px;display:none}
+#placar{text-align:center;font-weight:700;color:var(--royal)}
+/* cola */
+.cola{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.cola>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.cola b.t{display:block;color:var(--royal);font:700 18px Kalam,cursive;margin-bottom:2px}
+.cola .f{display:block;text-align:center;font-family:Kalam,cursive;font-size:17px;margin:4px 0;color:var(--ink)}
+.cola .ex{display:block;font-size:13.5px;color:var(--ink2)}
+footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eye">GAAL · 2ª prova · Módulo 2</div>
+  <h1>Retas e planos: aprender a resolver a prova</h1>
+  <p>A prova resolvida da professora tem 5 questões e 15 itens, e eles se repetem em <b>10 receitas</b>. Primeiro o kit básico, depois cada receita do zero, a prova inteira resolvida no quadro, treino com resposta escondida, quiz e cola.</p>
+  <a class="back" href="oficina-de-gaal.html">← voltar para a Oficina de GAAL</a>
+</header>
+<nav class="chips"><a href="#kit">Kit básico</a><a href="#receitas">10 receitas</a><a href="#prova">Prova resolvida</a><a href="#treino">Treino</a><a href="#quiz">Quiz</a><a href="#cola">Cola</a></nav>
+<div class="wrap">
+
+<!-- ================= KIT ================= -->
+<section id="kit">
+<h2>O kit básico</h2>
+<p class="lede">Tudo na prova sai de dois "documentos": o <b>vetor diretor</b> da reta e o <b>vetor normal</b> do plano. Saber ler esses dois é metade da prova.</p>
+
+<div class="card">
+<h3>Reta = ponto + direção</h3>
+<p class="ideia">Pense num <b>trilho</b>: você precisa de um lugar para começar (um ponto P₀) e de uma direção para andar (o diretor {{v}}). O t é "quantos passos" você deu: cada valor de t é um ponto da reta.</p>
+<div class="q" style="margin:8px 0">
+<div class="l">(x, y, z) = <span class="az">(0, 1, −2)</span> + t<span class="ok">(1, 2, 1)</span></div>
+<div class="duo"><div><b class="az">ponto P₀</b><div class="l">o que vem sozinho</div><div class="nt">(0, 1, −2)</div></div><div><b class="ok">diretor {{v}}</b><div class="l">o que multiplica o t</div><div class="nt">(1, 2, 1)</div></div></div>
+<div class="l">Ponto genérico (paramétrica): <span class="chave">x = 0 + t<br>y = 1 + 2t<br>z = −2 + t</span></div>
+<div class="nt">"ponto genérico" = qualquer ponto da reta, escrito com t. Ele é a chave de 3 receitas.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Plano = normal + número</h3>
+<p class="ideia">Pense numa <b>mesa</b>: o vetor normal {{n}} é uma perna em pé, perpendicular ao tampo. No plano ax + by + cz = d, a normal está de graça nos números das letras.</p>
+<div class="q" style="margin:8px 0">
+<div class="l"><span class="az">3</span>x <span class="az">− 1</span>y <span class="az">+ 1</span>z = 1 → {{n}} = <span class="az">(3, −1, 1)</span></div>
+<div class="nt">o d (do lado direito) não entra na normal; ele só "empurra" a mesa para cima ou para baixo</div>
+<div class="l">Montar um plano: <span class="fx">a(x − x₀) + b(y − y₀) + c(z − z₀) = 0</span></div>
+<div class="nt">precisa só de <b>uma normal</b> (a, b, c) e de <b>um ponto</b> (x₀, y₀, z₀) do plano</div>
+</div>
+<div class="fig3" data-scene="kit"><canvas width="520" height="340"></canvas><div class="leg"><span style="color:#2453C7">■</span> plano · <span style="color:#B7791F">→</span> normal {{n}} · <span style="color:#2E8B57">—</span> reta e diretor {{v}}</div><div class="dica">arraste para girar</div></div>
+</div>
+
+<div class="card">
+<h3>As três contas que aparecem em tudo</h3>
+<table class="t">
+<tr><th>Conta</th><th>Como faz</th><th>Dá o quê</th><th>Usa para</th></tr>
+<tr><td>Escalar {{u}}·{{v}}</td><td>multiplica posição por posição e soma</td><td>um <b>número</b></td><td>ângulo; testar perpendicular (= 0)</td></tr>
+<tr><td>Vetorial {{u}} × {{v}}</td><td>determinante com i, j, k na 1ª linha</td><td>um <b>vetor</b> perpendicular aos dois</td><td>achar a normal de um plano</td></tr>
+<tr><td>Misto [{{u}}, {{v}}, {{w}}]</td><td>determinante 3×3 com os três vetores</td><td>um <b>número</b> (volume)</td><td>coplanares (= 0) e distância entre reversas</td></tr>
+</table>
+<div class="q" style="margin:8px 0">
+<div class="st"><span class="n">×</span>Vetorial sem errar sinal <span class="fx">i(…) − j(…) + k(…)</span></div>
+<div class="mat"><span class="az">i</span><span class="az">j</span><span class="az">k</span><span>1</span><span>2</span><span>1</span><span>3</span><span>−1</span><span>1</span></div>
+<div class="l">i: tampe a coluna do i → (2·1 − 1·(−1)) = 3</div>
+<div class="l">j: tampe a coluna do j → (1·1 − 1·3) = −2 → <span class="no">troca o sinal</span> → +2</div>
+<div class="l">k: tampe a coluna do k → (1·(−1) − 2·3) = −7</div>
+<div class="fim">(3, 2, −7)</div>
+<div class="nt">conferência: o resultado · cada vetor tem que dar 0 → (3, 2, −7)·(1, 2, 1) = 3 + 4 − 7 = 0 ✓</div>
+</div>
+<p class="ideia"><b>Norma (tamanho):</b> ‖{{v}}‖ = √(a² + b² + c²). Ex.: ‖(1, 2, 1)‖ = √6. <b>Proporcionais</b> (paralelos) = um é múltiplo do outro, como (3, −3, 3) e (1, −1, 1).</p>
+</div>
+</section>
+
+<!-- ================= RECEITAS ================= -->
+<section id="receitas">
+<h2>As 10 receitas</h2>
+<p class="lede">Cada uma tem as palavras do enunciado que denunciam qual é, a ideia em uma frase, o passo a passo, onde costuma dar errado e como conferir. O número da questão da prova onde ela caiu está na etiqueta.</p>
+
+<div class="card" id="r1">
+<h3><span class="tag">R1</span>O ponto pertence à reta? <span class="nt" style="font:13px Inter">· Q2a</span></h3>
+<div class="kw"><b>Palavras:</b> "o ponto A pertence à reta r? Justifique"</div>
+<p class="ideia"><b>Ideia:</b> estar na reta é existir <b>um mesmo número de passos t</b> que leva até A nas três coordenadas ao mesmo tempo.</p>
+<ol class="rec"><li>Iguale A ao ponto genérico: uma equação para x, uma para y, uma para z.</li><li>Ache o t de cada equação.</li><li>Os três t são iguais → <b>pertence</b>. Algum diferente → <b>não pertence</b> (sistema impossível).</li></ol>
+<div class="erro"><b>Erro comum:</b> achar t só pela 1ª equação e parar. Tem que testar as três.</div>
+<div class="fig3" data-scene="r1"><canvas width="520" height="300"></canvas><div class="leg">A (vermelho) fora da reta r</div><div class="dica">arraste para girar</div></div>
+</div>
+
+<div class="card" id="r2">
+<h3><span class="tag">R2</span>O ponto pertence ao plano? <span class="nt" style="font:13px Inter">· Q4a</span></h3>
+<div class="kw"><b>Palavras:</b> "o ponto A pertence ao plano π? Justifique"</div>
+<p class="ideia"><b>Ideia:</b> o plano é uma "regra" que os pontos dele obedecem. Teste se A obedece.</p>
+<ol class="rec"><li>Substitua as coordenadas de A no lado esquerdo da equação do plano.</li><li>Deu igual ao d → <b>pertence</b>. Deu diferente → <b>não pertence</b>.</li></ol>
+<div class="conf"><b>Bônus:</b> o número que sobra (no Q4: 10 − 1 = 9) já aparece de novo no cálculo da distância (R9).</div>
+</div>
+
+<div class="card" id="r3">
+<h3><span class="tag">R3</span>Interseção reta × plano <span class="nt" style="font:13px Inter">· Q1a</span></h3>
+<div class="kw"><b>Palavras:</b> "mostre que são concorrentes", "calcule o ponto P = r ∩ π", "onde a reta fura o plano"</div>
+<p class="ideia"><b>Ideia:</b> o ponto P está na reta (então tem a cara do ponto genérico) <b>e</b> obedece à equação do plano. Junte as duas coisas.</p>
+<ol class="rec"><li>Escreva o ponto genérico da reta (x, y, z com t).</li><li>Substitua x, y, z na equação do plano → sobra uma equação só em t.</li><li>Resolva o t e coloque de volta no ponto genérico → P.</li></ol>
+<div class="kw"><b>Por que "concorrentes"?</b> Se {{v}}·{{n}} ≠ 0, a reta não está deitada no plano, então fura ele em um ponto. Se a equação em t der "0 = número", a reta é paralela (não fura); se der "0 = 0", a reta está dentro do plano.</div>
+<div class="fig3" data-scene="r3"><canvas width="520" height="320"></canvas><div class="leg">reta r furando o plano π em P</div><div class="dica">arraste para girar</div></div>
+<div class="conf"><b>Conferir:</b> substitua P na equação do plano: tem que dar o d.</div>
+</div>
+
+<div class="card" id="r4">
+<h3><span class="tag">R4</span>Interseção plano × plano (vira uma reta) <span class="nt" style="font:13px Inter">· Q3a</span></h3>
+<div class="kw"><b>Palavras:</b> "equação paramétrica da reta r = π₁ ∩ π₂"</div>
+<p class="ideia"><b>Ideia:</b> duas folhas que se cortam fazem um vinco, que é uma reta. Os pontos do vinco obedecem às duas equações: é um sistema com 2 equações e 3 letras, então sobra uma letra livre, que vira o t.</p>
+<ol class="rec"><li>Monte o sistema com as duas equações.</li><li>Some ou subtraia para <b>sumir uma letra</b> (no Q3, somar faz o z sumir).</li><li>Escreva duas letras em função da terceira (y = 2 − x e z = x − 1).</li><li>Faça a letra livre = t → paramétrica.</li></ol>
+<div class="fig3" data-scene="r4"><canvas width="520" height="320"></canvas><div class="leg">π₁ e π₂ se cortam na reta r</div><div class="dica">arraste para girar</div></div>
+<div class="conf"><b>Conferir:</b> o diretor tem que ser paralelo a {{n}}₁ × {{n}}₂. No Q3: (1, −1, 1) e (3, −3, 3) são proporcionais ✓. E o ponto (t = 0) tem que satisfazer as duas equações.</div>
+</div>
+
+<div class="card" id="r5">
+<h3><span class="tag">R5</span>Achar um plano: a normal sai do vetorial <span class="nt" style="font:13px Inter">· Q1b, Q3c, Q5b</span></h3>
+<div class="kw"><b>Palavras:</b> "equação geral do plano que contém r e é perpendicular a π", "…perpendicular a π₁ e a π₂", "…contém r e é paralelo a s"</div>
+<p class="ideia"><b>Ideia:</b> o plano precisa de um ponto e de uma normal. Cada frase do enunciado te dá um vetor que fica <b>deitado</b> no plano; com dois vetores deitados, a normal é o <b>vetorial</b> deles (o vetorial é perpendicular aos dois).</p>
+<table class="t">
+<tr><th>A frase diz…</th><th>vetor que fica deitado no plano</th><th>e dá um ponto?</th></tr>
+<tr><td>"contém a reta r"</td><td>{{v}}<sub>r</sub></td><td>sim, o P₀ de r</td></tr>
+<tr><td>"é paralelo à reta s"</td><td>{{v}}<sub>s</sub></td><td>não</td></tr>
+<tr><td>"é perpendicular ao plano π"</td><td>{{n}}<sub>π</sub> (a perna da outra mesa deita nesta)</td><td>não</td></tr>
+<tr><td>"passa pelos pontos A e B"</td><td>AB = B − A</td><td>sim, A</td></tr>
+</table>
+<ol class="rec"><li>Leia cada frase e anote o vetor deitado (pela tabela).</li><li>Normal = vetorial dos dois vetores deitados.</li><li>Se der um vetor com fator comum, simplifique: (3, −3, 3) → (1, −1, 1).</li><li>Pegue um ponto (da reta ou o dado) e monte a(x − x₀) + b(y − y₀) + c(z − z₀) = 0.</li><li>Abra os parênteses → equação geral.</li></ol>
+<div class="fig3" data-scene="r5"><canvas width="520" height="320"></canvas><div class="leg">plano novo (dourado) contém r e fica em pé sobre π (azul)</div><div class="dica">arraste para girar</div></div>
+<div class="erro"><b>Erro comum:</b> usar {{n}}<sub>π</sub> como normal do plano novo. "Perpendicular a π" quer dizer que a normal de π <b>deita</b> no plano novo, não que ela é a normal dele.</div>
+<div class="conf"><b>Conferir:</b> normal · cada vetor deitado = 0, e o ponto usado satisfaz a equação.</div>
+</div>
+
+<div class="card" id="r6">
+<h3><span class="tag">R6</span>Reta perpendicular a um plano <span class="nt" style="font:13px Inter">· Q4b</span></h3>
+<div class="kw"><b>Palavras:</b> "reta que passa por A e é perpendicular ao plano π"</div>
+<p class="ideia"><b>Ideia:</b> a reta fica em pé sobre a mesa, igual à perna. Então o diretor <b>é</b> a normal. Não tem conta.</p>
+<ol class="rec"><li>Diretor = {{n}}<sub>π</sub> (os números das letras do plano).</li><li>Ponto = A.</li><li>Escreva a paramétrica: x = x<sub>A</sub> + at, y = y<sub>A</sub> + bt, z = z<sub>A</sub> + ct.</li></ol>
+<div class="fig3" data-scene="r6"><canvas width="520" height="320"></canvas><div class="leg">reta por A na direção da normal; o pé dela no plano é o ponto mais perto</div><div class="dica">arraste para girar</div></div>
+</div>
+
+<div class="card" id="r7">
+<h3><span class="tag">R7</span>Reta por A perpendicular a uma reta r (e a distância de A até r) <span class="nt" style="font:13px Inter">· Q2b, Q2c</span></h3>
+<div class="kw"><b>Palavras:</b> "reta que passa por A e é perpendicular a r", "calcule dist(A, r)"</div>
+<p class="ideia"><b>Ideia:</b> procure o ponto M de r que fica "de frente" para A. O segmento AM tem que formar 90° com r, ou seja, {{AM}} · {{v}}<sub>r</sub> = 0. O tamanho de AM é a distância.</p>
+<ol class="rec"><li>M = ponto genérico de r (com t).</li><li>{{AM}} = M − A (fica com t).</li><li>Imponha {{AM}} · {{v}}<sub>r</sub> = 0 → acha o t.</li><li>Coloque o t em {{AM}} → esse é o diretor da reta procurada; o ponto é A.</li><li>dist(A, r) = ‖{{AM}}‖.</li></ol>
+<div class="fig3" data-scene="r7"><canvas width="520" height="320"></canvas><div class="leg">M é o pé da perpendicular; AM ⟂ r e |AM| = distância</div><div class="dica">arraste para girar</div></div>
+<div class="erro"><b>Erro comum:</b> usar um diretor "qualquer perpendicular" a {{v}}<sub>r</sub>. Existem infinitos; só o {{AM}} faz a reta <b>encontrar</b> r.</div>
+<div class="conf"><b>Atalho para conferir a distância:</b> dist(A, r) = ‖{{AP₀}} × {{v}}<sub>r</sub>‖ / ‖{{v}}<sub>r</sub>‖.</div>
+</div>
+
+<div class="card" id="r8">
+<h3><span class="tag">R8</span>Ângulos (sempre entre 0° e 90°) <span class="nt" style="font:13px Inter">· Q1c, Q3b</span></h3>
+<div class="kw"><b>Palavras:</b> "calcule o ângulo entre…"</div>
+<table class="t">
+<tr><th>Entre</th><th>Use</th><th>Fórmula</th></tr>
+<tr><td>reta e reta</td><td>os dois diretores</td><td>cos θ = |{{v}}₁·{{v}}₂| / (‖{{v}}₁‖‖{{v}}₂‖)</td></tr>
+<tr><td>plano e plano</td><td>as duas normais</td><td>cos θ = |{{n}}₁·{{n}}₂| / (‖{{n}}₁‖‖{{n}}₂‖)</td></tr>
+<tr><td><b>reta e plano</b></td><td>diretor e normal</td><td><b>sen</b> θ = |{{v}}·{{n}}| / (‖{{v}}‖‖{{n}}‖)</td></tr>
+</table>
+<p class="ideia"><b>Por que seno na reta × plano?</b> A conta com {{v}} e {{n}} mede o ângulo entre a reta e a <b>perna da mesa</b>. Mas a pergunta é o ângulo com o <b>tampo</b>, que é o que falta para 90°. E cos(90° − θ) = sen θ.</p>
+<div class="fig3" data-scene="r8"><canvas width="520" height="320"></canvas><div class="leg">θ (reta × tampo) + ângulo (reta × normal) = 90°</div><div class="dica">arraste para girar</div></div>
+<div class="erro"><b>Erro comum:</b> esquecer o módulo no numerador (o ângulo passaria de 90°) ou usar cos na reta × plano.</div>
+</div>
+
+<div class="card" id="r9">
+<h3><span class="tag">R9</span>Distância de ponto a plano <span class="nt" style="font:13px Inter">· Q4c</span></h3>
+<div class="kw"><b>Palavras:</b> "calcule dist(A, π)"</div>
+<div class="q" style="margin:6px 0"><div class="l"><span class="fx">dist(A, π) = |a x₀ + b y₀ + c z₀ − d| / √(a² + b² + c²)</span></div><div class="nt">plano escrito como ax + by + cz = d · A = (x₀, y₀, z₀)</div></div>
+<p class="ideia"><b>Ideia:</b> o numerador é "o quanto A desobedece a equação" (o mesmo número da R2); o denominador corrige pelo tamanho da normal.</p>
+<div class="erro"><b>Erro comum:</b> sinal do d. Se o plano está como ax + by + cz + d = 0, aí é "+ d". Olhe de que lado o número está.</div>
+<div class="conf"><b>Conferir:</b> a distância nunca é negativa; se A ∈ π, dá 0.</div>
+</div>
+
+<div class="card" id="r10">
+<h3><span class="tag">R10</span>Retas reversas e a distância entre elas <span class="nt" style="font:13px Inter">· Q5a, Q5c</span></h3>
+<div class="kw"><b>Palavras:</b> "mostre que r e s são reversas", "calcule dist(r, s)"</div>
+<p class="ideia"><b>Ideia:</b> reversas = não são paralelas e não se encontram (estão em "andares" diferentes, como uma ponte sobre uma estrada). O produto misto mede o "volume" da caixa formada por {{P_rP_s}}, {{v}}<sub>r</sub>, {{v}}<sub>s</sub>: se é 0, as três estão num mesmo plano (coplanares).</p>
+<ol class="rec"><li><b>Não paralelas:</b> {{v}}<sub>r</sub> e {{v}}<sub>s</sub> não são proporcionais (compare as divisões).</li><li><b>Não coplanares:</b> monte {{P_rP_s}} = P<sub>s</sub> − P<sub>r</sub> e calcule o misto [{{P_rP_s}}, {{v}}<sub>r</sub>, {{v}}<sub>s</sub>]. Deu ≠ 0 → reversas.</li><li><b>Distância:</b> dist(r, s) = |misto| / ‖{{v}}<sub>r</sub> × {{v}}<sub>s</sub>‖ (volume da caixa ÷ área da base = altura).</li></ol>
+<table class="t"><tr><th>diretores proporcionais?</th><th>misto</th><th>posição</th></tr>
+<tr><td>sim</td><td>—</td><td>paralelas (ou coincidentes)</td></tr>
+<tr><td>não</td><td>= 0</td><td>concorrentes (se cruzam)</td></tr>
+<tr><td>não</td><td>≠ 0</td><td><b>reversas</b></td></tr></table>
+<div class="fig3" data-scene="r10"><canvas width="520" height="320"></canvas><div class="leg">r e s não se cruzam; o segmento dourado é a menor distância</div><div class="dica">arraste para girar</div></div>
+<div class="conf"><b>Reaproveite:</b> no Q5, o misto do item (a) e o vetorial do item (b) já são os números do item (c).</div>
+</div>
+</section>
+
+<!-- ================= PROVA ================= -->
+<section id="prova">
+<h2>A prova resolvida, no quadro</h2>
+<p class="lede">Enunciados palavra por palavra. Cada item tem a etiqueta da receita que ele usa.</p>
+
+<div class="q">
+<h3>Questão 1</h3>
+<div class="en">Considere o plano π de equação geral 3x − y + z = 1 e a reta r de equação paramétrica
+<span class="c">(x, y, z) = (0, 1, −2) + t(1, 2, 1).</span>
+<span class="it">a) (2,0) Mostre que o plano π e a reta r são concorrentes, calculando explicitamente o ponto P = r ∩ π.</span>
+<span class="it">b) (2,0) Determine a equação geral do plano que contém r e é perpendicular a π.</span>
+<span class="it">c) (2,0) Calcule o ângulo entre a reta r e o plano π.</span></div>
+<div class="rc"><b>Receita:</b> ler {{n}} = (3, −1, 1), {{v}} = (1, 2, 1), P₀ = (0, 1, −2) · (a) R3 · (b) R5 · (c) R8</div>
+
+<div class="item"><div class="it-t">a) P = r ∩ π <span class="rtag">R3</span></div>
+<div class="st"><span class="n">1</span>Ponto genérico de r</div>
+<div class="l">x = t · y = 1 + 2t · z = −2 + t</div>
+<div class="st"><span class="n">2</span>Joga no plano <span class="fx">3x − y + z = 1</span></div>
+<div class="l">3t − (1 + 2t) + (−2 + t) = 1</div>
+<div class="l">→ 3t − 1 − 2t − 2 + t = 1 → 2t − 3 = 1 → <span class="az">t = 2</span></div>
+<div class="st"><span class="n">3</span>Volta no ponto genérico</div>
+<div class="l">P = (2, 1 + 4, −2 + 2)</div>
+<div class="nt">concorrentes: {{v}}·{{n}} = 3 − 2 + 1 = 2 ≠ 0, e achamos um único t</div>
+<div class="fim">P = (2, 5, 0)</div></div>
+
+<div class="item"><div class="it-t">b) Plano que contém r e é ⟂ π <span class="rtag">R5</span></div>
+<div class="duo"><div><b class="az">"contém r"</b><div class="l">deita {{v}}<sub>r</sub> = (1, 2, 1)</div><div class="nt">e dá o ponto (0, 1, −2)</div></div><div><b class="az">"⟂ a π"</b><div class="l">deita {{n}}<sub>π</sub> = (3, −1, 1)</div></div></div>
+<div class="st"><span class="n">1</span>Normal <span class="fx">{{n}} = {{v}}<sub>r</sub> × {{n}}<sub>π</sub></span></div>
+<div class="mat"><span class="az">i</span><span class="az">j</span><span class="az">k</span><span>1</span><span>2</span><span>1</span><span>3</span><span>−1</span><span>1</span></div>
+<div class="l">→ i(2 + 1) − j(1 − 3) + k(−1 − 6) = <span class="az">(3, 2, −7)</span></div>
+<div class="st"><span class="n">2</span>Ponto (0, 1, −2) <span class="fx">a(x − x₀) + b(y − y₀) + c(z − z₀) = 0</span></div>
+<div class="l">3(x − 0) + 2(y − 1) − 7(z + 2) = 0</div>
+<div class="l">→ 3x + 2y − 2 − 7z − 14 = 0</div>
+<div class="fim">3x + 2y − 7z − 16 = 0</div>
+<div class="nt">conferindo: (3, 2, −7)·(1, 2, 1) = 0 ✓ · (3, 2, −7)·(3, −1, 1) = 0 ✓</div></div>
+
+<div class="item"><div class="it-t">c) Ângulo entre r e π <span class="rtag">R8</span></div>
+<div class="st"><span class="n">1</span>Reta × plano → seno <span class="fx">sen θ = |{{v}}·{{n}}| / (‖{{v}}‖‖{{n}}‖)</span></div>
+<div class="l">{{v}}·{{n}} = 3 − 2 + 1 = 2 · ‖{{v}}‖ = √6 · ‖{{n}}‖ = √11</div>
+<div class="l">→ sen θ = 2 / √66 ≈ 0,246</div>
+<div class="fim">θ = arcsen(2/√66) ≈ 14,3°</div></div>
+</div>
+
+<div class="q">
+<h3>Questão 2</h3>
+<div class="en">Considere a reta r de equação (x, y, z) = (1, 3, −2) + t(2, −1, 2) e o ponto A = (5, 4, −1).
+<span class="it">a) (1,5) O ponto A pertence à reta r? Justifique.</span>
+<span class="it">b) (3,0) Determine a equação paramétrica da reta que passa por A e é perpendicular a r.</span>
+<span class="it">c) (1,5) Calcule dist(A, r).</span></div>
+<div class="rc"><b>Receita:</b> P₀ = (1, 3, −2), {{v}}<sub>r</sub> = (2, −1, 2) · (a) R1 · (b) e (c) R7</div>
+
+<div class="item"><div class="it-t">a) A ∈ r? <span class="rtag">R1</span></div>
+<div class="st"><span class="n">1</span>Um t por coordenada</div>
+<div class="duo"><div>x: 5 = 1 + 2t<br>→ <span class="az">t = 2</span></div><div>y: 4 = 3 − t<br>→ <span class="az">t = −1</span></div><div>z: −1 = −2 + 2t<br>→ <span class="az">t = 1/2</span></div></div>
+<div class="l"><span class="no">t diferentes → sistema impossível</span></div>
+<div class="fim">A ∉ r</div></div>
+
+<div class="item"><div class="it-t">b) Reta por A, ⟂ a r <span class="rtag">R7</span></div>
+<div class="st"><span class="n">1</span>M = ponto genérico de r</div>
+<div class="l">M = (1 + 2t, 3 − t, −2 + 2t)</div>
+<div class="st"><span class="n">2</span>{{AM}} = M − A</div>
+<div class="l">{{AM}} = (2t − 4, −1 − t, 2t − 1)</div>
+<div class="st"><span class="n">3</span>Perpendicular <span class="fx">{{AM}} · {{v}}<sub>r</sub> = 0</span></div>
+<div class="l">2(2t − 4) − 1(−1 − t) + 2(2t − 1) = 0</div>
+<div class="l">→ 4t − 8 + 1 + t + 4t − 2 = 0 → 9t − 9 = 0 → <span class="az">t = 1</span></div>
+<div class="st"><span class="n">4</span>Diretor</div>
+<div class="l">{{AM}} = (2 − 4, −1 − 1, 2 − 1) = <span class="az">(−2, −2, 1)</span> <span class="nt">· M = (3, 2, 0)</span></div>
+<div class="fim"><span class="chave" style="border-color:#B7791F">x = 5 − 2λ<br>y = 4 − 2λ<br>z = −1 + λ</span> &nbsp;λ ∈ ℝ</div></div>
+
+<div class="item"><div class="it-t">c) dist(A, r) <span class="rtag">R7</span></div>
+<div class="st"><span class="n">1</span>É o tamanho de AM <span class="fx">‖{{AM}}‖</span></div>
+<div class="l">√((−2)² + (−2)² + 1²) = √9</div>
+<div class="fim">dist(A, r) = 3</div></div>
+</div>
+
+<div class="q">
+<h3>Questão 3</h3>
+<div class="en">Considere os planos π₁ : 2x + y − z = 3 e π₂ : x + 2y + z = 3.
+<span class="it">a) (2,0) Determine a equação paramétrica da reta r = π₁ ∩ π₂.</span>
+<span class="it">b) (1,5) Calcule o ângulo entre π₁ e π₂.</span>
+<span class="it">c) (2,5) Determine a equação geral do plano que passa pelo ponto Q = (1, 2, 3) e é perpendicular a π₁ e a π₂.</span></div>
+<div class="rc"><b>Receita:</b> {{n}}₁ = (2, 1, −1), {{n}}₂ = (1, 2, 1) · (a) R4 · (b) R8 · (c) R5</div>
+
+<div class="item"><div class="it-t">a) r = π₁ ∩ π₂ <span class="rtag">R4</span></div>
+<div class="st"><span class="n">1</span>Sistema</div>
+<div class="chave">2x + y − z = 3 &nbsp;(I)<br>x + 2y + z = 3 &nbsp;(II)</div>
+<div class="st"><span class="n">2</span>(I) + (II): o z some</div>
+<div class="l">3x + 3y = 6 → <span class="az">y = 2 − x</span></div>
+<div class="st"><span class="n">3</span>Volta em (I)</div>
+<div class="l">2x + (2 − x) − z = 3 → x + 2 − z = 3 → <span class="az">z = x − 1</span></div>
+<div class="st"><span class="n">4</span>Letra livre: x = t</div>
+<div class="fim"><span class="chave" style="border-color:#B7791F">x = t<br>y = 2 − t<br>z = −1 + t</span> &nbsp;t ∈ ℝ</div>
+<div class="nt">conferindo: diretor (1, −1, 1) ∥ {{n}}₁ × {{n}}₂ = (3, −3, 3) ✓</div></div>
+
+<div class="item"><div class="it-t">b) Ângulo entre π₁ e π₂ <span class="rtag">R8</span></div>
+<div class="st"><span class="n">1</span>Plano × plano → cosseno das normais</div>
+<div class="l">|{{n}}₁·{{n}}₂| = |2 + 2 − 1| = 3 · ‖{{n}}₁‖ = ‖{{n}}₂‖ = √6</div>
+<div class="l">→ cos θ = 3 / (√6·√6) = 3/6 = 1/2</div>
+<div class="fim">θ = 60°</div></div>
+
+<div class="item"><div class="it-t">c) Plano por Q, ⟂ a π₁ e a π₂ <span class="rtag">R5</span></div>
+<div class="duo"><div><b class="az">"⟂ a π₁"</b><div class="l">deita {{n}}₁ = (2, 1, −1)</div></div><div><b class="az">"⟂ a π₂"</b><div class="l">deita {{n}}₂ = (1, 2, 1)</div></div></div>
+<div class="st"><span class="n">1</span>Normal <span class="fx">{{n}}₁ × {{n}}₂</span></div>
+<div class="mat"><span class="az">i</span><span class="az">j</span><span class="az">k</span><span>2</span><span>1</span><span>−1</span><span>1</span><span>2</span><span>1</span></div>
+<div class="l">→ i(1 + 2) − j(2 + 1) + k(4 − 1) = (3, −3, 3) → simplifica: <span class="az">(1, −1, 1)</span></div>
+<div class="st"><span class="n">2</span>Ponto Q = (1, 2, 3)</div>
+<div class="l">(x − 1) − (y − 2) + (z − 3) = 0</div>
+<div class="fim">x − y + z − 2 = 0</div></div>
+</div>
+
+<div class="q">
+<h3>Questão 4</h3>
+<div class="en">Considere o plano π de equação x + 2y − 2z = 1 e o ponto A = (2, 2, −2).
+<span class="it">a) (1,5) O ponto A pertence ao plano π? Justifique.</span>
+<span class="it">b) (3,0) Determine a equação paramétrica da reta que passa por A e é perpendicular ao plano π.</span>
+<span class="it">c) (1,5) Calcule dist(A, π).</span></div>
+<div class="rc"><b>Receita:</b> {{n}} = (1, 2, −2), d = 1 · (a) R2 · (b) R6 · (c) R9</div>
+
+<div class="item"><div class="it-t">a) A ∈ π? <span class="rtag">R2</span></div>
+<div class="l">2 + 2(2) − 2(−2) = 2 + 4 + 4 = 10</div>
+<div class="l"><span class="no">10 ≠ 1</span></div>
+<div class="fim">A ∉ π</div></div>
+
+<div class="item"><div class="it-t">b) Reta por A, ⟂ a π <span class="rtag">R6</span></div>
+<div class="st"><span class="n">1</span>Diretor = normal <span class="fx">{{v}} = {{n}}<sub>π</sub></span></div>
+<div class="l">{{v}} = (1, 2, −2) · A = (2, 2, −2)</div>
+<div class="fim"><span class="chave" style="border-color:#B7791F">x = 2 + t<br>y = 2 + 2t<br>z = −2 − 2t</span> &nbsp;t ∈ ℝ</div></div>
+
+<div class="item"><div class="it-t">c) dist(A, π) <span class="rtag">R9</span></div>
+<div class="st"><span class="n">1</span>Fórmula <span class="fx">|ax₀ + by₀ + cz₀ − d| / √(a² + b² + c²)</span></div>
+<div class="l">|2 + 2(2) − 2(−2) − 1| / √(1 + 4 + 4) = |10 − 1| / 3 = 9/3</div>
+<div class="fim">dist(A, π) = 3</div></div>
+</div>
+
+<div class="q">
+<h3>Questão 5</h3>
+<div class="en">Considere as retas
+<span class="c">r : (x, y, z) = (2, 1, 0) + t(1, 0, 1), &nbsp; s : (x, y, z) = (0, 1, 3) + λ(−1, 2, 1).</span>
+<span class="it">a) (2,0) Mostre que r e s são retas reversas.</span>
+<span class="it">b) (2,0) Determine a equação geral do plano α que contém r e é paralelo a s.</span>
+<span class="it">c) (2,0) Calcule dist(r, s).</span></div>
+<div class="rc"><b>Receita:</b> P<sub>r</sub> = (2, 1, 0), {{v}}<sub>r</sub> = (1, 0, 1), P<sub>s</sub> = (0, 1, 3), {{v}}<sub>s</sub> = (−1, 2, 1) · (a) R10 · (b) R5 · (c) R10</div>
+
+<div class="item"><div class="it-t">a) Reversas <span class="rtag">R10</span></div>
+<div class="st"><span class="n">1</span>Não paralelas</div>
+<div class="l">1/(−1) ≠ 0/2 → <span class="ok">não proporcionais ✓</span></div>
+<div class="st"><span class="n">2</span>Não coplanares <span class="fx">[{{P_rP_s}}, {{v}}<sub>r</sub>, {{v}}<sub>s</sub>] ≠ 0</span></div>
+<div class="l">{{P_rP_s}} = (0, 1, 3) − (2, 1, 0) = (−2, 0, 3)</div>
+<div class="mat"><span>−2</span><span>0</span><span>3</span><span>1</span><span>0</span><span>1</span><span>−1</span><span>2</span><span>1</span></div>
+<div class="l">= −2(0 − 2) − 0 + 3(2 − 0) = 4 + 6 = <span class="az">10 ≠ 0</span></div>
+<div class="fim">não paralelas e não coplanares → reversas</div></div>
+
+<div class="item"><div class="it-t">b) Plano α que contém r e é ∥ a s <span class="rtag">R5</span></div>
+<div class="duo"><div><b class="az">"contém r"</b><div class="l">deita {{v}}<sub>r</sub> = (1, 0, 1)</div><div class="nt">ponto (2, 1, 0)</div></div><div><b class="az">"∥ a s"</b><div class="l">deita {{v}}<sub>s</sub> = (−1, 2, 1)</div></div></div>
+<div class="st"><span class="n">1</span>Normal <span class="fx">{{v}}<sub>r</sub> × {{v}}<sub>s</sub></span></div>
+<div class="mat"><span class="az">i</span><span class="az">j</span><span class="az">k</span><span>1</span><span>0</span><span>1</span><span>−1</span><span>2</span><span>1</span></div>
+<div class="l">→ i(0 − 2) − j(1 + 1) + k(2 − 0) = (−2, −2, 2) → <span class="az">(1, 1, −1)</span></div>
+<div class="st"><span class="n">2</span>Ponto (2, 1, 0)</div>
+<div class="l">(x − 2) + (y − 1) − (z − 0) = 0</div>
+<div class="fim">x + y − z − 3 = 0</div></div>
+
+<div class="item"><div class="it-t">c) dist(r, s) <span class="rtag">R10</span></div>
+<div class="st"><span class="n">1</span>Volume ÷ área da base <span class="fx">|misto| / ‖{{v}}<sub>r</sub> × {{v}}<sub>s</sub>‖</span></div>
+<div class="l">misto = 10 (item a) · ‖(−2, −2, 2)‖ = √12 = 2√3 (item b)</div>
+<div class="l">→ 10 / (2√3) = 5/√3</div>
+<div class="fim">dist(r, s) = 5√3/3 ≈ 2,89</div></div>
+</div>
+</section>
+
+<!-- ================= TREINO ================= -->
+<section id="treino">
+<h2>Treino: mesmas receitas, números novos</h2>
+<p class="lede">Faça na folha antes de abrir. Cada um diz qual receita usar. Se quiser, me mande a foto que eu digo se está certo ou errado.</p>
+<div class="card">
+<p><span class="tag">T1 · R3</span> Mostre que a reta r: (x, y, z) = (1, 0, 2) + t(1, 1, 1) e o plano π: x + y − z = 4 são concorrentes e calcule P = r ∩ π.</p>
+<details><summary>ver resposta</summary>{{v}}·{{n}} = 1 + 1 − 1 = 1 ≠ 0 → concorrentes. (1 + t) + t − (2 + t) = 4 → t = 5 → <b>P = (6, 5, 7)</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T2 · R1</span> O ponto A = (4, −1, 6) pertence à reta r: (x, y, z) = (2, 1, 0) + t(1, −1, 3)?</p>
+<details><summary>ver resposta</summary>x: 4 = 2 + t → t = 2 · y: −1 = 1 − t → t = 2 · z: 6 = 3t → t = 2. Os três iguais → <b>A ∈ r</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T3 · R7</span> Dados r: (x, y, z) = (0, 0, 0) + t(1, 1, 0) e A = (2, 0, 3), determine a reta que passa por A e é perpendicular a r, e calcule dist(A, r).</p>
+<details><summary>ver resposta</summary>M = (t, t, 0) · {{AM}} = (t − 2, t, −3) · {{AM}}·(1, 1, 0) = 2t − 2 = 0 → t = 1 · {{AM}} = (−1, 1, −3). Reta: <b>x = 2 − λ, y = λ, z = 3 − 3λ</b>. dist = ‖(−1, 1, −3)‖ = <b>√11</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T4 · R4 + R8</span> Considere π₁: x + y + z = 6 e π₂: x − y + z = 2. Determine a reta r = π₁ ∩ π₂ e o ângulo entre os planos.</p>
+<details><summary>ver resposta</summary>(I) − (II): 2y = 4 → y = 2. Em (I): x + z = 4 → z = 4 − x. Com x = t: <b>x = t, y = 2, z = 4 − t</b>. Ângulo: |{{n}}₁·{{n}}₂| = |1 − 1 + 1| = 1, ‖{{n}}₁‖‖{{n}}₂‖ = √3·√3 = 3 → cos θ = 1/3 → <b>θ ≈ 70,5°</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T5 · R5</span> Determine a equação geral do plano que contém a reta r: (x, y, z) = (1, 0, 1) + t(1, 1, 0) e é perpendicular ao plano π: x + 2y + z = 0.</p>
+<details><summary>ver resposta</summary>Deitados: {{v}}<sub>r</sub> = (1, 1, 0) e {{n}}<sub>π</sub> = (1, 2, 1). Normal = (1·1 − 0·2, −(1·1 − 0·1), 1·2 − 1·1) = (1, −1, 1). Ponto (1, 0, 1): (x − 1) − y + (z − 1) = 0 → <b>x − y + z − 2 = 0</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T6 · R2 + R6 + R9</span> Considere π: 2x − y + 2z = 1 e A = (1, 2, 3). A pertence a π? Escreva a reta por A perpendicular a π e calcule dist(A, π).</p>
+<details><summary>ver resposta</summary>2 − 2 + 6 = 6 ≠ 1 → <b>A ∉ π</b>. Reta: <b>x = 1 + 2t, y = 2 − t, z = 3 + 2t</b>. dist = |6 − 1| / √(4 + 1 + 4) = <b>5/3</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T7 · R10</span> Mostre que r: (x, y, z) = (0, 0, 0) + t(1, 0, 0) e s: (x, y, z) = (0, 1, 2) + λ(0, 1, 1) são reversas e calcule dist(r, s).</p>
+<details><summary>ver resposta</summary>(1, 0, 0) e (0, 1, 1) não são proporcionais. {{P_rP_s}} = (0, 1, 2). Misto: det[(0, 1, 2), (1, 0, 0), (0, 1, 1)] = 0 − 1(1 − 0) + 2(1 − 0) = 1 ≠ 0 → <b>reversas</b>. {{v}}<sub>r</sub> × {{v}}<sub>s</sub> = (0, −1, 1), norma √2 → <b>dist = 1/√2 = √2/2</b>.</details>
+</div>
+<div class="card">
+<p><span class="tag">T8 · R8</span> Calcule o ângulo entre a reta r: (x, y, z) = (0, 0, 0) + t(1, 1, 0) e o plano π: x + z = 5.</p>
+<details><summary>ver resposta</summary>{{v}} = (1, 1, 0), {{n}} = (1, 0, 1). sen θ = |1| / (√2·√2) = 1/2 → <b>θ = 30°</b>.</details>
+</div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+<h2>Quiz: qual receita?</h2>
+<p class="lede">8 perguntas rápidas. Clique numa opção.</p>
+<div class="card" id="qzbox"></div>
+<p id="placar"></p>
+</section>
+
+<!-- ================= COLA ================= -->
+<section id="cola">
+<h2>Cola</h2>
+<div class="cola">
+<div><b class="t">Ler as equações</b><span class="f">(x, y, z) = P₀ + t{{v}}</span><span class="ex">o que vem sozinho é o ponto; o que multiplica t é o diretor</span><span class="f">ax + by + cz = d → {{n}} = (a, b, c)</span></div>
+<div><b class="t">Montar plano</b><span class="f">a(x − x₀) + b(y − y₀) + c(z − z₀) = 0</span><span class="ex">normal = vetorial dos 2 vetores deitados (R5)</span></div>
+<div><b class="t">Vetorial</b><span class="f">i(…) − j(…) + k(…)</span><span class="ex">tampe a coluna de cada letra; o j troca de sinal; confira com · = 0</span></div>
+<div><b class="t">Pertence?</b><span class="f">reta: mesmo t nas 3</span><span class="f">plano: substitui e dá d</span></div>
+<div><b class="t">Interseções</b><span class="f">r ∩ π: ponto genérico no plano → t</span><span class="f">π₁ ∩ π₂: sistema, some uma letra, x = t</span></div>
+<div><b class="t">Perpendiculares</b><span class="f">reta ⟂ plano: {{v}} = {{n}}</span><span class="f">reta por A ⟂ r: {{AM}}·{{v}}<sub>r</sub> = 0</span></div>
+<div><b class="t">Ângulos (0° a 90°)</b><span class="f">reta×reta, plano×plano: cos</span><span class="f">reta×plano: sen θ = |{{v}}·{{n}}| / (‖{{v}}‖‖{{n}}‖)</span></div>
+<div><b class="t">Distâncias</b><span class="f">dist(A, π) = |ax₀ + by₀ + cz₀ − d| / ‖{{n}}‖</span><span class="f">dist(A, r) = ‖{{AM}}‖</span><span class="f">dist(r, s) = |[{{P_rP_s}}, {{v}}<sub>r</sub>, {{v}}<sub>s</sub>]| / ‖{{v}}<sub>r</sub> × {{v}}<sub>s</sub>‖</span></div>
+<div><b class="t">Posição de 2 retas</b><span class="ex">diretores proporcionais → paralelas</span><span class="ex">não proporcionais e misto = 0 → concorrentes</span><span class="ex">não proporcionais e misto ≠ 0 → reversas</span></div>
+</div>
+</section>
+</div>
+
+<footer>Guia da 2ª prova de GAAL · baseado na prova resolvida da disciplina (IFMG Campus Betim)<span style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:#B7791F;font-weight:600">LinkedIn</a></span></footer>
+
+<script>
+/* {{v}} → vetor com seta; {{P_rP_s}} → subscritos */
+(function(){
+  function vt(s){return '<span class="vt">'+s.replace(/_([a-z0-9]+)/gi,'<sub>$1</sub>')+'</span>';}
+  document.querySelectorAll('.wrap,header.top').forEach(function(el){el.innerHTML=el.innerHTML.replace(/\{\{([^}]+)\}\}/g,function(_,s){return vt(s);});});
+})();
+
+/* ---------- mini motor 3D (canvas, arrastar para girar) ---------- */
+var C={royal:'#2453C7',celeste:'#5AA9E6',ouro:'#B7791F',ok:'#2E8B57',bad:'#C0392B',ink:'#1B2A4A',cinza:'#8A96A8'};
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function nrm(a){var l=Math.sqrt(dot(a,a));return mul(a,1/l)}
+var CENAS={
+ kit:{c:[0,0,0],s:34,it:[
+  {t:'plane',n:[0,0,1],p:[0,0,0],r:3,col:C.royal},
+  {t:'vec',p:[0,0,0],v:[0,0,2.6],col:C.ouro,lab:'n'},
+  {t:'line',p:[-1,-2,1.6],v:[1,1.2,0.2],r:[-1.6,3.4],col:C.ok},
+  {t:'vec',p:[-1,-2,1.6],v:[1,1.2,0.2],col:C.ok,lab:'v'},
+  {t:'pt',p:[-1,-2,1.6],col:C.ok,lab:'P₀'}]},
+ r1:{c:[3,2,-1],s:30,it:[
+  {t:'line',p:[1,3,-2],v:[2,-1,2],r:[-1.2,2.4],col:C.ok,lab:'r'},
+  {t:'pt',p:[1,3,-2],col:C.ok,lab:'P₀'},
+  {t:'pt',p:[5,4,-1],col:C.bad,lab:'A'}]},
+ r3:{c:[2,5,0],s:30,it:[
+  {t:'plane',n:[3,-1,1],p:[2,5,0],r:3.2,col:C.royal,lab:'π'},
+  {t:'line',p:[2,5,0],v:[1,2,1],r:[-2,1.4],col:C.ok,lab:'r'},
+  {t:'pt',p:[2,5,0],col:C.ouro,lab:'P'}]},
+ r4:{c:[1,1,0],s:30,it:[
+  {t:'plane',n:[2,1,-1],p:[1,1,0],r:2.8,col:C.royal,lab:'π₁'},
+  {t:'plane',n:[1,2,1],p:[1,1,0],r:2.8,col:C.celeste,lab:'π₂'},
+  {t:'line',p:[1,1,0],v:[1,-1,1],r:[-2.2,2.2],col:C.ouro,lab:'r',w:3.5}]},
+ r5:{c:[2,5,0],s:30,it:[
+  {t:'plane',n:[3,-1,1],p:[2,5,0],r:3,col:C.royal,lab:'π'},
+  {t:'plane',n:[3,2,-7],p:[2,5,0],r:3,col:C.ouro,lab:'novo'},
+  {t:'line',p:[2,5,0],v:[1,2,1],r:[-1.6,1.6],col:C.ok,lab:'r',w:3.5}]},
+ r6:{c:[1.5,1,-1],s:34,it:[
+  {t:'plane',n:[1,2,-2],p:[1,0,0],r:2.8,col:C.royal,lab:'π'},
+  {t:'line',p:[2,2,-2],v:[1,2,-2],r:[-1.6,0.6],col:C.ok},
+  {t:'vec',p:[1,0,0],v:[0.33,0.67,-0.67],col:C.ouro,lab:'n'},
+  {t:'seg',a:[2,2,-2],b:[1,0,0],col:C.ouro,dash:1},
+  {t:'pt',p:[2,2,-2],col:C.bad,lab:'A'},{t:'pt',p:[1,0,0],col:C.ink,lab:'pé'}]},
+ r7:{c:[3,2.5,-1],s:30,it:[
+  {t:'line',p:[1,3,-2],v:[2,-1,2],r:[-1.2,2.4],col:C.ok,lab:'r'},
+  {t:'seg',a:[5,4,-1],b:[3,2,0],col:C.ouro,w:3},
+  {t:'line',p:[5,4,-1],v:[-2,-2,1],r:[-0.6,1.6],col:C.ouro,dash:1},
+  {t:'pt',p:[5,4,-1],col:C.bad,lab:'A'},{t:'pt',p:[3,2,0],col:C.ink,lab:'M'}]},
+ r8:{c:[2,5,0],s:30,it:[
+  {t:'plane',n:[3,-1,1],p:[2,5,0],r:3,col:C.royal,lab:'π'},
+  {t:'line',p:[2,5,0],v:[1,2,1],r:[-2,2],col:C.ok,lab:'r'},
+  {t:'vec',p:[2,5,0],v:[2.1,-0.7,0.7],col:C.ouro,lab:'n'},
+  {t:'pt',p:[2,5,0],col:C.ink,lab:''}]},
+ r10:{c:[1.5,0.5,1.4],s:30,it:[
+  {t:'line',p:[2,1,0],v:[1,0,1],r:[-2.4,1.8],col:C.ok,lab:'r'},
+  {t:'line',p:[0,1,3],v:[-1,2,1],r:[-2,1],col:C.royal,lab:'s'},
+  {t:'seg',a:[2.5,1,0.5],b:[5/6,-2/3,13/6],col:C.ouro,w:3},
+  {t:'pt',p:[2.5,1,0.5],col:C.ouro,lab:''},{t:'pt',p:[5/6,-2/3,13/6],col:C.ouro,lab:''}]}
+};
+function montar(box){
+  var cv=box.querySelector('canvas'),g=cv.getContext('2d'),sc=CENAS[box.dataset.scene];if(!sc)return;
+  var W=cv.width,H=cv.height,yaw=-0.7,pit=0.42,auto=true,drag=null;
+  function P(p){var q=sub(p,sc.c),c=Math.cos(yaw),s=Math.sin(yaw),x=q[0]*c-q[1]*s,y=q[0]*s+q[1]*c,z=q[2];
+    return[W/2+x*sc.s,H/2-(z*Math.cos(pit)-y*Math.sin(pit))*sc.s];}
+  function seta(a,b,col,w){var A=P(a),B=P(b);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||2.6;g.setLineDash([]);
+    g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();var an=Math.atan2(B[1]-A[1],B[0]-A[0]);
+    g.beginPath();g.moveTo(B[0],B[1]);g.lineTo(B[0]-11*Math.cos(an-.4),B[1]-11*Math.sin(an-.4));g.lineTo(B[0]-11*Math.cos(an+.4),B[1]-11*Math.sin(an+.4));g.closePath();g.fill();return B;}
+  function txt(p,t,col,dx,dy){if(!t)return;g.font='bold 15px Kalam, cursive';g.fillStyle=col;g.fillText(t,p[0]+(dx||6),p[1]+(dy||-6));}
+  function draw(){g.clearRect(0,0,W,H);
+    var L=3.6;[[[L,0,0],'x'],[[0,L,0],'y'],[[0,0,L],'z']].forEach(function(e){var o=add(sc.c,[0,0,0]);o=[0,0,0];
+      var a=P(add(sc.c,mul(e[0],-0.15))),b=P(add(sc.c,e[0]));g.strokeStyle='rgba(138,150,168,.55)';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.font='12px Inter';g.fillStyle=C.cinza;g.fillText(e[1],b[0]+3,b[1]+3);});
+    sc.it.forEach(function(o){if(o.t!=='plane')return;var n=nrm(o.n),a=Math.abs(n[0])<.9?[1,0,0]:[0,1,0],u=nrm(cross(n,a)),w=cross(n,u),r=o.r;
+      var cs=[add(add(o.p,mul(u,r)),mul(w,r)),add(add(o.p,mul(u,-r)),mul(w,r)),add(add(o.p,mul(u,-r)),mul(w,-r)),add(add(o.p,mul(u,r)),mul(w,-r))].map(P);
+      g.fillStyle=o.col;g.globalAlpha=.16;g.beginPath();cs.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.fill();g.globalAlpha=.9;g.strokeStyle=o.col;g.lineWidth=1.6;g.stroke();g.globalAlpha=1;txt(cs[0],o.lab,o.col,4,14);});
+    sc.it.forEach(function(o){
+      if(o.t==='line'||o.t==='seg'){var a=o.t==='line'?add(o.p,mul(o.v,o.r[0])):o.a,b=o.t==='line'?add(o.p,mul(o.v,o.r[1])):o.b,A=P(a),B=P(b);
+        g.strokeStyle=o.col;g.lineWidth=o.w||2.4;g.setLineDash(o.dash?[6,5]:[]);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();g.setLineDash([]);txt(B,o.lab,o.col);}
+      if(o.t==='vec'){var B=seta(o.p,add(o.p,o.v),o.col);txt(B,o.lab,o.col);}});
+    sc.it.forEach(function(o){if(o.t!=='pt')return;var p=P(o.p);g.fillStyle=o.col;g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();txt(p,o.lab,o.col,8,-8);});
+  }
+  function loop(){if(auto){yaw+=0.004;draw();}requestAnimationFrame(loop);}
+  cv.addEventListener('pointerdown',function(e){auto=false;drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pit=Math.max(-1.3,Math.min(1.3,pit+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];draw();});
+  cv.addEventListener('pointerup',function(){drag=null;cv.style.cursor='grab';});
+  draw();loop();
+}
+document.querySelectorAll('.fig3').forEach(montar);
+
+/* ---------- quiz ---------- */
+var QZ=[
+ ['"Determine a equação geral do plano que contém r e é paralelo a s." A normal é:',['{{v}}<sub>r</sub>','{{v}}<sub>r</sub> × {{v}}<sub>s</sub>','{{v}}<sub>r</sub> · {{v}}<sub>s</sub>','{{v}}<sub>s</sub>'],1,'Os dois diretores ficam deitados no plano; a normal é o vetorial deles (R5).'],
+ ['Para o ângulo entre uma reta e um plano você usa:',['cos θ com os dois diretores','cos θ com {{v}} e {{n}}','sen θ com {{v}} e {{n}}','tg θ'],2,'Reta × plano é seno, porque {{v}}·{{n}} mede o ângulo com a normal, e o que se pede é o ângulo com o tampo (R8).'],
+ ['A reta que passa por A e é perpendicular ao plano π tem diretor:',['a normal de π','um vetor qualquer de π','{{AM}}','o vetorial de duas normais'],0,'A reta fica em pé como a perna da mesa: diretor = normal (R6).'],
+ ['Diretores não proporcionais e produto misto = 0. As retas são:',['paralelas','reversas','concorrentes','coincidentes'],2,'Misto 0 = coplanares; não paralelas no mesmo plano → se cruzam (R10).'],
+ ['A = (3, 0, 5) e r: (1, 2, 3) + t(1, −1, 1). A ∈ r?',['sim, t = 2 nas três','não, os t são diferentes','sim, porque t = 2 na 1ª','não dá para saber'],0,'x: 3 = 1 + t → 2 · y: 0 = 2 − t → 2 · z: 5 = 3 + t → 2. Os três iguais → pertence (R1).'],
+ ['Na interseção de dois planos, depois de escrever y e z em função de x, você:',['substitui num terceiro plano','faz x = t','calcula o vetorial','iguala a zero'],1,'A letra que sobrou livre vira o parâmetro t (R4).'],
+ ['dist(O, π) com O = (0, 0, 0) e π: x + 2y − 2z = 1:',['1','1/3','3','1/9'],1,'|0 + 0 + 0 − 1| / √(1 + 4 + 4) = 1/3 (R9).'],
+ ['Se {{n}}₁ · {{n}}₂ = 0, o ângulo entre os planos é:',['0°','45°','90°','não existe'],2,'cos θ = 0 → 90°: os planos são perpendiculares (R8).']];
+(function(){var box=document.getElementById('qzbox'),ac=0,feitas=0;
+ function vt(s){return s.replace(/\{\{([^}]+)\}\}/g,function(_,x){return '<span class="vt">'+x.replace(/_([a-z0-9]+)/gi,'<sub>$1</sub>')+'</span>';});}
+ QZ.forEach(function(q,i){var d=document.createElement('div');d.className='qz';d.innerHTML='<div class="p">'+(i+1)+'. '+vt(q[0])+'</div>';
+  q[1].forEach(function(o,j){var b=document.createElement('button');b.type='button';b.innerHTML=vt(o);b.onclick=function(){if(d.dataset.ok)return;d.dataset.ok=1;feitas++;
+    if(j===q[2]){b.classList.add('cer');ac++;}else{b.classList.add('err');d.querySelectorAll('button')[q[2]].classList.add('cer');}
+    var f=d.querySelector('.fb');f.innerHTML=(j===q[2]?'<b style="color:#2E8B57">Certo.</b> ':'<b style="color:#C0392B">Não é essa.</b> ')+vt(q[3]);f.style.display='block';
+    document.getElementById('placar').textContent=feitas===QZ.length?('Resultado: '+ac+' de '+QZ.length):'';};d.appendChild(b);});
+  var f=document.createElement('div');f.className='fb';d.appendChild(f);box.appendChild(d);});
+})();
+</script>
+</body>
+</html>

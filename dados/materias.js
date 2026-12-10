@@ -70,6 +70,7 @@ window.FACULDADE = {
               caminho: "materias/qg/oficina-de-quimica.html",
               ciclo: "Reações e estequiometria",
               atualizacoes: [
+                { data: "2026-12-10", texto: "GAAL: novo Guia da 2ª prova (retas e planos), aberto pela Revisão das provas: kit básico, as 10 receitas que caem (com figuras 3D para girar), a prova resolvida inteira no quadro, 8 exercícios de treino com resposta escondida, quiz e cola." },
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },
                 { data: "2026-12-07", texto: "Química: Problemas resolvidos em cartões (padrão novo). Primeiro cartão: Estudo Dirigido 3 com as 12 questões, enunciados completos, resolução passo a passo, as estruturas da questão 3 e a pilha Fe/Ag da questão 10 animada." },
                 { data: "2026-12-07", texto: "Física I · Módulo 3 com 9 exemplos interativos novos: gangorra do centro de massa, colisão 2D, foguete, rotação com α constante, mesmo torque em aro/disco/esfera, torque na chave de boca, corrida na rampa, momento angular em linha reta e carrossel com a criança andando para o centro." },
@@ -204,6 +205,7 @@ window.FACULDADE = {
               caminho: "materias/gaal/oficina-de-gaal.html",
               ciclo: "3ª Prova", ate: "2026-12-04",
               atualizacoes: [
+                { data: "2026-12-10", texto: "GAAL: novo Guia da 2ª prova (retas e planos), aberto pela Revisão das provas: kit básico, as 10 receitas que caem (com figuras 3D para girar), a prova resolvida inteira no quadro, 8 exercícios de treino com resposta escondida, quiz e cola." },
                 { data: "2026-11-27", texto: "Nova aba Revisão da P3 (perto da Lista resolvida): as 5 ideias da matéria explicadas do zero e as atividades da folha de revisão passo a passo, com quadro. Já entraram a Atividade 1 e a 2a." },
                 { data: "2026-11-29", texto: "Nova aba Revisão das provas (1ª, 2ª e 3ª prova): sem matéria, só os métodos de resolver, com palavras-chave do enunciado, passo a passo, erros comuns e como conferir. Início da oficina mais limpo: sem \"Como estudar\" e sem \"Plano de ataque\"; ferramentas: Lista resolvida, Revisão das provas, Quiz e Cola." },
                 { data: "2026-11-28", texto: "Revisão da P3 virou um guia em linha do tempo (como reconhecer, o que pede, por onde começar, como desenvolver, erros comuns e como conferir cada tipo de questão) e a Lista resolvida ganhou as 10 questões da lista de Subespaços, base e dimensão, todas com quadro." },
