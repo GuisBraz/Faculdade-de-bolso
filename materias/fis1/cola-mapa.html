@@ -3,83 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Física I · Árvore de fórmulas</title>
+<title>Física I · Mapa de fórmulas</title>
 <link rel="icon" type="image/png" href="../../icons/logo-favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--ink:#1B2A4A;--ink2:#56657D;--royal:#2453C7;--celeste:#5AA9E6;--ouro:#B7791F;--ok:#2E8B57;--topo:58px}
+:root{--ink:#1B2A4A;--ink2:#56657D;--royal:#2453C7;--celeste:#5AA9E6;--ouro:#B7791F;--ok:#2E8B57;--cabo:#22385E}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
-body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:#EEF3F8 url(img/cola-fundo.jpg) center/cover no-repeat fixed;overscroll-behavior:none}
-.hud{position:fixed;top:0;left:0;right:0;height:var(--topo);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20;background:linear-gradient(#ffffffee,#ffffffcc);border-bottom:2px solid var(--ink);backdrop-filter:blur(6px)}
+html,body{margin:0}
+body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:#EEF3F8 url(img/cola-fundo.jpg) center/cover no-repeat fixed;min-height:100vh}
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#ffffffee,#ffffffcc);border-bottom:2px solid var(--ink);backdrop-filter:blur(6px)}
 .hud a{font:600 13.5px Inter,sans-serif;text-decoration:none;color:var(--royal);background:#fff;border:1.5px solid var(--celeste);border-radius:20px;padding:5px 12px;white-space:nowrap}
-.hud .mods a.on{background:var(--royal);color:#fff;border-color:var(--royal)}
 .hud .mods{display:flex;gap:5px;margin-left:auto}
-.hud .tit{font:700 19px/1 Kalam,cursive;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mundo{position:fixed;top:var(--topo);left:0;right:0;bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--royal) transparent;cursor:grab}
-.mundo.arrasta{cursor:grabbing}
-.palco{position:relative;height:100%}
-svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
-.esteira{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:20}
-.esteira2{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:12}
-.fluxo{fill:none;stroke:var(--ouro);stroke-linecap:round;stroke-width:5;stroke-dasharray:2 15;animation:flui 1.6s linear infinite}
-@keyframes flui{to{stroke-dashoffset:-34}}
-.lig{transition:opacity .2s}
-.lig.raiz .esteira{stroke-width:12}.lig.raiz .esteira2{stroke-width:6}.lig.raiz .fluxo{stroke-width:3}
-/* estações: porca + cartão */
-.no{position:absolute;z-index:3;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;display:flex;align-items:center;transform:translateY(-50%);transition:opacity .2s}
-.no .porca{position:relative;flex:none;width:60px;height:60px;margin-left:-30px;z-index:2}
-.no .porca svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
-.no:hover .porca svg,.no:focus-visible .porca svg{transform:rotate(60deg)}
-.no .c{display:block;width:var(--cw);margin-left:-6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px 9px 14px;text-align:center;box-shadow:4px 4px 0 rgba(27,42,74,.15);transition:transform .15s,box-shadow .15s}
-.no .t{display:block;font:700 10.5px/1.25 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro)}
-.no .eq{display:block;font:400 16.5px/1.4 "Cambria Math","STIX Two Text",Georgia,serif;color:var(--ink);margin-top:2px}
-.no .eq i,.big i{font-style:italic}
-.no:hover .c,.no:focus-visible .c{transform:translateY(-3px);border-color:var(--royal);box-shadow:5px 7px 0 rgba(36,83,199,.22)}
-.no:focus-visible{outline:none}
+.hud .mods a.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+.hud .tit{font:700 19px/1 Kalam,cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapa{position:relative;margin:0 auto;overflow-x:auto}
+.palco{position:relative;margin:0 auto}
+svg.cabos{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.cabo{fill:none;stroke:var(--cabo);stroke-width:3.2;stroke-linecap:round}
+.cabo2{fill:none;stroke:#fff;stroke-width:1;opacity:.55}
+.bola{fill:#E9EEF5;stroke:var(--cabo);stroke-width:2.2}
+.elo{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 6;opacity:0;transition:opacity .2s;animation:corre 1s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-26}}
+.hub{position:absolute;transform:translate(-50%,-50%);width:300px;height:300px;z-index:3;display:grid;place-items:center;text-align:center}
+.hub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hub .gira{transform-origin:150px 150px;animation:gira 60s linear infinite}
+.hub .setas{transform-origin:150px 150px;animation:gira 14s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hub .tx{position:relative;width:150px}
+.hub .k{font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--ouro)}
+.hub h1{margin:4px 0 2px;font:700 21px/1.05 Kalam,cursive;color:var(--royal)}
+.hub .c{font:400 13px/1.2 Kalam,cursive;color:var(--ink2)}
+.box{position:absolute;z-index:3;--cor:var(--royal)}
+.box .corpo{position:relative;background:rgba(255,255,255,.93);border:2.5px solid var(--cor);border-radius:12px;box-shadow:3px 4px 0 rgba(27,42,74,.12)}
+.box .corpo:after{content:"";position:absolute;right:6px;bottom:6px;width:16px;height:16px;background:linear-gradient(135deg,transparent 45%,var(--cor) 45% 60%,transparent 60%,transparent 70%,var(--cor) 70% 85%,transparent 85%);opacity:.7}
+.box .aba{position:absolute;left:30px;top:-15px;height:17px;min-width:55%;max-width:calc(100% - 70px);background:var(--cor);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,0 100%);border-radius:5px 0 0 0}
+.box .listras{position:absolute;right:26px;top:-12px;width:42px;height:10px;background:repeating-linear-gradient(120deg,var(--cor) 0 5px,transparent 5px 10px)}
+.box .eng{position:absolute;left:-16px;top:-22px;width:40px;height:40px;color:var(--cor);transition:transform .6s}
+.box:hover .eng{transform:rotate(90deg)}
+.reg .corpo{padding:16px 16px 14px 22px;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.reg .n{font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--cor)}
+.reg h2{margin:2px 0 0;font:700 21px/1.1 Kalam,cursive;color:var(--ink)}
+.reg .q{font:400 13.5px/1.25 Kalam,cursive;color:var(--ink2);margin-top:3px}
+.fx{cursor:pointer;border:0;background:none;padding:0;text-align:center;color:inherit;font:inherit;transition:transform .15s,opacity .2s}
+.fx .corpo{padding:10px 12px 10px 18px;border-width:2px}
+.fx .aba{height:12px;top:-11px;left:22px;min-width:40%}
+.fx .listras{top:-9px;height:7px;width:30px;right:20px}
+.fx .eng{width:28px;height:28px;left:-11px;top:-15px}
+.fx .t{display:block;font:700 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--cor)}
+.fx .eq{display:block;font:400 16.5px/1.4 "Cambria Math","STIX Two Text",Georgia,serif;color:var(--ink);margin-top:2px}
+.fx .eq i,.big i{font-style:italic}
+.fx:hover,.fx:focus-visible{transform:translateY(-3px);outline:none}
+.fx:hover .corpo,.fx:focus-visible .corpo{box-shadow:4px 7px 0 rgba(36,83,199,.2)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
 .rt{display:inline-block}.rt:before{content:"√"}.rt>span{border-top:1px solid currentColor;padding:0 2px}
-/* placas de região */
-.placa{position:absolute;z-index:4;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
-.placa .pl{display:inline-block;background:var(--ink);color:#fff;font:700 15px/1.2 Kalam,cursive;padding:5px 12px 4px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink),3px 4px 0 2px rgba(27,42,74,.2);white-space:nowrap}
-.placa .pl small{display:block;font:700 9px "JetBrains Mono",monospace;letter-spacing:.14em;color:#F0C674}
-.placa .poste{width:5px;height:16px;background:repeating-linear-gradient(45deg,var(--ink) 0 5px,var(--ouro) 5px 10px)}
-/* foco: acende o caminho */
-.palco.foco .no,.palco.foco .placa{opacity:.22}.palco.foco .lig{opacity:.1}
-.palco.foco .no.acesa,.palco.foco .lig.acesa,.palco.foco .placa.acesa{opacity:1}
-.palco.foco .no.sel .c{border-color:var(--royal);box-shadow:0 0 0 4px rgba(90,169,230,.45),5px 7px 0 rgba(36,83,199,.22)}
-/* núcleo do módulo */
-.nucleo{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center;width:200px}
-.nucleo .disco{position:relative;width:150px;height:150px;margin:0 auto;display:grid;place-items:center}
-.nucleo .disco svg{position:absolute;inset:0;width:100%;height:100%}
-.nucleo .disco .gira{transform-origin:75px 75px;animation:gira 40s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.nucleo .k{position:relative;font:700 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--ouro)}
-.nucleo .h{position:relative;font:700 17px/1.05 Kalam,cursive;color:var(--royal);padding:0 26px}
-.nucleo .ideia{margin:12px auto 0;font:400 14.5px/1.25 Kalam,cursive;color:var(--ink);background:#ffffffe6;border:1.5px dashed var(--ouro);border-radius:10px;padding:4px 8px}
-.carimbo{position:absolute;transform:translate(0,-50%);z-index:3;width:330px;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:#fff;font:500 11px/1.3 "JetBrains Mono",monospace}
-.carimbo>div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 8px}.carimbo>div:nth-child(2n){border-right:0}
+.palco.foco .fx{opacity:.28}.palco.foco .fx.acesa{opacity:1}
+.palco.foco .fx.sel .corpo{box-shadow:0 0 0 4px rgba(90,169,230,.5),4px 7px 0 rgba(36,83,199,.2)}
+.palco.foco .elo.acesa{opacity:.95}
+.legenda{max-width:900px;margin:10px auto 0;padding:0 14px;text-align:center;font:400 15px Kalam,cursive;color:var(--ink)}
+.legenda span{background:#ffffffd9;border-radius:10px;padding:2px 10px}
+.carimbo{margin:26px auto 40px;width:min(560px,calc(100% - 28px));display:grid;grid-template-columns:1fr 1fr 1fr;border:2px solid var(--ink);background:#fff;font:500 11px/1.3 "JetBrains Mono",monospace}
+.carimbo>div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 8px}.carimbo>div:nth-child(3n){border-right:0}
 .carimbo .k{display:block;font-size:9px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
 .carimbo .v{font:700 14px Kalam,cursive}
 .carimbo .ass{grid-column:1/-1;border:0;font:400 11.5px Inter;color:var(--ink2)}.carimbo .ass a{color:var(--ouro);font-weight:600}
-.carimbo .prox{grid-column:1/-1;border-top:1px solid var(--ink);border-right:0;text-align:center}
-.carimbo .prox a{font:600 13px Inter;color:#fff;background:var(--royal);text-decoration:none;border-radius:16px;padding:4px 12px;display:inline-block}
-/* legenda das regiões */
-.mini{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:15;display:flex;gap:5px;max-width:calc(100% - 20px);overflow-x:auto;padding:6px;background:#ffffffe6;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 rgba(27,42,74,.2)}
-.mini button{flex:none;display:flex;align-items:center;gap:6px;font:600 12px Inter;border:1.5px solid var(--line,#C9D6EA);background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px;cursor:pointer;white-space:nowrap}
-.mini button i{width:10px;height:10px;border-radius:50%;background:var(--cor)}
-.mini button.on{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--cor)}
-.dica{position:fixed;right:14px;bottom:72px;z-index:14;font:400 15px Kalam,cursive;color:var(--ink);background:#ffffffe0;border-radius:10px;padding:3px 10px;pointer-events:none;transition:opacity .4s}
-/* pop-up */
 .pop{position:fixed;inset:0;z-index:40;background:rgba(17,28,50,.55);display:none;align-items:center;justify-content:center;padding:14px}
 .pop.on{display:flex;animation:entra .18s ease-out}
 @keyframes entra{from{opacity:0}to{opacity:1}}
-.jan{position:relative;width:min(780px,100%);max-height:calc(100% - 10px);overflow:auto;background:#fff url(img/cola-fundo.jpg) center/cover;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 rgba(17,28,50,.35)}
+.jan{position:relative;width:min(780px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#fff url(img/cola-fundo.jpg) center/cover;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 rgba(17,28,50,.35)}
 .jan .in{background:rgba(255,255,255,.94);margin:14px;border-radius:14px;padding:18px 20px 16px}
-.jan .reg{display:inline-flex;align-items:center;gap:6px;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.jan .reg i{width:10px;height:10px;border-radius:50%;background:var(--cor)}
+.jan .reg2{display:inline-flex;align-items:center;gap:6px;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.jan .reg2 i{width:10px;height:10px;border-radius:50%;background:var(--cor)}
 .jan h2{margin:2px 50px 0 0;font:700 30px/1.1 Kalam,cursive;color:var(--royal)}
 .jan .big{margin:14px 0 10px;padding:18px 12px;text-align:center;font:400 clamp(22px,4.2vw,34px)/1.4 "Cambria Math","STIX Two Text",Georgia,serif;background:#F4F7FA;border:2px dashed var(--celeste);border-radius:14px;overflow-x:auto}
 .jan .o{font-size:16px;margin:0 0 10px}
@@ -92,21 +87,19 @@ svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow
 .jan .ex{background:#EEF7F1;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px}
 .jan .lembra{font:400 15px Kalam,cursive;color:var(--ink2);margin-top:10px}
 .liga{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.liga>div{background:#F4F7FA;border-radius:12px;padding:8px 10px}
-.liga .k{margin:0 0 6px}
+.liga>div{background:#F4F7FA;border-radius:12px;padding:8px 10px}.liga .k{margin:0 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:600 12.5px Inter;border:1.5px solid var(--ink);border-left:6px solid var(--cor);background:#fff;color:var(--ink);border-radius:8px;padding:4px 9px;cursor:pointer}
 .chip:hover{background:#EEF5FC}
 .vazio{font:400 14px Kalam,cursive;color:var(--ink2)}
 .fecha{position:absolute;right:24px;top:24px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 18px Inter;cursor:pointer;z-index:2}
-@media (max-width:640px){
- .hud .tit{display:none}
- .hud a{padding:5px 9px;font-size:12.5px}
- .no .eq{font-size:14.5px}.no .t{font-size:9.5px}
- .jan h2{font-size:25px}.jan .in{margin:8px;padding:14px}
- .liga{grid-template-columns:1fr}
+@media (max-width:760px){
+ .hud .tit{display:none}.hud a{padding:5px 9px;font-size:12.5px}
+ .hub{width:230px;height:230px}.hub .tx{width:112px}.hub h1{font-size:17px}.hub .c{font-size:11px}
+ .jan h2{font-size:25px}.jan .in{margin:8px;padding:14px}.liga{grid-template-columns:1fr}
+ .carimbo{grid-template-columns:1fr 1fr}.carimbo>div:nth-child(3n){border-right:1px solid var(--ink)}.carimbo>div:nth-child(2n){border-right:0}
 }
-@media (prefers-reduced-motion:reduce){.nucleo .disco .gira{animation:none}}
+@media (prefers-reduced-motion:reduce){.hub .gira,.hub .setas,.elo{animation:none}}
 </style>
 </head>
 <body>
@@ -115,9 +108,9 @@ svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow
  <span class="tit" id="tit"></span>
  <nav class="mods" id="mods" aria-label="Escolher módulo"></nav>
 </header>
-<main class="mundo" id="mundo" aria-label="Árvore de fórmulas"><div class="palco" id="palco"><svg class="fios" id="fios" aria-hidden="true"></svg></div></main>
-<nav class="mini" id="mini" aria-label="Regiões do módulo"></nav>
-<div class="dica" id="dica">arraste ou role para o lado · toque numa fórmula</div>
+<p class="legenda"><span>Toque numa fórmula: as ligações com outras fórmulas acendem e abre a explicação de cada componente.</span></p>
+<div class="mapa" id="mapa"><div class="palco" id="palco"><svg class="cabos" id="cabos" aria-hidden="true"></svg></div></div>
+<div class="carimbo" id="carimbo"></div>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="jan" id="jan"></div></div>
 
 <script src="../../dados/fis1-cola-mapas.js?v=2"></script>
@@ -127,107 +120,105 @@ svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow
 const M=window.FIS1_MAPAS,q=new URLSearchParams(location.search),m=String(Math.min(3,Math.max(1,+q.get('m')||1))),D=M[m];
 const EX=(window.FDB_COLA||{}).fis1||{},norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim(),IDX={};Object.keys(EX).forEach(k=>IDX[norm(k)]=EX[k]);
 const $=id=>document.getElementById(id);
-const CORES=['#2453C7','#B7791F','#2E8B57','#8E44AD','#C0392B','#0E8C9A','#D35400'];
-document.title='Física I · Árvore do Módulo '+m;
+const CORES=['#2453C7','#E0A21B','#2E9A3E','#7B3FBF','#E2621B','#1D8FA6','#3B4FC4','#1F7F8C'];
+document.title='Física I · Mapa do Módulo '+m;
 $('tit').textContent='Módulo '+m+' · '+D.t;
 $('mods').innerHTML=['1','2','3'].map(k=>'<a href="?m='+k+'"'+(k===m?' class="on" aria-current="page"':'')+'>Módulo '+k+'</a>').join('');
-/* nós e ligações */
 const N=[],byT={};
-D.g.forEach((g,gi)=>g.f.forEach(f=>{const n=Object.assign({},f,{g:gi,reg:g.n,cor:CORES[gi%CORES.length],pais:[],filhos:[]});byT[f.t]=N.length;N.push(n)}));
+D.g.forEach((g,gi)=>g.f.forEach(f=>{byT[f.t]=N.length;N.push(Object.assign({},f,{g:gi,reg:g.n,cor:CORES[gi%CORES.length],pais:[],filhos:[]}))}));
 D.e.forEach(([a,b])=>{N[byT[b]].pais.push(byT[a]);N[byT[a]].filhos.push(byT[b])});
-/* profundidade = maior caminho a partir de uma raiz */
-const prof=Array(N.length).fill(-1);
-function P(i){if(prof[i]>=0)return prof[i];prof[i]=0;prof[i]=N[i].pais.length?Math.max(...N[i].pais.map(P))+1:0;return prof[i]}
-N.forEach((_,i)=>P(i));
-const palco=$('palco'),mundo=$('mundo'),svg=$('fios');
-const PORCA=c=>'<svg viewBox="0 0 60 60"><g fill="#1B2A4A">'+Array.from({length:8},(_,i)=>'<rect x="26" y="1" width="8" height="10" rx="2" transform="rotate('+i*45+' 30 30)"/>').join('')+'</g><circle cx="30" cy="30" r="22" fill="'+c+'" stroke="#1B2A4A" stroke-width="3"/><polygon points="30,21 37.8,25.5 37.8,34.5 30,39 22.2,34.5 22.2,25.5" fill="#fff" stroke="#1B2A4A" stroke-width="2"/><circle cx="30" cy="30" r="3.4" fill="#1B2A4A"/></svg>';
-let POS=[];
-const esteira=(d,extra)=>'<g class="lig'+(extra||'')+'"><path class="esteira" d="'+d+'"/><path class="esteira2" d="'+d+'"/><path class="fluxo" d="'+d+'"/></g>';
+const ENG='<svg class="eng" viewBox="0 0 40 40"><g fill="currentColor">'+Array.from({length:8},(_,i)=>'<rect x="16.5" y="1" width="7" height="9" rx="1.5" transform="rotate('+i*45+' 20 20)"/>').join('')+'</g><circle cx="20" cy="20" r="13" fill="currentColor"/><circle cx="20" cy="20" r="8" fill="#fff"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>';
+const palco=$('palco'),svg=$('cabos');
+let POS={};
 function monta(){
- const H=mundo.clientHeight,mob=innerWidth<640,cw=mob?178:214,gapX=mob?120:150,faixa=62,topo=faixa+10,base=86,util=H-topo-base;
- palco.style.setProperty('--cw',cw+'px');
- palco.querySelectorAll('.no,.nucleo,.carimbo,.placa').forEach(e=>e.remove());
- let h='';N.forEach((n,i)=>{h+='<button class="no" data-i="'+i+'" style="left:-9999px;top:0" aria-label="'+n.t+'"><span class="porca">'+PORCA(n.cor)+'</span><span class="c"><span class="t">'+n.t+'</span><span class="eq">'+n.eq+'</span></span></button>'});
+ const W=Math.min(document.documentElement.clientWidth,1700),mob=W<760;
+ palco.querySelectorAll('.box,.hub').forEach(e=>e.remove());
+ const nr=D.g.length,esq=Math.ceil(nr/2);
+ let h='<div class="hub" id="hub"><svg viewBox="0 0 300 300"><defs><radialGradient id="aco" cx=".4" cy=".35"><stop offset="0" stop-color="#C9D6EA"/><stop offset=".6" stop-color="#6F85A8"/><stop offset="1" stop-color="#3A4F72"/></radialGradient></defs>'+
+  '<g class="setas" fill="none" stroke="#5AA9E6" stroke-width="3" stroke-linecap="round"><path d="M150 12 A138 138 0 0 1 270 90"/><path d="M270 210 A138 138 0 0 1 150 288"/><path d="M30 210 A138 138 0 0 1 30 90"/><path d="M262 82 l8 10 3-13"/><path d="M158 286 l-10 3 9 6"/><path d="M26 98 l4-12 8 9"/></g>'+
+  '<g class="gira" fill="url(#aco)" stroke="#22385E" stroke-width="2.5">'+Array.from({length:16},(_,i)=>'<rect x="137" y="26" width="26" height="30" rx="4" transform="rotate('+i*22.5+' 150 150)"/>').join('')+'<circle cx="150" cy="150" r="100"/></g>'+
+  '<circle cx="150" cy="150" r="78" fill="#F4F8FC" stroke="#22385E" stroke-width="3"/><circle cx="150" cy="150" r="70" fill="none" stroke="#5AA9E6" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+  Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return '<circle cx="'+(150+90*Math.cos(a))+'" cy="'+(150+90*Math.sin(a))+'" r="2.6" fill="#22385E"/>'}).join('')+
+  '</svg><div class="tx"><div class="k">MÓDULO '+m+'</div><h1>'+D.t+'</h1><div class="c">'+D.caps+'</div></div></div>';
+ D.g.forEach((g,gi)=>{h+='<div class="box reg" data-g="'+gi+'" style="--cor:'+CORES[gi%CORES.length]+'"><div class="aba"></div><div class="listras"></div><div class="corpo"><span class="n">REGIÃO '+(gi+1)+'</span><h2>'+g.n+'</h2><span class="q">'+g.f.length+' fórmula'+(g.f.length>1?'s':'')+'</span></div>'+ENG+'</div>'});
+ N.forEach((n,i)=>{h+='<button class="box fx" data-i="'+i+'" style="--cor:'+n.cor+'" aria-label="'+n.t+'"><div class="aba"></div><div class="listras"></div><div class="corpo"><span class="t">'+n.t+'</span><span class="eq">'+n.eq+'</span></div>'+ENG+'</button>'});
  palco.insertAdjacentHTML('beforeend',h);
- const els=[...palco.querySelectorAll('.no')],alt=els.map(e=>Math.max(60,e.offsetHeight));
- const maxD=Math.max(...prof),yOf=[],nx=[];
- let x=mob?300:380;
- for(let d=0;d<=maxD;d++){
-  let col=N.map((_,i)=>i).filter(i=>prof[i]===d);
-  col.sort((a,b)=>{const f=k=>N[k].pais.length?N[k].pais.reduce((s,p)=>s+yOf[p],0)/N[k].pais.length:N[k].g*1000;return f(a)-f(b)||N[a].g-N[b].g});
-  const parts=[];let cur=[],acc=0;
-  col.forEach(i=>{const hh=alt[i]+18;if(acc+hh>util&&cur.length){parts.push(cur);cur=[];acc=0}cur.push(i);acc+=hh});if(cur.length)parts.push(cur);
-  parts.forEach(pt=>{const tot=pt.reduce((s,i)=>s+alt[i],0),gap=Math.min(50,(util-tot)/(pt.length+1));let y=topo+(util-tot-gap*(pt.length-1))/2;
-   pt.forEach(i=>{yOf[i]=y+alt[i]/2;nx[i]=x;y+=alt[i]+gap});x+=cw+gapX;});
+ const regs=[...palco.querySelectorAll('.reg')],fxs=[...palco.querySelectorAll('.fx')],hub=$('hub');
+ const larga=W>=1500,rw=mob?Math.min(W-60,300):(larga?250:215),fw=mob?Math.min(W-90,280):(larga?260:228);
+ regs.forEach(e=>e.style.width=rw+'px');fxs.forEach(e=>e.style.width=fw+'px');
+ const rh=regs.map(e=>e.offsetHeight),fh=fxs.map(e=>e.offsetHeight);
+ POS={r:[],f:[]};let largura,altura;
+ const doGrupo=gi=>N.map((n,i)=>i).filter(i=>N[i].g===gi);
+ if(!mob){
+  const hubW=300,gap1=larga?90:56,gap2=larga?70:44;
+  largura=Math.max(W-20,hubW+2*(gap1+rw+gap2+fw)+50);
+  const cx=largura/2,lados=[[],[]];D.g.forEach((g,gi)=>lados[gi<esq?0:1].push(gi));
+  const bloco=gi=>Math.max(rh[gi],doGrupo(gi).reduce((a,i)=>a+fh[i]+22,0)-22);
+  const altLado=l=>l.reduce((s,gi)=>s+bloco(gi)+56,0)-56;
+  altura=Math.max(altLado(lados[0]),altLado(lados[1]),hubW)+90;
+  lados.forEach((l,ld)=>{const dir=ld?1:-1;let y=(altura-altLado(l))/2;
+   l.forEach(gi=>{const fs=doGrupo(gi),st=fs.reduce((a,i)=>a+fh[i]+22,0)-22,b=bloco(gi);
+    const rx=dir>0?cx+hubW/2+gap1:cx-hubW/2-gap1-rw;POS.r[gi]={x:rx,y:y+b/2-rh[gi]/2,w:rw,h:rh[gi],dir};
+    let fy=y+(b-st)/2;fs.forEach(i=>{POS.f[i]={x:dir>0?rx+rw+gap2:rx-gap2-fw,y:fy,w:fw,h:fh[i],dir};fy+=fh[i]+22});
+    y+=b+56;});});
+  POS.hub={x:cx,y:altura/2,r:150};
+ }else{
+  largura=W;const cx=W/2;POS.hub={x:cx,y:140,r:115};let y=140+115+30;
+  D.g.forEach((g,gi)=>{y+=30;POS.r[gi]={x:cx-rw/2,y,w:rw,h:rh[gi],dir:1};y+=rh[gi]+30;
+   doGrupo(gi).forEach(i=>{POS.f[i]={x:W-fw-14,y,w:fw,h:fh[i],dir:1};y+=fh[i]+24});y+=8;});
+  altura=y+10;
  }
- const fimX=x-gapX+60,largura=fimX+(mob?380:430);
- palco.style.width=largura+'px';svg.setAttribute('width',largura);svg.setAttribute('viewBox','0 0 '+largura+' '+H);
- POS=N.map((_,i)=>({x:nx[i],y:yOf[i]}));
- els.forEach((e,i)=>{e.style.left=POS[i].x+'px';e.style.top=POS[i].y+'px'});
- // placas: uma por região, na faixa de cima, sobre a primeira estação da região
- const usadas=[];let pl='';
- D.g.forEach((g,gi)=>{const ids=N.map((_,i)=>i).filter(i=>N[i].g===gi);const i0=ids.reduce((a,b)=>POS[b].x<POS[a].x||(POS[b].x===POS[a].x&&POS[b].y<POS[a].y)?b:a);
-  let px=POS[i0].x+cw/2-10;const larg=Math.max(120,g.n.length*8.6+30);
-  usadas.forEach(u=>{if(Math.abs(u.x-px)<(u.w+larg)/2+8)px=u.x+(u.w+larg)/2+10});usadas.push({x:px,w:larg});
-  pl+='<div class="placa" data-g="'+gi+'" style="left:'+px+'px;top:6px"><div class="pl" style="border-bottom:4px solid '+CORES[gi%CORES.length]+'"><small>REGIÃO '+(gi+1)+'</small>'+g.n+'</div><div class="poste"></div></div>'});
- // núcleo e carimbo
- const cx=mob?110:150,cy=topo+util/2;
- let k=pl+'<div class="nucleo" style="left:'+cx+'px;top:'+cy+'px"><div class="disco"><svg viewBox="0 0 150 150"><g class="gira" fill="#1B2A4A">'+Array.from({length:12},(_,j)=>'<rect x="69" y="2" width="12" height="16" rx="3" transform="rotate('+j*30+' 75 75)"/>').join('')+'</g><circle cx="75" cy="75" r="60" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><circle cx="75" cy="75" r="52" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="5 4"/></svg><div><div class="k">MÓDULO '+m+'</div><div class="h">'+D.t+'</div></div></div><div class="ideia">'+D.ideia+'</div></div>';
- const nxm=m<3?+m+1:null;
- k+='<div class="carimbo" style="left:'+fimX+'px;top:'+cy+'px"><div><span class="k">Projeto</span><span class="v">Faculdade de Bolso</span></div><div><span class="k">Disciplina</span><span class="v">Física I</span></div><div><span class="k">Desenho</span><span class="v">Árvore do módulo '+m+'</span></div><div><span class="k">Folha</span><span class="v">'+m+' / 3</span></div><div><span class="k">Base</span><span class="v">Halliday 10ª ed.</span></div><div><span class="k">Conteúdo</span><span class="v">'+D.caps.replace('Capítulos','Caps.')+'</span></div><div class="ass">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div><div class="prox">'+(nxm?'<a href="?m='+nxm+'">Ir para o Módulo '+nxm+' →</a>':'<a href="oficina-de-fisica.html#cola">Voltar à oficina</a>')+'</div></div>';
- palco.insertAdjacentHTML('beforeend',k);
- // esteiras: do fim do cartão do pai até a porca do filho
- const curva=(x1,y1,x2,y2)=>{const dx=Math.max(50,(x2-x1)*.5);return 'M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2};
- let s='';
- N.forEach((n,i)=>{if(!n.pais.length)s+=esteira(curva(cx+76,cy,POS[i].x,POS[i].y),' raiz')});
- D.e.forEach(([a,b])=>{const i=byT[a],j=byT[b];s+=esteira(curva(POS[i].x+cw+20,POS[i].y,POS[j].x,POS[j].y),'" data-a="'+i+'" data-b="'+j)});
- svg.innerHTML=s;
+ palco.style.width=largura+'px';palco.style.height=altura+'px';
+ svg.setAttribute('width',largura);svg.setAttribute('height',altura);svg.setAttribute('viewBox','0 0 '+largura+' '+altura);
+ hub.style.left=POS.hub.x+'px';hub.style.top=POS.hub.y+'px';
+ regs.forEach((e,gi)=>{e.style.left=POS.r[gi].x+'px';e.style.top=POS.r[gi].y+'px'});
+ fxs.forEach((e,i)=>{e.style.left=POS.f[i].x+'px';e.style.top=POS.f[i].y+'px'});
+ desenha(mob);
  if(sel>=0)acende(sel);
+ const mp=$('mapa');if(mp.scrollWidth>mp.clientWidth&&!mp.dataset.c){mp.scrollLeft=(mp.scrollWidth-mp.clientWidth)/2;mp.dataset.c=1}
 }
-/* destaque do caminho */
+function cabo(x1,y1,x2,y2,horiz){const d=horiz?'M'+x1+','+y1+' C'+((x1+x2)/2)+','+y1+' '+((x1+x2)/2)+','+y2+' '+x2+','+y2:'M'+x1+','+y1+' C'+x1+','+((y1+y2)/2)+' '+x2+','+((y1+y2)/2)+' '+x2+','+y2;
+ return '<path class="cabo" d="'+d+'"/><path class="cabo2" d="'+d+'"/><circle class="bola" cx="'+x1+'" cy="'+y1+'" r="6"/><circle class="bola" cx="'+x2+'" cy="'+y2+'" r="6"/>'}
+function desenha(mob){
+ const H=POS.hub;let s='';
+ D.g.forEach((g,gi)=>{const R=POS.r[gi];
+  if(!mob){const ex=R.dir>0?R.x:R.x+R.w,ey=R.y+R.h/2,ang=Math.atan2(ey-H.y,ex-H.x);s+=cabo(H.x+(H.r-18)*Math.cos(ang),H.y+(H.r-18)*Math.sin(ang),ex,ey,true);
+   N.forEach((n,i)=>{if(n.g!==gi)return;const F=POS.f[i];s+=cabo(R.dir>0?R.x+R.w:R.x,ey,R.dir>0?F.x:F.x+F.w,F.y+F.h/2,true)});}
+  else{s+=cabo(H.x,H.y+H.r-10,R.x+R.w/2,R.y,false);
+   N.forEach((n,i)=>{if(n.g!==gi)return;const F=POS.f[i];s+='<path class="cabo" d="M'+(R.x+18)+','+(R.y+R.h)+' L'+(R.x+18)+','+(F.y+F.h/2)+' L'+F.x+','+(F.y+F.h/2)+'"/><circle class="bola" cx="'+F.x+'" cy="'+(F.y+F.h/2)+'" r="5"/>'});}
+ });
+ D.e.forEach(([a,b])=>{const i=byT[a],j=byT[b],A=POS.f[i],B=POS.f[j],ay=A.y+A.h/2,by=B.y+B.h/2;let d;
+  if(mob){const x0=A.x+A.w-4,x1=B.x+B.w-4,o=Math.min(46,10+Math.abs(by-ay)*.08);d='M'+x0+','+ay+' C'+(x0+o)+','+ay+' '+(x1+o)+','+by+' '+x1+','+by}
+  else{const ax=A.x+A.w/2,bx=B.x+B.w/2;d='M'+ax+','+ay+' Q'+((ax+bx)/2)+','+((ay+by)/2-80)+' '+bx+','+by}
+  s+='<path class="elo" data-a="'+i+'" data-b="'+j+'" stroke="'+N[i].cor+'" d="'+d+'"/>'});
+ svg.innerHTML=s;
+}
 let sel=-1;
 function acende(i){sel=i;palco.classList.add('foco');palco.querySelectorAll('.acesa,.sel').forEach(e=>e.classList.remove('acesa','sel'));
  const viz=new Set([i,...N[i].pais,...N[i].filhos]);
- palco.querySelectorAll('.no').forEach(e=>{const k=+e.dataset.i;if(viz.has(k))e.classList.add('acesa');if(k===i)e.classList.add('sel')});
- svg.querySelectorAll('.lig[data-a]').forEach(p=>{if(+p.dataset.a===i||+p.dataset.b===i)p.classList.add('acesa')});palco.querySelectorAll('.placa').forEach(e=>{if(+e.dataset.g===N[i].g)e.classList.add('acesa')});}
+ palco.querySelectorAll('.fx').forEach(e=>{const k=+e.dataset.i;if(viz.has(k))e.classList.add('acesa');if(k===i)e.classList.add('sel')});
+ svg.querySelectorAll('.elo').forEach(p=>{if(+p.dataset.a===i||+p.dataset.b===i)p.classList.add('acesa')});}
 function apaga(){sel=-1;palco.classList.remove('foco')}
 monta();
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{monta();regAtual()},150)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(monta,150)});
 if(document.fonts)document.fonts.ready.then(monta);
-/* legenda das regiões */
-$('mini').innerHTML=D.g.map((g,i)=>'<button data-g="'+i+'" style="--cor:'+CORES[i%CORES.length]+'"><i></i>'+g.n+'</button>').join('');
-$('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g,ids=N.map((n,i)=>i).filter(i=>N[i].g===g),x=Math.min(...ids.map(i=>POS[i].x));
- mundo.scrollTo({left:x-140,behavior:'smooth'});palco.classList.add('foco');palco.querySelectorAll('.acesa,.sel').forEach(e=>e.classList.remove('acesa','sel'));
- palco.querySelectorAll('.no').forEach(e=>{if(N[+e.dataset.i].g===g)e.classList.add('acesa')});palco.querySelectorAll('.placa').forEach(e=>{if(+e.dataset.g===g)e.classList.add('acesa')});
- svg.querySelectorAll('.lig[data-a]').forEach(p=>{if(N[+p.dataset.a].g===g&&N[+p.dataset.b].g===g)p.classList.add('acesa')});
- clearTimeout(window.__t);window.__t=setTimeout(apaga,2600)});
-function regAtual(){const c=mundo.scrollLeft+innerWidth*.5;const cnt={};N.forEach((n,i)=>{if(POS[i]&&Math.abs(POS[i].x-c)<innerWidth*.5)cnt[n.g]=(cnt[n.g]||0)+1});
- [...$('mini').children].forEach((b,i)=>b.classList.toggle('on',!!cnt[i]))}
-mundo.addEventListener('scroll',()=>{regAtual();if(mundo.scrollLeft>40)$('dica').style.opacity=0},{passive:true});regAtual();
-mundo.addEventListener('wheel',e=>{if($('pop').classList.contains('on'))return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){mundo.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
-let ar=null,mov=0;
-mundo.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;ar={x:e.clientX,s:mundo.scrollLeft};mov=0});
-addEventListener('pointermove',e=>{if(!ar)return;const dx=e.clientX-ar.x;mov=Math.max(mov,Math.abs(dx));if(mov>5){mundo.classList.add('arrasta');mundo.scrollLeft=ar.s-dx}});
-addEventListener('pointerup',()=>{ar=null;setTimeout(()=>mundo.classList.remove('arrasta'),0)});
-palco.addEventListener('mouseover',e=>{const b=e.target.closest('.no');if(b&&!$('pop').classList.contains('on'))acende(+b.dataset.i)});
+palco.addEventListener('mouseover',e=>{const b=e.target.closest('.fx');if(b&&!$('pop').classList.contains('on'))acende(+b.dataset.i)});
 palco.addEventListener('mouseleave',()=>{if(!$('pop').classList.contains('on'))apaga()});
-/* pop-up */
+$('carimbo').innerHTML='<div><span class="k">Projeto</span><span class="v">Faculdade de Bolso</span></div><div><span class="k">Desenho</span><span class="v">Mapa do módulo '+m+'</span></div><div><span class="k">Folha</span><span class="v">'+m+' / 3</span></div><div><span class="k">Disciplina</span><span class="v">Física I</span></div><div><span class="k">Base</span><span class="v">Halliday 10ª ed.</span></div><div><span class="k">Conteúdo</span><span class="v">'+D.caps.replace('Capítulos','Caps.')+'</span></div><div class="ass">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>';
 const sub=x=>String(x||'').replace(/([A-Za-zμσΔ])_([A-Za-z0-9áíú,]+)/g,'$1<sub>$2</sub>');
 const chip=i=>'<button class="chip" data-go="'+i+'" style="--cor:'+N[i].cor+'">'+N[i].t+'</button>';
 function abre(i){const n=N[i],d=IDX[norm(n.t)]||{};
- $('jan').innerHTML='<button class="fecha" id="fecha" aria-label="Fechar">✕</button><div class="in"><div class="reg" style="--cor:'+n.cor+'"><i></i>'+n.reg+'</div><h2 id="popT">'+n.t+'</h2>'+
+ $('jan').innerHTML='<button class="fecha" id="fecha" aria-label="Fechar">✕</button><div class="in"><div class="reg2" style="--cor:'+n.cor+'"><i></i>'+n.reg+'</div><h2 id="popT">'+n.t+'</h2>'+
  '<div class="big">'+n.eq+'</div>'+(d.o?'<p class="o">'+sub(d.o)+'</p>':'')+
  (d.t&&d.t.length?'<div class="k">Componentes da fórmula</div><div class="comps">'+d.t.map(c=>'<div class="comp"><b>'+sub(c[0])+'</b><span>'+sub(c[1])+'</span></div>').join('')+'</div>':'')+
  (d.d?'<div class="k">Cuidado</div><div class="nota">'+sub(d.d)+'</div>':'')+(d.e?'<div class="k">Exemplo rápido</div><div class="ex">'+sub(d.e)+'</div>':'')+
  '<div class="lembra">Lembrete: '+n.p+'</div>'+
- '<div class="liga"><div><div class="k">Vem de</div><div class="chips">'+(n.pais.length?n.pais.map(chip).join(''):'<span class="vazio">é uma raiz: começa por aqui</span>')+'</div></div><div><div class="k">Leva a</div><div class="chips">'+(n.filhos.length?n.filhos.map(chip).join(''):'<span class="vazio">ponta da árvore</span>')+'</div></div></div></div>';
- $('pop').classList.add('on');$('jan').scrollTop=0;acende(i);
- mundo.scrollTo({left:POS[i].x-innerWidth/2+100,behavior:'smooth'});$('fecha').focus();}
-function fecha(){$('pop').classList.remove('on');const el=palco.querySelector('.no[data-i="'+sel+'"]');apaga();if(el)el.focus({preventScroll:true})}
-palco.addEventListener('click',e=>{if(mov>5){mov=0;return}const b=e.target.closest('.no');if(b)abre(+b.dataset.i);else apaga()});
+ '<div class="liga"><div><div class="k">Vem de</div><div class="chips">'+(n.pais.length?n.pais.map(chip).join(''):'<span class="vazio">é uma base: começa por aqui</span>')+'</div></div><div><div class="k">Leva a</div><div class="chips">'+(n.filhos.length?n.filhos.map(chip).join(''):'<span class="vazio">ponta: não gera outra fórmula aqui</span>')+'</div></div></div></div>';
+ $('pop').classList.add('on');$('jan').scrollTop=0;acende(i);$('fecha').focus();}
+function fecha(){const i=sel;$('pop').classList.remove('on');const el=palco.querySelector('.fx[data-i="'+i+'"]');if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}}
+palco.addEventListener('click',e=>{const b=e.target.closest('.fx');if(b)abre(+b.dataset.i);else apaga()});
 $('pop').addEventListener('click',e=>{const t=e.target;if(t.id==='pop'||t.id==='fecha')fecha();const g=t.closest('[data-go]');if(g)abre(+g.dataset.go)});
-addEventListener('keydown',e=>{if($('pop').classList.contains('on')){if(e.key==='Escape')fecha();return}
- if(e.key==='ArrowRight')mundo.scrollBy({left:280,behavior:'smooth'});if(e.key==='ArrowLeft')mundo.scrollBy({left:-280,behavior:'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').classList.contains('on'))fecha()});
 })();
 </script>
 </body>
