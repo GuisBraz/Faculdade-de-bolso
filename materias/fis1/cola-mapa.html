@@ -22,23 +22,33 @@ body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:#EEF3F
 .mundo.arrasta{cursor:grabbing}
 .palco{position:relative;height:100%}
 svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
-.lig{fill:none;stroke-width:3;stroke-linecap:round;opacity:.75;transition:opacity .2s,stroke-width .2s}
-.lig.raiz{stroke:var(--ink2);stroke-dasharray:5 6;stroke-width:2;opacity:.5}
-/* nós */
-.no{position:absolute;z-index:3;width:220px;border:0;padding:0;background:none;text-align:center;cursor:pointer;color:inherit;font:inherit;transition:opacity .2s,transform .15s}
-.no .c{position:relative;display:block;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 10px 9px 12px;box-shadow:4px 4px 0 rgba(27,42,74,.15)}
-.no .c:before{content:"";position:absolute;left:-2px;top:-2px;bottom:-2px;width:8px;border-radius:14px 0 0 14px;background:var(--cor)}
+.esteira{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-width:20}
+.esteira2{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:12}
+.fluxo{fill:none;stroke:var(--ouro);stroke-linecap:round;stroke-width:5;stroke-dasharray:2 15;animation:flui 1.6s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-34}}
+.lig{transition:opacity .2s}
+.lig.raiz .esteira{stroke-width:12}.lig.raiz .esteira2{stroke-width:6}.lig.raiz .fluxo{stroke-width:3}
+/* estações: porca + cartão */
+.no{position:absolute;z-index:3;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;display:flex;align-items:center;transform:translateY(-50%);transition:opacity .2s}
+.no .porca{position:relative;flex:none;width:60px;height:60px;margin-left:-30px;z-index:2}
+.no .porca svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.no:hover .porca svg,.no:focus-visible .porca svg{transform:rotate(60deg)}
+.no .c{display:block;width:var(--cw);margin-left:-6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px 9px 14px;text-align:center;box-shadow:4px 4px 0 rgba(27,42,74,.15);transition:transform .15s,box-shadow .15s}
 .no .t{display:block;font:700 10.5px/1.25 "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro)}
 .no .eq{display:block;font:400 16.5px/1.4 "Cambria Math","STIX Two Text",Georgia,serif;color:var(--ink);margin-top:2px}
 .no .eq i,.big i{font-style:italic}
-.no .porca{position:absolute;right:-11px;top:-11px;width:24px;height:24px}
-.no:hover,.no:focus-visible{transform:translateY(-2px);outline:none}
-.no:hover .c,.no:focus-visible .c{border-color:var(--royal);box-shadow:5px 7px 0 rgba(36,83,199,.22)}
+.no:hover .c,.no:focus-visible .c{transform:translateY(-3px);border-color:var(--royal);box-shadow:5px 7px 0 rgba(36,83,199,.22)}
+.no:focus-visible{outline:none}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
 .rt{display:inline-block}.rt:before{content:"√"}.rt>span{border-top:1px solid currentColor;padding:0 2px}
+/* placas de região */
+.placa{position:absolute;z-index:4;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.placa .pl{display:inline-block;background:var(--ink);color:#fff;font:700 15px/1.2 Kalam,cursive;padding:5px 12px 4px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink),3px 4px 0 2px rgba(27,42,74,.2);white-space:nowrap}
+.placa .pl small{display:block;font:700 9px "JetBrains Mono",monospace;letter-spacing:.14em;color:#F0C674}
+.placa .poste{width:5px;height:16px;background:repeating-linear-gradient(45deg,var(--ink) 0 5px,var(--ouro) 5px 10px)}
 /* foco: acende o caminho */
-.palco.foco .no{opacity:.25}.palco.foco .lig{opacity:.08}
-.palco.foco .no.acesa{opacity:1}.palco.foco .lig.acesa{opacity:1;stroke-width:4.5}
+.palco.foco .no,.palco.foco .placa{opacity:.22}.palco.foco .lig{opacity:.1}
+.palco.foco .no.acesa,.palco.foco .lig.acesa,.palco.foco .placa.acesa{opacity:1}
 .palco.foco .no.sel .c{border-color:var(--royal);box-shadow:0 0 0 4px rgba(90,169,230,.45),5px 7px 0 rgba(36,83,199,.22)}
 /* núcleo do módulo */
 .nucleo{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center;width:200px}
@@ -92,7 +102,7 @@ svg.fios{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow
 @media (max-width:640px){
  .hud .tit{display:none}
  .hud a{padding:5px 9px;font-size:12.5px}
- .no{width:186px}.no .eq{font-size:14.5px}.no .t{font-size:9.5px}
+ .no .eq{font-size:14.5px}.no .t{font-size:9.5px}
  .jan h2{font-size:25px}.jan .in{margin:8px;padding:14px}
  .liga{grid-template-columns:1fr}
 }
@@ -130,46 +140,47 @@ const prof=Array(N.length).fill(-1);
 function P(i){if(prof[i]>=0)return prof[i];prof[i]=0;prof[i]=N[i].pais.length?Math.max(...N[i].pais.map(P))+1:0;return prof[i]}
 N.forEach((_,i)=>P(i));
 const palco=$('palco'),mundo=$('mundo'),svg=$('fios');
-const PORCA='<svg class="porca" viewBox="0 0 24 24"><polygon points="12,1 21.5,6.5 21.5,17.5 12,23 2.5,17.5 2.5,6.5" fill="#fff" stroke="#1B2A4A" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#1B2A4A" stroke-width="2"/></svg>';
+const PORCA=c=>'<svg viewBox="0 0 60 60"><g fill="#1B2A4A">'+Array.from({length:8},(_,i)=>'<rect x="26" y="1" width="8" height="10" rx="2" transform="rotate('+i*45+' 30 30)"/>').join('')+'</g><circle cx="30" cy="30" r="22" fill="'+c+'" stroke="#1B2A4A" stroke-width="3"/><polygon points="30,21 37.8,25.5 37.8,34.5 30,39 22.2,34.5 22.2,25.5" fill="#fff" stroke="#1B2A4A" stroke-width="2"/><circle cx="30" cy="30" r="3.4" fill="#1B2A4A"/></svg>';
 let POS=[];
+const esteira=(d,extra)=>'<g class="lig'+(extra||'')+'"><path class="esteira" d="'+d+'"/><path class="esteira2" d="'+d+'"/><path class="fluxo" d="'+d+'"/></g>';
 function monta(){
- const H=mundo.clientHeight,mob=innerWidth<640,cw=mob?186:220,gapX=mob?70:110,topo=22,base=86,util=H-topo-base;
- palco.querySelectorAll('.no,.nucleo,.carimbo').forEach(e=>e.remove());
- // renderiza para medir alturas
- let h='';N.forEach((n,i)=>{h+='<button class="no" data-i="'+i+'" style="--cor:'+n.cor+';left:-9999px;top:0" aria-label="'+n.t+'"><span class="c">'+PORCA+'<span class="t">'+n.t+'</span><span class="eq">'+n.eq+'</span></span></button>'});
+ const H=mundo.clientHeight,mob=innerWidth<640,cw=mob?178:214,gapX=mob?120:150,faixa=62,topo=faixa+10,base=86,util=H-topo-base;
+ palco.style.setProperty('--cw',cw+'px');
+ palco.querySelectorAll('.no,.nucleo,.carimbo,.placa').forEach(e=>e.remove());
+ let h='';N.forEach((n,i)=>{h+='<button class="no" data-i="'+i+'" style="left:-9999px;top:0" aria-label="'+n.t+'"><span class="porca">'+PORCA(n.cor)+'</span><span class="c"><span class="t">'+n.t+'</span><span class="eq">'+n.eq+'</span></span></button>'});
  palco.insertAdjacentHTML('beforeend',h);
- const els=[...palco.querySelectorAll('.no')],alt=els.map(e=>e.offsetHeight);
- // colunas por profundidade, quebrando colunas cheias
- const maxD=Math.max(...prof),cols=[];
- const yOf=[];
- let x=(mob?150:200)+ (mob?120:150);
- const nx=[];
+ const els=[...palco.querySelectorAll('.no')],alt=els.map(e=>Math.max(60,e.offsetHeight));
+ const maxD=Math.max(...prof),yOf=[],nx=[];
+ let x=mob?300:380;
  for(let d=0;d<=maxD;d++){
   let col=N.map((_,i)=>i).filter(i=>prof[i]===d);
-  // ordena pela média dos pais (menos cruzamentos), depois pela região
-  col.sort((a,b)=>{const ma=N[a].pais.length?N[a].pais.reduce((s,p)=>s+yOf[p],0)/N[a].pais.length:N[a].g*1000,mb=N[b].pais.length?N[b].pais.reduce((s,p)=>s+yOf[p],0)/N[b].pais.length:N[b].g*1000;return ma-mb||N[a].g-N[b].g});
-  // divide em sub-colunas se não couber
+  col.sort((a,b)=>{const f=k=>N[k].pais.length?N[k].pais.reduce((s,p)=>s+yOf[p],0)/N[k].pais.length:N[k].g*1000;return f(a)-f(b)||N[a].g-N[b].g});
   const parts=[];let cur=[],acc=0;
-  col.forEach(i=>{const hh=alt[i]+16;if(acc+hh>util&&cur.length){parts.push(cur);cur=[];acc=0}cur.push(i);acc+=hh});if(cur.length)parts.push(cur);
-  parts.forEach(pt=>{const tot=pt.reduce((s,i)=>s+alt[i],0),gap=Math.min(46,(util-tot)/(pt.length+1));let y=topo+(util-tot-gap*(pt.length-1))/2;
+  col.forEach(i=>{const hh=alt[i]+18;if(acc+hh>util&&cur.length){parts.push(cur);cur=[];acc=0}cur.push(i);acc+=hh});if(cur.length)parts.push(cur);
+  parts.forEach(pt=>{const tot=pt.reduce((s,i)=>s+alt[i],0),gap=Math.min(50,(util-tot)/(pt.length+1));let y=topo+(util-tot-gap*(pt.length-1))/2;
    pt.forEach(i=>{yOf[i]=y+alt[i]/2;nx[i]=x;y+=alt[i]+gap});x+=cw+gapX;});
  }
- const fimX=x-gapX+70;
- const largura=fimX+(mob?380:430);
+ const fimX=x-gapX+60,largura=fimX+(mob?380:430);
  palco.style.width=largura+'px';svg.setAttribute('width',largura);svg.setAttribute('viewBox','0 0 '+largura+' '+H);
- POS=N.map((_,i)=>({x:nx[i],y:yOf[i],h:alt[i]}));
- els.forEach((e,i)=>{e.style.left=POS[i].x+'px';e.style.top=(POS[i].y-alt[i]/2)+'px'});
- // núcleo
- const cx=mob?95:120,cy=topo+util/2;
- let k='<div class="nucleo" style="left:'+cx+'px;top:'+cy+'px"><div class="disco"><svg viewBox="0 0 150 150"><g class="gira" fill="#1B2A4A">'+Array.from({length:12},(_,j)=>'<rect x="69" y="2" width="12" height="16" rx="3" transform="rotate('+j*30+' 75 75)"/>').join('')+'</g><circle cx="75" cy="75" r="60" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><circle cx="75" cy="75" r="52" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="5 4"/></svg><div><div class="k">MÓDULO '+m+'</div><div class="h">'+D.t+'</div></div></div><div class="ideia">'+D.ideia+'</div></div>';
+ POS=N.map((_,i)=>({x:nx[i],y:yOf[i]}));
+ els.forEach((e,i)=>{e.style.left=POS[i].x+'px';e.style.top=POS[i].y+'px'});
+ // placas: uma por região, na faixa de cima, sobre a primeira estação da região
+ const usadas=[];let pl='';
+ D.g.forEach((g,gi)=>{const ids=N.map((_,i)=>i).filter(i=>N[i].g===gi);const i0=ids.reduce((a,b)=>POS[b].x<POS[a].x||(POS[b].x===POS[a].x&&POS[b].y<POS[a].y)?b:a);
+  let px=POS[i0].x+cw/2-10;const larg=Math.max(120,g.n.length*8.6+30);
+  usadas.forEach(u=>{if(Math.abs(u.x-px)<(u.w+larg)/2+8)px=u.x+(u.w+larg)/2+10});usadas.push({x:px,w:larg});
+  pl+='<div class="placa" data-g="'+gi+'" style="left:'+px+'px;top:6px"><div class="pl" style="border-bottom:4px solid '+CORES[gi%CORES.length]+'"><small>REGIÃO '+(gi+1)+'</small>'+g.n+'</div><div class="poste"></div></div>'});
+ // núcleo e carimbo
+ const cx=mob?110:150,cy=topo+util/2;
+ let k=pl+'<div class="nucleo" style="left:'+cx+'px;top:'+cy+'px"><div class="disco"><svg viewBox="0 0 150 150"><g class="gira" fill="#1B2A4A">'+Array.from({length:12},(_,j)=>'<rect x="69" y="2" width="12" height="16" rx="3" transform="rotate('+j*30+' 75 75)"/>').join('')+'</g><circle cx="75" cy="75" r="60" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><circle cx="75" cy="75" r="52" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="5 4"/></svg><div><div class="k">MÓDULO '+m+'</div><div class="h">'+D.t+'</div></div></div><div class="ideia">'+D.ideia+'</div></div>';
  const nxm=m<3?+m+1:null;
  k+='<div class="carimbo" style="left:'+fimX+'px;top:'+cy+'px"><div><span class="k">Projeto</span><span class="v">Faculdade de Bolso</span></div><div><span class="k">Disciplina</span><span class="v">Física I</span></div><div><span class="k">Desenho</span><span class="v">Árvore do módulo '+m+'</span></div><div><span class="k">Folha</span><span class="v">'+m+' / 3</span></div><div><span class="k">Base</span><span class="v">Halliday 10ª ed.</span></div><div><span class="k">Conteúdo</span><span class="v">'+D.caps.replace('Capítulos','Caps.')+'</span></div><div class="ass">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div><div class="prox">'+(nxm?'<a href="?m='+nxm+'">Ir para o Módulo '+nxm+' →</a>':'<a href="oficina-de-fisica.html#cola">Voltar à oficina</a>')+'</div></div>';
  palco.insertAdjacentHTML('beforeend',k);
- // fios
- let s='<defs>'+CORES.map((c,j)=>'<marker id="s'+j+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+c+'"/></marker>').join('')+'</defs>';
- N.forEach((n,i)=>{if(!n.pais.length){const x2=POS[i].x-4,y2=POS[i].y,x1=cx+78,y1=cy;s+='<path class="lig raiz" d="M'+x1+','+y1+' C'+(x1+60)+','+y1+' '+(x2-60)+','+y2+' '+x2+','+y2+'"/>'}});
- D.e.forEach(([a,b])=>{const i=byT[a],j=byT[b],A=POS[i],B=POS[j],x1=A.x+cw+2,y1=A.y,x2=B.x-6,y2=B.y,dx=Math.max(40,(x2-x1)*.45);
-  s+='<path class="lig" data-a="'+i+'" data-b="'+j+'" stroke="'+N[i].cor+'" marker-end="url(#s'+(N[i].g%CORES.length)+')" d="M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2+'"/>'});
+ // esteiras: do fim do cartão do pai até a porca do filho
+ const curva=(x1,y1,x2,y2)=>{const dx=Math.max(50,(x2-x1)*.5);return 'M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2};
+ let s='';
+ N.forEach((n,i)=>{if(!n.pais.length)s+=esteira(curva(cx+76,cy,POS[i].x,POS[i].y),' raiz')});
+ D.e.forEach(([a,b])=>{const i=byT[a],j=byT[b];s+=esteira(curva(POS[i].x+cw+20,POS[i].y,POS[j].x,POS[j].y),'" data-a="'+i+'" data-b="'+j)});
  svg.innerHTML=s;
  if(sel>=0)acende(sel);
 }
@@ -178,7 +189,7 @@ let sel=-1;
 function acende(i){sel=i;palco.classList.add('foco');palco.querySelectorAll('.acesa,.sel').forEach(e=>e.classList.remove('acesa','sel'));
  const viz=new Set([i,...N[i].pais,...N[i].filhos]);
  palco.querySelectorAll('.no').forEach(e=>{const k=+e.dataset.i;if(viz.has(k))e.classList.add('acesa');if(k===i)e.classList.add('sel')});
- svg.querySelectorAll('.lig[data-a]').forEach(p=>{if(+p.dataset.a===i||+p.dataset.b===i)p.classList.add('acesa')});}
+ svg.querySelectorAll('.lig[data-a]').forEach(p=>{if(+p.dataset.a===i||+p.dataset.b===i)p.classList.add('acesa')});palco.querySelectorAll('.placa').forEach(e=>{if(+e.dataset.g===N[i].g)e.classList.add('acesa')});}
 function apaga(){sel=-1;palco.classList.remove('foco')}
 monta();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{monta();regAtual()},150)});
@@ -187,7 +198,7 @@ if(document.fonts)document.fonts.ready.then(monta);
 $('mini').innerHTML=D.g.map((g,i)=>'<button data-g="'+i+'" style="--cor:'+CORES[i%CORES.length]+'"><i></i>'+g.n+'</button>').join('');
 $('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g,ids=N.map((n,i)=>i).filter(i=>N[i].g===g),x=Math.min(...ids.map(i=>POS[i].x));
  mundo.scrollTo({left:x-140,behavior:'smooth'});palco.classList.add('foco');palco.querySelectorAll('.acesa,.sel').forEach(e=>e.classList.remove('acesa','sel'));
- palco.querySelectorAll('.no').forEach(e=>{if(N[+e.dataset.i].g===g)e.classList.add('acesa')});
+ palco.querySelectorAll('.no').forEach(e=>{if(N[+e.dataset.i].g===g)e.classList.add('acesa')});palco.querySelectorAll('.placa').forEach(e=>{if(+e.dataset.g===g)e.classList.add('acesa')});
  svg.querySelectorAll('.lig[data-a]').forEach(p=>{if(N[+p.dataset.a].g===g&&N[+p.dataset.b].g===g)p.classList.add('acesa')});
  clearTimeout(window.__t);window.__t=setTimeout(apaga,2600)});
 function regAtual(){const c=mundo.scrollLeft+innerWidth*.5;const cnt={};N.forEach((n,i)=>{if(POS[i]&&Math.abs(POS[i].x-c)<innerWidth*.5)cnt[n.g]=(cnt[n.g]||0)+1});
