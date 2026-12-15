@@ -1,4 +1,4 @@
-/* Física I · cola em mapa mental, por módulo (gerado da cola da oficina) */
+/* Física I · cola em árvore: fórmulas por módulo e ligações (e = [de, para]) */
 window.FIS1_MAPAS={
  "1": {
   "t": "Movimento e vetores",
@@ -101,6 +101,64 @@ window.FIS1_MAPAS={
      }
     ]
    }
+  ],
+  "e": [
+   [
+    "Velocidade média",
+    "Instantâneas"
+   ],
+   [
+    "Instantâneas",
+    "MUV"
+   ],
+   [
+    "MUV",
+    "Torricelli"
+   ],
+   [
+    "MUV",
+    "Queda livre"
+   ],
+   [
+    "Torricelli",
+    "Queda livre"
+   ],
+   [
+    "Vetor: módulo e ângulo",
+    "Produto escalar"
+   ],
+   [
+    "Vetor: módulo e ângulo",
+    "Produto vetorial"
+   ],
+   [
+    "Vetor: módulo e ângulo",
+    "Projétil"
+   ],
+   [
+    "MUV",
+    "Projétil"
+   ],
+   [
+    "Queda livre",
+    "Projétil"
+   ],
+   [
+    "Projétil",
+    "Alcance"
+   ],
+   [
+    "Instantâneas",
+    "MCU"
+   ],
+   [
+    "Vetor: módulo e ângulo",
+    "MCU"
+   ],
+   [
+    "Vetor: módulo e ângulo",
+    "Movimento relativo"
+   ]
   ]
  },
  "2": {
@@ -269,6 +327,148 @@ window.FIS1_MAPAS={
      }
     ]
    }
+  ],
+  "e": [
+   [
+    "2ª lei",
+    "Peso"
+   ],
+   [
+    "2ª lei",
+    "Plano inclinado"
+   ],
+   [
+    "Componentes",
+    "Plano inclinado"
+   ],
+   [
+    "Peso",
+    "Plano inclinado"
+   ],
+   [
+    "2ª lei",
+    "Elevador"
+   ],
+   [
+    "Peso",
+    "Elevador"
+   ],
+   [
+    "2ª lei",
+    "Atrito estático"
+   ],
+   [
+    "2ª lei",
+    "Atrito cinético"
+   ],
+   [
+    "Atrito cinético",
+    "Polia + mesa"
+   ],
+   [
+    "3ª lei",
+    "Polia + mesa"
+   ],
+   [
+    "Plano inclinado",
+    "Ângulo crítico"
+   ],
+   [
+    "Atrito estático",
+    "Ângulo crítico"
+   ],
+   [
+    "Arrasto",
+    "Velocidade terminal"
+   ],
+   [
+    "Peso",
+    "Velocidade terminal"
+   ],
+   [
+    "2ª lei",
+    "Centrípeta"
+   ],
+   [
+    "Centrípeta",
+    "Curva plana"
+   ],
+   [
+    "Atrito estático",
+    "Curva plana"
+   ],
+   [
+    "Centrípeta",
+    "Curva compensada"
+   ],
+   [
+    "Componentes",
+    "Curva compensada"
+   ],
+   [
+    "Centrípeta",
+    "Loop (topo)"
+   ],
+   [
+    "Peso",
+    "Loop (topo)"
+   ],
+   [
+    "2ª lei",
+    "Energia cinética · trabalho"
+   ],
+   [
+    "Energia cinética · trabalho",
+    "Hooke · massa-mola"
+   ],
+   [
+    "Energia cinética · trabalho",
+    "Potência"
+   ],
+   [
+    "Energia cinética · trabalho",
+    "Potencial e trabalho"
+   ],
+   [
+    "Potencial e trabalho",
+    "U gravitacional"
+   ],
+   [
+    "Peso",
+    "U gravitacional"
+   ],
+   [
+    "Potencial e trabalho",
+    "U elástica"
+   ],
+   [
+    "Hooke · massa-mola",
+    "U elástica"
+   ],
+   [
+    "U gravitacional",
+    "Conservação (sem atrito)"
+   ],
+   [
+    "U elástica",
+    "Conservação (sem atrito)"
+   ],
+   [
+    "Potencial e trabalho",
+    "Curva de U(x)"
+   ],
+   [
+    "Conservação (sem atrito)",
+    "Curva de U(x)"
+   ],
+   [
+    "Conservação (sem atrito)",
+    "Com atrito"
+   ],
+   [
+    "Atrito cinético",
+    "Com atrito"
+   ]
   ]
  },
  "3": {
@@ -438,6 +638,136 @@ window.FIS1_MAPAS={
      }
     ]
    }
+  ],
+  "e": [
+   [
+    "Centro de massa",
+    "CM em movimento"
+   ],
+   [
+    "Momento linear",
+    "CM em movimento"
+   ],
+   [
+    "Momento linear",
+    "Impulso"
+   ],
+   [
+    "Momento linear",
+    "Conservação do momento"
+   ],
+   [
+    "Impulso",
+    "Conservação do momento"
+   ],
+   [
+    "Conservação do momento",
+    "Colisões"
+   ],
+   [
+    "Colisões",
+    "Elástica (alvo parado)"
+   ],
+   [
+    "Variáveis angulares",
+    "MUV angular"
+   ],
+   [
+    "Variáveis angulares",
+    "Giro e linha reta"
+   ],
+   [
+    "Momento de inércia",
+    "Tabela de I"
+   ],
+   [
+    "Tabela de I",
+    "Eixos paralelos"
+   ],
+   [
+    "Centro de massa",
+    "Eixos paralelos"
+   ],
+   [
+    "Momento de inércia",
+    "Energia de rotação"
+   ],
+   [
+    "Giro e linha reta",
+    "Energia de rotação"
+   ],
+   [
+    "Torque",
+    "2ª lei da rotação"
+   ],
+   [
+    "Momento de inércia",
+    "2ª lei da rotação"
+   ],
+   [
+    "2ª lei da rotação",
+    "Polia com massa"
+   ],
+   [
+    "Giro e linha reta",
+    "Polia com massa"
+   ],
+   [
+    "Torque",
+    "W e P na rotação"
+   ],
+   [
+    "Energia de rotação",
+    "W e P na rotação"
+   ],
+   [
+    "Giro e linha reta",
+    "Rolamento"
+   ],
+   [
+    "Rolamento",
+    "Energia no rolamento"
+   ],
+   [
+    "Energia de rotação",
+    "Energia no rolamento"
+   ],
+   [
+    "2ª lei da rotação",
+    "Rampa"
+   ],
+   [
+    "Rolamento",
+    "Rampa"
+   ],
+   [
+    "Momento linear",
+    "Momento angular"
+   ],
+   [
+    "Momento de inércia",
+    "Momento angular"
+   ],
+   [
+    "Torque",
+    "Momento angular"
+   ],
+   [
+    "Momento angular",
+    "Conservação de L"
+   ],
+   [
+    "Conservação do momento",
+    "Conservação de L"
+   ],
+   [
+    "Conservação de L",
+    "K com L constante"
+   ],
+   [
+    "Energia de rotação",
+    "K com L constante"
+   ]
   ]
  }
 };
