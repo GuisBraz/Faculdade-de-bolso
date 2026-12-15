@@ -2,169 +2,187 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Física I · Cola em mapa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Física I · Mapa da cola</title>
 <link rel="icon" type="image/png" href="../../icons/logo-favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--papel:#F4F7FA;--ink:#1B2A4A;--ink2:#56657D;--royal:#2453C7;--celeste:#5AA9E6;--ouro:#B7791F;--ok:#2E8B57;--grid1:rgba(36,83,199,.07);--grid2:rgba(36,83,199,.14)}
+:root{--ink:#1B2A4A;--ink2:#56657D;--royal:#2453C7;--celeste:#5AA9E6;--ouro:#B7791F;--ok:#2E8B57;--topo:58px}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:var(--papel);
- background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid1) 1px,transparent 1px),linear-gradient(90deg,var(--grid1) 1px,transparent 1px);
- background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px}
-a{color:var(--royal)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1320px;margin:0 auto;padding:14px 18px}
-.top a{text-decoration:none;font-weight:600;font-size:14px;background:#fff;border:1.5px solid var(--celeste);border-radius:20px;padding:5px 14px}
-.mods{display:flex;gap:6px}
-.mods a.on{background:var(--royal);color:#fff;border-color:var(--royal)}
-/* folha */
-.folha{position:relative;max-width:1320px;margin:0 auto 18px;padding:18px 22px 26px;border:2px solid var(--ink);background:rgba(255,255,255,.55);outline:1px solid var(--ink);outline-offset:6px}
-.folha:before,.folha:after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--ouro)}
-.folha:before{left:-12px;top:-12px;border-right:0;border-bottom:0}.folha:after{right:-12px;bottom:-12px;border-left:0;border-top:0}
-/* mapa */
-.mapa{position:relative;display:grid;grid-template-columns:1fr minmax(240px,.9fr) 1fr;grid-template-areas:"s1 s2 s3" "s8 hub s4" "s7 s6 s5";gap:46px 52px;align-items:center;padding:18px 0}
-.fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.hub{grid-area:hub;position:relative;z-index:2;text-align:center;justify-self:center;width:100%;max-width:330px}
-.porca{position:relative;margin:0 auto;width:250px;height:250px;display:grid;place-items:center}
-.porca svg{position:absolute;inset:0;width:100%;height:100%}
-.porca .gira{transform-origin:125px 125px;animation:gira 40s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.hub-txt{position:relative;padding:0 48px;max-width:250px}
-.hub-k{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--ouro)}
-.hub h1{margin:4px 0 3px;font:700 24px/1.05 Kalam,cursive;color:var(--royal)}
-.hub h1.longo{font-size:20px}
-.hub-c{font:400 13px/1.2 Kalam,cursive;color:var(--ink2)}
-.hub-i{position:relative;z-index:3;display:inline-block;margin-top:10px;font:400 15.5px/1.35 Kalam,cursive;color:var(--ink);background:#fff;border:1.5px dashed var(--ouro);border-radius:12px;padding:4px 12px}
-.ramo{position:relative;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:30px 14px 12px;box-shadow:4px 4px 0 rgba(27,42,74,.12)}
-.ramo .cab{position:absolute;top:-17px;left:14px;right:14px;display:flex;align-items:center;gap:8px}
-.ramo .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font:700 17px Kalam,cursive;border:2px solid #fff;box-shadow:0 0 0 2px var(--royal)}
-.ramo .nome{background:var(--ink);color:#fff;border-radius:10px;padding:3px 12px;font:700 15.5px/1.25 Kalam,cursive;max-width:100%}
-.ramo .ic{position:absolute;right:10px;top:8px;width:30px;height:30px;color:var(--celeste);opacity:.9}
-.f{display:block;width:100%;text-align:center;background:none;border:0;border-top:1.5px dashed #C9D6EA;padding:8px 4px 7px;cursor:pointer;color:inherit;font:inherit;border-radius:8px}
-.f:first-of-type{border-top:0}
-.f:hover,.f:focus-visible{background:#EEF5FC;outline:none}
-.f .t{display:block;font:600 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
-.f .eq{display:block;font:400 18px/1.45 "Cambria Math","STIX Two Text",Georgia,serif;color:var(--ink);margin:3px 0 1px}
-.f .eq i{font-style:italic}
-.f .p{display:block;font:400 14.5px/1.3 Kalam,cursive;color:var(--ink2)}
+html,body{margin:0;height:100%;overflow:hidden}
+body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;background:#EEF3F8 url(img/cola-fundo.jpg) center/cover no-repeat fixed;overscroll-behavior:none}
+.hud{position:fixed;top:0;left:0;right:0;height:var(--topo);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20;background:linear-gradient(#ffffffee,#ffffffcc);border-bottom:2px solid var(--ink);backdrop-filter:blur(6px)}
+.hud a{font:600 13.5px Inter,sans-serif;text-decoration:none;color:var(--royal);background:#fff;border:1.5px solid var(--celeste);border-radius:20px;padding:5px 12px;white-space:nowrap}
+.hud .mods a.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+.hud .mods{display:flex;gap:5px;margin-left:auto}
+.hud .tit{font:700 19px/1 Kalam,cursive;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .prog{font:700 12px "JetBrains Mono",monospace;color:var(--ouro);white-space:nowrap}
+.mundo{position:fixed;top:var(--topo);left:0;right:0;bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--royal) transparent;cursor:grab}
+.mundo.arrasta{cursor:grabbing}
+.palco{position:relative;height:100%}
+svg.trilha{position:absolute;left:0;top:0;height:100%;pointer-events:none}
+.esteira{fill:none;stroke:var(--ink);stroke-linecap:round}
+.esteira2{fill:none;stroke:#fff;stroke-linecap:round}
+.fluxo{fill:none;stroke:var(--ouro);stroke-linecap:round;stroke-dasharray:2 16;animation:flui 1.6s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-36}}
+.est{position:absolute;transform:translate(-50%,-50%);z-index:3;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.no{position:relative;width:60px;height:60px;display:grid;place-items:center}
+.no svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.est:hover .no svg,.est:focus-visible .no svg{transform:rotate(60deg)}
+.no b{position:relative;font:700 19px Kalam,cursive;color:#fff}
+.est .chk{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font:700 12px Inter;display:none;place-items:center;border:2px solid #fff}
+.est.vis .chk{display:grid}
+.card{position:absolute;left:50%;transform:translateX(-50%);width:230px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px 9px;text-align:center;box-shadow:4px 4px 0 rgba(27,42,74,.15);transition:transform .15s,box-shadow .15s}
+.est.cima .card{bottom:70px}.est.baixo .card{top:70px}
+.est:hover .card,.est:focus-visible .card{transform:translateX(-50%) translateY(-3px);box-shadow:5px 7px 0 rgba(36,83,199,.22);border-color:var(--royal)}
+.est.vis .card{border-color:var(--ok)}
+.card .t{display:block;font:700 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
+.card .eq{display:block;font:400 17px/1.4 "Cambria Math","STIX Two Text",Georgia,serif;color:var(--ink);margin-top:3px}
+.card .eq i,.big i{font-style:italic}
+.est:focus-visible{outline:none}.est:focus-visible .no svg{filter:drop-shadow(0 0 6px var(--celeste))}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
 .rt{display:inline-block}.rt:before{content:"√"}.rt>span{border-top:1px solid currentColor;padding:0 2px}
-/* trilha e carimbo */
-.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font:400 15px Kalam,cursive;color:var(--ink2);margin:6px 0 16px}
-.legenda b{color:var(--royal)}
-.carimbo{margin:18px 0 0 auto;max-width:640px;display:grid;grid-template-columns:1.4fr 1fr 1fr;border:2px solid var(--ink);background:#fff;font:500 12px/1.3 "JetBrains Mono",monospace}
-.carimbo>div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 9px}
-.carimbo>div:nth-child(3n){border-right:0}
-.carimbo .k{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
-.carimbo .v{font:700 15px Kalam,cursive;color:var(--ink)}
-.carimbo .ass{grid-column:1/-1;border-bottom:0;font:400 12px Inter,sans-serif;color:var(--ink2)}
-.carimbo .ass a{color:var(--ouro);font-weight:600}
-/* modal */
-.mod{position:fixed;inset:0;background:rgba(27,42,74,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.mod.on{display:flex}
-.cx{background:#fff;border:2px solid var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 16px;box-shadow:6px 6px 0 rgba(27,42,74,.2)}
-.cx h3{margin:0 0 4px;font:700 22px Kalam,cursive;color:var(--royal)}
-.cx .eq{text-align:center;font:400 21px "Cambria Math",Georgia,serif;margin:8px 0;padding:8px;background:var(--papel);border-radius:10px}
-.cx .k{font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--ouro);text-transform:uppercase;margin:12px 0 4px}
-.cx dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
-.cx dt{font-weight:700;color:var(--royal)}.cx dd{margin:0;color:var(--ink2)}
-.cx .nota{background:#FFF8EC;border-left:4px solid var(--ouro);padding:6px 10px;border-radius:6px}
-.cx .ex{background:#EEF7F1;border-left:4px solid var(--ok);padding:6px 10px;border-radius:6px}
-.cx button{margin-top:14px;width:100%;font:600 14px Inter;background:var(--royal);color:#fff;border:0;border-radius:10px;padding:9px;cursor:pointer}
-/* celular: árvore vertical */
-@media (max-width:900px){
- .mapa{display:block;padding-left:22px}
- .mapa:before{content:"";position:absolute;left:8px;top:300px;bottom:10px;border-left:3px dashed var(--celeste)}
- .fios{display:none}
- .hub{margin:0 auto 34px}
- .porca{width:210px;height:210px}
- .ramo{margin:0 0 34px}
- .ramo:after{content:"";position:absolute;left:-17px;top:16px;width:15px;border-top:3px dashed var(--celeste)}
- .carimbo{grid-template-columns:1fr 1fr}
- .carimbo>div:nth-child(3n){border-right:1px solid var(--ink)}.carimbo>div:nth-child(2n){border-right:0}
+.placa{position:absolute;transform:translate(-50%,0);z-index:2;text-align:center;pointer-events:none}
+.placa .pl{display:inline-block;background:var(--ink);color:#fff;font:700 16px/1.2 Kalam,cursive;padding:6px 14px 5px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 2px var(--ink),3px 4px 0 2px rgba(27,42,74,.2);white-space:nowrap}
+.placa .pl small{display:block;font:700 9.5px "JetBrains Mono",monospace;letter-spacing:.14em;color:#F0C674}
+.placa .poste{width:5px;height:26px;margin:0 auto;background:repeating-linear-gradient(45deg,var(--ink) 0 5px,var(--ouro) 5px 10px)}
+.placa.baixo .poste{order:-1}
+.placa.baixo{display:flex;flex-direction:column;align-items:center}
+.marco{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center}
+.marco .disco{width:124px;height:124px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--celeste);padding:10px}
+.marco .k{font:700 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--ouro)}
+.marco .h{font:700 18px/1.05 Kalam,cursive;color:var(--royal)}
+.marco .s{font:400 12.5px/1.2 Kalam,cursive;color:var(--ink2)}
+.marco .ideia{margin:14px auto 0;max-width:190px;font:400 14.5px/1.25 Kalam,cursive;color:var(--ink);background:#ffffffe0;border:1.5px dashed var(--ouro);border-radius:10px;padding:4px 8px}
+.marco a{display:inline-block;margin-top:14px;font:600 13px Inter;background:var(--royal);color:#fff;text-decoration:none;border-radius:20px;padding:6px 14px}
+.carimbo{position:absolute;transform:translate(0,-50%);z-index:3;width:330px;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:#fff;font:500 11px/1.3 "JetBrains Mono",monospace}
+.carimbo>div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 8px}.carimbo>div:nth-child(2n){border-right:0}
+.carimbo .k{display:block;font-size:9px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.carimbo .v{font:700 14px Kalam,cursive}
+.carimbo .ass{grid-column:1/-1;border:0;font:400 11.5px Inter;color:var(--ink2)}.carimbo .ass a{color:var(--ouro);font-weight:600}
+.mini{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:15;display:flex;gap:5px;max-width:calc(100% - 20px);overflow-x:auto;padding:6px;background:#ffffffe6;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 rgba(27,42,74,.2)}
+.mini button{flex:none;font:600 12px Inter;border:1.5px solid var(--celeste);background:#fff;color:var(--royal);border-radius:10px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.mini button.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+.dica{position:fixed;right:14px;bottom:72px;z-index:14;font:400 15px Kalam,cursive;color:var(--ink);background:#ffffffe0;border-radius:10px;padding:3px 10px;pointer-events:none;transition:opacity .4s}
+.pop{position:fixed;inset:0;z-index:40;background:rgba(17,28,50,.55);display:none;align-items:center;justify-content:center;padding:14px}
+.pop.on{display:flex;animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.jan{position:relative;width:min(780px,100%);max-height:calc(100% - 10px);overflow:auto;background:#fff url(img/cola-fundo.jpg) center/cover;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 rgba(17,28,50,.35)}
+.jan .in{background:rgba(255,255,255,.94);margin:14px;border-radius:14px;padding:18px 20px 16px}
+.jan .fase{font:700 11px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--ouro)}
+.jan h2{margin:2px 50px 0 0;font:700 30px/1.1 Kalam,cursive;color:var(--royal)}
+.jan .reg{font:400 15px Kalam,cursive;color:var(--ink2)}
+.jan .big{margin:14px 0 10px;padding:18px 12px;text-align:center;font:400 clamp(22px,4.2vw,34px)/1.4 "Cambria Math","STIX Two Text",Georgia,serif;background:#F4F7FA;border:2px dashed var(--celeste);border-radius:14px;overflow-x:auto}
+.jan .o{font-size:16px;margin:0 0 10px}
+.jan .k{font:700 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--ouro);text-transform:uppercase;margin:14px 0 6px}
+.comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.comp{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;box-shadow:3px 3px 0 rgba(36,83,199,.15)}
+.comp b{display:block;font:400 20px "Cambria Math",Georgia,serif;color:var(--royal)}
+.comp span{font-size:14px;color:var(--ink2)}
+.jan .nota{background:#FFF8EC;border-left:5px solid var(--ouro);border-radius:8px;padding:8px 12px}
+.jan .ex{background:#EEF7F1;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px}
+.jan .lembra{font:400 15px Kalam,cursive;color:var(--ink2);margin-top:10px}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;font:600 14px Inter;border-radius:12px;padding:10px;cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.nav button.p{background:var(--royal);color:#fff;border-color:var(--royal)}
+.nav button:disabled{opacity:.35;cursor:default}
+.fecha{position:absolute;right:24px;top:24px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 18px Inter;cursor:pointer;z-index:2}
+@media (max-width:640px){
+ .hud .tit,.hud .prog{display:none}
+ .hud a{padding:5px 9px;font-size:12.5px}
+ .card{width:196px}.card .eq{font-size:15px}
+ .jan h2{font-size:25px}.jan .in{margin:8px;padding:14px}
+ .dica{bottom:70px}
 }
-@media (prefers-reduced-motion:reduce){.porca .gira{animation:none}}
-@media print{body{background:#fff}.top,.mod{display:none}.folha{outline:0}.porca .gira{animation:none}}
+@media (prefers-reduced-motion:reduce){.fluxo{animation:none}}
 </style>
 </head>
 <body>
-<div class="top">
- <a href="oficina-de-fisica.html#cola">← Oficina de Física</a>
- <div class="mods" id="mods"></div>
-</div>
-<div class="folha">
- <div class="mapa" id="mapa"><svg class="fios" id="fios" aria-hidden="true"></svg></div>
- <div class="legenda"><span><b>①→⑦</b> ordem de estudo, no sentido horário</span><span>toque numa fórmula para ver cada termo explicado</span></div>
- <div class="carimbo" id="carimbo"></div>
-</div>
-<div class="mod" id="mod" role="dialog" aria-modal="true"><div class="cx" id="cx"></div></div>
+<header class="hud">
+ <a href="oficina-de-fisica.html#cola" aria-label="Voltar para a Oficina de Física">← Oficina</a>
+ <span class="tit" id="tit"></span>
+ <span class="prog" id="prog"></span>
+ <nav class="mods" id="mods" aria-label="Escolher módulo"></nav>
+</header>
+<main class="mundo" id="mundo" aria-label="Mapa de fórmulas"><div class="palco" id="palco"><svg class="trilha" id="trilha" aria-hidden="true"></svg></div></main>
+<nav class="mini" id="mini" aria-label="Ir para a região"></nav>
+<div class="dica" id="dica">arraste ou role para andar no mapa →</div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="jan" id="jan"></div></div>
 
 <script src="../../dados/fis1-cola-mapas.js?v=1"></script>
 <script src="../../dados/cola-explica.js?v=2"></script>
 <script>
 (function(){
-const M=window.FIS1_MAPAS, q=new URLSearchParams(location.search), m=String(Math.min(3,Math.max(1,+q.get('m')||1))), D=M[m];
-const EX=(window.FDB_COLA||{}).fis1||{}, norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim(), IDX={};Object.keys(EX).forEach(k=>IDX[norm(k)]=EX[k]);
-document.title='Física I · Módulo '+m+' em mapa';
-document.getElementById('mods').innerHTML=['1','2','3'].map(k=>'<a href="?m='+k+'"'+(k===m?' class="on"':'')+'>Módulo '+k+'</a>').join('');
-const IC={
- regua:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
- engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/>',
- peso:'<path d="M7 9h10l3 12H4z"/><circle cx="12" cy="5" r="2.5"/>',
- vetor:'<path d="M4 20 19 5"/><path d="M12 5h7v7"/>',
- parabola:'<path d="M3 20C6 6 18 6 21 20"/><circle cx="12" cy="9.5" r="1.4"/>',
- roda:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/>',
- rampa:'<path d="M3 20h18L3 8z"/><circle cx="9" cy="10" r="2.5"/>',
- mola:'<path d="M12 2v3l-5 2 10 3-10 3 10 3-10 3 5 2v3"/>',
- chave:'<path d="M14 6a4 4 0 1 0 4 4l3 3-3 3-3-3a4 4 0 0 1-4-4"/><path d="M10 10 3 17l3 3 7-7"/>'};
-const SL=['s1','s2','s3','s4','s5','s6','s7','s8'];
-const mapa=document.getElementById('mapa');
-let h='<div class="hub" id="hub"><div class="porca"><svg viewBox="0 0 250 250" aria-hidden="true"><g class="gira" fill="none" stroke="#5AA9E6" stroke-width="2">'+
- Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return '<rect x="117" y="4" width="16" height="22" rx="3" transform="rotate('+(i*20)+' 125 125)"/>'}).join('')+
- '<circle cx="125" cy="125" r="100"/></g><polygon points="125,32 205,78 205,172 125,218 45,172 45,78" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><polygon points="125,44 194,84 194,166 125,206 56,166 56,84" fill="none" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="5 4"/></svg>'+
- '<div class="hub-txt"><div class="hub-k">MÓDULO '+m+'</div><h1'+(D.t.length>18?' class="longo"':'')+'>'+D.t+'</h1><div class="hub-c">'+D.caps+'</div></div></div><div class="hub-i">'+D.ideia+'</div></div>';
-D.g.forEach((g,i)=>{
- h+='<section class="ramo" id="r'+i+'" style="grid-area:'+SL[i]+'"><div class="cab"><span class="num">'+(i+1)+'</span><span class="nome">'+g.n+'</span></div>'+
- '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[g.ic]||'')+'</svg>'+
- g.f.map((f,j)=>'<button class="f" data-i="'+i+'" data-j="'+j+'"><span class="t">'+f.t+'</span><span class="eq">'+f.eq+'</span><span class="p">'+f.p+'</span></button>').join('')+'</section>';
-});
-mapa.insertAdjacentHTML('beforeend',h);
-/* fios: do parafuso central até cada ramo, curvos, com seta; e a trilha 1→2→… */
-const svg=document.getElementById('fios');
-function fios(){
- if(getComputedStyle(svg).display==='none')return;
- const R=mapa.getBoundingClientRect(),hb=document.querySelector('.porca').getBoundingClientRect(),cx=hb.left+hb.width/2-R.left,cy=hb.top+hb.height/2-R.top,rad=hb.width*.36;
- let s='<defs><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2453C7"/></marker><marker id="seta2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#B7791F"/></marker></defs>';
- const pts=[];
- D.g.forEach((g,i)=>{const b=document.getElementById('r'+i).getBoundingClientRect();
-  const bx=Math.max(b.left,Math.min(cx+R.left,b.right))-R.left,by=Math.max(b.top,Math.min(cy+R.top,b.bottom))-R.top;
-  const ang=Math.atan2(by-cy,bx-cx),sx=cx+rad*Math.cos(ang),sy=cy+rad*Math.sin(ang);
-  const mx=(sx+bx)/2+(by-sy)*.12,my=(sy+by)/2-(bx-sx)*.12;
-  s+='<path d="M'+sx+','+sy+' Q'+mx+','+my+' '+bx+','+by+'" fill="none" stroke="#2453C7" stroke-width="2.4" stroke-linecap="round" marker-end="url(#seta)"/>';
-  s+='<circle cx="'+sx+'" cy="'+sy+'" r="4" fill="#fff" stroke="#2453C7" stroke-width="2"/>';
-  pts.push([b.left+b.width/2-R.left,b.top+b.height/2-R.top,b]);
- });
- svg.innerHTML=s;
+const M=window.FIS1_MAPAS,q=new URLSearchParams(location.search),m=String(Math.min(3,Math.max(1,+q.get('m')||1))),D=M[m];
+const EX=(window.FDB_COLA||{}).fis1||{},norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim(),IDX={};Object.keys(EX).forEach(k=>IDX[norm(k)]=EX[k]);
+const $=id=>document.getElementById(id);
+document.title='Física I · Mapa do Módulo '+m;
+$('tit').textContent='Módulo '+m+' · '+D.t;
+$('mods').innerHTML=['1','2','3'].map(k=>'<a href="?m='+k+'"'+(k===m?' class="on" aria-current="page"':'')+'>Módulo '+k+'</a>').join('');
+const F=[];D.g.forEach((g,gi)=>g.f.forEach((f,fi)=>F.push(Object.assign({},f,{g:gi,reg:g.n,first:fi===0}))));
+const KEY='fdb-fis1-mapa-'+m;let vis={};try{vis=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(vis))}catch(e){}};
+function prog(){const n=F.filter(f=>vis[f.t]).length;$('prog').textContent='★ '+n+'/'+F.length+' fases'}
+const palco=$('palco'),mundo=$('mundo'),svg=$('trilha');
+const NUT='<svg viewBox="0 0 60 60"><g fill="#1B2A4A">'+Array.from({length:8},(_,i)=>'<rect x="26" y="1" width="8" height="10" rx="2" transform="rotate('+i*45+' 30 30)"/>').join('')+'</g><circle cx="30" cy="30" r="22" fill="#2453C7" stroke="#1B2A4A" stroke-width="3"/><circle cx="30" cy="30" r="16" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3" opacity=".6"/></svg>';
+let P=[];
+function monta(){
+ const H=mundo.clientHeight,mob=innerWidth<640;
+ const passo=mob?215:255,ini=mob?120:170,mid=H*.47,A=Math.max(30,Math.min(H*.17,140));
+ let x=ini+(mob?190:230);P=[];
+ F.forEach((f,i)=>{if(f.first&&i)x+=mob?60:90;P.push([x,mid+A*Math.sin(i*1.15)]);x+=passo;});
+ const fim=x+(mob?40:60),largura=fim+(mob?420:560);
+ palco.style.width=largura+'px';svg.setAttribute('width',largura);svg.setAttribute('viewBox','0 0 '+largura+' '+H);
+ const pts=[[ini,mid]].concat(P,[[fim,mid]]);
+ let d='M'+pts[0][0]+','+pts[0][1];
+ for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  d+=' C'+(p1[0]+(p2[0]-p0[0])/6)+','+(p1[1]+(p2[1]-p0[1])/6)+' '+(p2[0]-(p3[0]-p1[0])/6)+','+(p2[1]-(p3[1]-p1[1])/6)+' '+p2[0]+','+p2[1];}
+ svg.innerHTML='<path class="esteira" d="'+d+'" stroke-width="22"/><path class="esteira2" d="'+d+'" stroke-width="14"/><path class="fluxo" d="'+d+'" stroke-width="6"/>';
+ palco.querySelectorAll('.est,.placa,.marco,.carimbo').forEach(e=>e.remove());
+ let h='<div class="marco" style="left:'+ini+'px;top:'+mid+'px"><div class="disco"><div><div class="k">LARGADA</div><div class="h">Módulo '+m+'</div><div class="s">'+D.caps+'</div></div></div><div class="ideia">'+D.ideia+'</div></div>';
+ F.forEach((f,i)=>{const p=P[i],cima=p[1]>mid;
+  if(f.first){const em=P[i][1]>mid;h+='<div class="placa'+(em?'':' baixo')+'" style="left:'+(p[0]-(mob?95:125))+'px;'+(em?'top:10px':'bottom:74px')+'"><div class="pl"><small>REGIÃO '+(f.g+1)+'</small>'+f.reg+'</div><div class="poste"></div></div>';}
+  h+='<button class="est '+(cima?'cima':'baixo')+(vis[f.t]?' vis':'')+'" data-i="'+i+'" style="left:'+p[0]+'px;top:'+p[1]+'px" aria-label="Fase '+(i+1)+': '+f.t+'"><div class="no">'+NUT+'<b>'+(i+1)+'</b><span class="chk">✓</span></div><div class="card"><span class="t">'+f.t+'</span><span class="eq">'+f.eq+'</span></div></button>';});
+ const nx=m<3?+m+1:null;
+ h+='<div class="marco" style="left:'+fim+'px;top:'+mid+'px"><div class="disco"><div><div class="k">CHEGADA</div><div class="h">'+F.length+' fases</div><div class="s">módulo concluído</div></div></div>'+(nx?'<a href="?m='+nx+'">Ir para o Módulo '+nx+' →</a>':'<a href="oficina-de-fisica.html#cola">Voltar à oficina</a>')+'</div>';
+ h+='<div class="carimbo" style="left:'+(fim+(mob?100:140))+'px;top:'+mid+'px"><div><span class="k">Projeto</span><span class="v">Faculdade de Bolso</span></div><div><span class="k">Disciplina</span><span class="v">Física I</span></div><div><span class="k">Desenho</span><span class="v">Mapa do módulo '+m+'</span></div><div><span class="k">Folha</span><span class="v">'+m+' / 3</span></div><div><span class="k">Base</span><span class="v">Halliday 10ª ed.</span></div><div><span class="k">Conteúdo</span><span class="v">'+D.caps.replace('Capítulos','Caps.')+'</span></div><div class="ass">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div></div>';
+ palco.insertAdjacentHTML('beforeend',h);
 }
-addEventListener('resize',fios);document.fonts&&document.fonts.ready.then(fios);setTimeout(fios,300);fios();
-/* carimbo de prancha */
-document.getElementById('carimbo').innerHTML=
- '<div><span class="k">Projeto</span><span class="v">Faculdade de Bolso · Física I</span></div><div><span class="k">Desenho</span><span class="v">Mapa do módulo '+m+'</span></div><div><span class="k">Folha</span><span class="v">'+m+' / 3</span></div>'+
- '<div><span class="k">Base</span><span class="v">Halliday 10ª ed.</span></div><div><span class="k">Conteúdo</span><span class="v">'+D.caps.replace('Capítulos','Caps.')+'</span></div><div><span class="k">Fórmulas</span><span class="v">'+D.g.reduce((a,g)=>a+g.f.length,0)+'</span></div>'+
- '<div class="ass">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></div>';
-/* explicação ao tocar */
-const mod=document.getElementById('mod'),cx=document.getElementById('cx');
+monta();prog();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{monta();regAtual()},150)});
+$('mini').innerHTML='<button data-x="0">Largada</button>'+D.g.map((g,i)=>'<button data-g="'+i+'">'+(i+1)+' · '+g.n+'</button>').join('');
+$('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let x=0;
+ if(b.dataset.g!==undefined){const i=F.findIndex(f=>f.g===+b.dataset.g);x=P[i][0]-180}
+ mundo.scrollTo({left:x,behavior:'smooth'})});
+function regAtual(){const c=mundo.scrollLeft+innerWidth*.45;let g=-1;F.forEach((f,i)=>{if(P[i][0]<=c)g=f.g});
+ [...$('mini').children].forEach((b,i)=>b.classList.toggle('on',i===g+1))}
+mundo.addEventListener('scroll',()=>{regAtual();if(mundo.scrollLeft>40)$('dica').style.opacity=0},{passive:true});regAtual();
+mundo.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){mundo.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+let ar=null,mov=0;
+mundo.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;ar={x:e.clientX,s:mundo.scrollLeft};mov=0});
+addEventListener('pointermove',e=>{if(!ar)return;const dx=e.clientX-ar.x;mov=Math.max(mov,Math.abs(dx));if(mov>5){mundo.classList.add('arrasta');mundo.scrollLeft=ar.s-dx}});
+addEventListener('pointerup',()=>{ar=null;setTimeout(()=>mundo.classList.remove('arrasta'),0)});
 const sub=x=>String(x||'').replace(/([A-Za-zμσΔ])_([A-Za-z0-9áíú,]+)/g,'$1<sub>$2</sub>');
-mapa.addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;const f=D.g[b.dataset.i].f[b.dataset.j],d=IDX[norm(f.t)]||{};
- cx.innerHTML='<h3>'+f.t+'</h3><div class="eq">'+f.eq+'</div>'+(d.o?'<p style="margin:4px 0">'+sub(d.o)+'</p>':'<p>'+f.p+'</p>')+
- (d.t?'<div class="k">Cada termo</div><dl>'+d.t.map(([a,b])=>'<dt>'+sub(a)+'</dt><dd>'+sub(b)+'</dd>').join('')+'</dl>':'')+
- (d.d?'<div class="k">Cuidado</div><div class="nota">'+sub(d.d)+'</div>':'')+(d.e?'<div class="k">Exemplo rápido</div><div class="ex">'+sub(d.e)+'</div>':'')+'<button id="fecha">Fechar</button>';
- mod.classList.add('on');document.getElementById('fecha').focus();});
-mod.addEventListener('click',e=>{if(e.target===mod||e.target.id==='fecha')mod.classList.remove('on')});
-addEventListener('keydown',e=>{if(e.key==='Escape')mod.classList.remove('on')});
+let atual=-1;
+function abre(i){atual=i;const f=F[i],d=IDX[norm(f.t)]||{};
+ $('jan').innerHTML='<button class="fecha" id="fecha" aria-label="Fechar">✕</button><div class="in"><div class="fase">FASE '+(i+1)+' DE '+F.length+'</div><h2 id="popT">'+f.t+'</h2><div class="reg">Região '+(f.g+1)+' · '+f.reg+'</div>'+
+ '<div class="big">'+f.eq+'</div>'+(d.o?'<p class="o">'+sub(d.o)+'</p>':'')+
+ (d.t&&d.t.length?'<div class="k">Componentes da fórmula</div><div class="comps">'+d.t.map(c=>'<div class="comp"><b>'+sub(c[0])+'</b><span>'+sub(c[1])+'</span></div>').join('')+'</div>':'')+
+ (d.d?'<div class="k">Cuidado</div><div class="nota">'+sub(d.d)+'</div>':'')+(d.e?'<div class="k">Exemplo rápido</div><div class="ex">'+sub(d.e)+'</div>':'')+
+ '<div class="lembra">Lembrete: '+f.p+'</div>'+
+ '<div class="nav"><button id="ant"'+(i?'':' disabled')+'>← Fase '+i+'</button><button class="p" id="prx"'+(i<F.length-1?'':' disabled')+'>Fase '+(i+2)+' →</button></div></div>';
+ $('pop').classList.add('on');$('jan').scrollTop=0;vis[f.t]=1;salva();prog();
+ const el=palco.querySelector('.est[data-i="'+i+'"]');if(el)el.classList.add('vis');
+ mundo.scrollTo({left:P[i][0]-innerWidth/2,behavior:'smooth'});
+ $('fecha').focus();}
+function fecha(){$('pop').classList.remove('on');const el=palco.querySelector('.est[data-i="'+atual+'"]');if(el)el.focus({preventScroll:true})}
+palco.addEventListener('click',e=>{if(mov>5){mov=0;return}const b=e.target.closest('.est');if(b)abre(+b.dataset.i)});
+$('pop').addEventListener('click',e=>{const id=e.target.id;if(id==='pop'||id==='fecha')fecha();if(id==='ant')abre(atual-1);if(id==='prx')abre(atual+1)});
+addEventListener('keydown',e=>{const on=$('pop').classList.contains('on');
+ if(on){if(e.key==='Escape')fecha();if(e.key==='ArrowRight'&&atual<F.length-1)abre(atual+1);if(e.key==='ArrowLeft'&&atual>0)abre(atual-1);return}
+ if(e.key==='ArrowRight')mundo.scrollBy({left:260,behavior:'smooth'});if(e.key==='ArrowLeft')mundo.scrollBy({left:-260,behavior:'smooth'})});
 })();
 </script>
 </body>
