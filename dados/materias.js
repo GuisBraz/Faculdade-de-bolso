@@ -70,6 +70,7 @@ window.FACULDADE = {
               caminho: "materias/qg/oficina-de-quimica.html",
               ciclo: "Reações e estequiometria",
               atualizacoes: [
+                { data: "2026-12-14", texto: "Física I · Cola reorganizada em 3 cartões, um por módulo: Módulo 1 (caps. 2 a 4, 12 fórmulas novas), Módulo 2 (caps. 5 a 8) e Módulo 3 (caps. 9 a 11, com centro de massa, conservação do momento, colisão elástica, rotação, momento de inércia, torque, polia, trabalho e potência na rotação, rolamento, rampa, momento angular e conservação de L). Todas com toque para ver cada termo explicado." },
                 { data: "2026-12-12", texto: "Física I · Halliday: capítulos 10 (Rotação) e 11 (Rolamento, torque e momento angular) resolvidos em Problemas resolvidos. Cap. 10: exemplos 10.01, 10.02, 10.03, 10.06, 10.07 e 10.08 e problemas 3, 13, 37, 39, 51 e 63. Cap. 11: problemas 1, 7, 9, 11, 19, 31, 43, 47, 49, 51 e 53. Enunciados reescritos com todos os dados e figuras redesenhadas." },
                 { data: "2026-12-10", texto: "GAAL: novo Guia da 2ª prova (retas e planos), aberto pela Revisão das provas: kit básico, as 10 receitas que caem (com figuras 3D para girar), a prova resolvida inteira no quadro, 8 exercícios de treino com resposta escondida, quiz e cola." },
                 { data: "2026-11-30", texto: "Aula 30/11 (slide 51) em Pilhas: corrosão do ferro numa gota de água, passo a passo (ânodo no meio, cátodo na borda, elétrons pelo metal, Fe²⁺ → Fe³⁺ e a ferrugem na borda), com desenho." },

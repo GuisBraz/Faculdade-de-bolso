@@ -196,6 +196,11 @@ input[type=text]:focus{border-color:var(--c2);outline:none}
 .cola .fx{margin:0}
 .cola .fx .eq{font-size:1.2rem}
 .cola p{font-size:.85rem;color:var(--ink2);margin:6px 0 0}
+.colamod{background:var(--sheet);border:1.5px solid var(--line);border-top:5px solid var(--c1);border-radius:10px;padding:14px 14px 16px;margin:22px 0}
+.colamod:nth-of-type(2){border-top-color:var(--c2)}.colamod:nth-of-type(3){border-top-color:var(--c3)}
+.colamod-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 12px}
+.colamod-n{font-weight:700;font-size:1.25rem;color:var(--ink)}
+.colamod-c{font-size:.85rem;color:var(--ink2)}
 
 /* demo escalar */
 .dot2d{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0}
@@ -2024,9 +2029,28 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
 <!-- ============ COLA ============ -->
 <section class="view" id="v-cola" hidden>
   <div class="eyebrow">Revisão de véspera</div>
-  <h2>Capítulos 5, 6, 8 e 9 numa folha</h2>
-  <p class="lede read">g = 9,8 m/s². Tire um print desta tela.</p>
-  <div class="cola" style="margin-top:20px">
+  <h2>Os 3 módulos numa folha</h2>
+  <p class="lede read">g = 9,8 m/s². Toque numa fórmula para ver cada termo explicado.</p>
+  <div class="colamod">
+   <div class="colamod-h"><span class="colamod-n">Módulo 1</span><span class="colamod-c">Capítulos 2, 3 e 4 · movimento e vetores</span></div>
+   <div class="cola">
+    <div class="fx"><span class="tag">Velocidade média</span><div class="eq"><i>v</i><sub>méd</sub> = Δ<i>x</i>/Δ<i>t</i></div><p>rapidez média = distância total / Δt</p></div>
+    <div class="fx"><span class="tag">Instantâneas</span><div class="eq"><i>v</i> = <i>dx</i>/<i>dt</i>, &nbsp;<i>a</i> = <i>dv</i>/<i>dt</i></div><p>inclinação do gráfico</p></div>
+    <div class="fx"><span class="tag">MUV</span><div class="eq"><i>v</i> = <i>v</i>₀ + <i>at</i>, &nbsp;<i>x</i> − <i>x</i>₀ = <i>v</i>₀<i>t</i> + ½<i>at</i>²</div><p>só com a constante</p></div>
+    <div class="fx"><span class="tag">Torricelli</span><div class="eq"><i>v</i>² = <i>v</i>₀² + 2<i>a</i>Δ<i>x</i></div><p>sem o tempo</p></div>
+    <div class="fx"><span class="tag">Queda livre</span><div class="eq"><i>a</i> = −<i>g</i> = −9,8 m/s²</div><p>no topo v = 0 · H = v₀²/(2g)</p></div>
+    <div class="fx"><span class="tag">Vetor: módulo e ângulo</span><div class="eq">|<i>a</i>⃗| = √(<i>a<sub>x</sub></i>² + <i>a<sub>y</sub></i>²), &nbsp;tg θ = <i>a<sub>y</sub></i>/<i>a<sub>x</sub></i></div><p>confira o quadrante do ângulo</p></div>
+    <div class="fx"><span class="tag">Produto escalar</span><div class="eq"><i>a</i>⃗·<i>b</i>⃗ = <i>ab</i> cos φ = <i>a<sub>x</sub>b<sub>x</sub></i> + <i>a<sub>y</sub>b<sub>y</sub></i> + <i>a<sub>z</sub>b<sub>z</sub></i></div><p>dá um número · 0 = perpendiculares</p></div>
+    <div class="fx"><span class="tag">Produto vetorial</span><div class="eq">|<i>a</i>⃗ × <i>b</i>⃗| = <i>ab</i> sen φ</div><p>dá um vetor ⊥ aos dois · regra da mão direita</p></div>
+    <div class="fx"><span class="tag">Projétil</span><div class="eq"><i>x</i> = <i>v</i>₀ cos θ·<i>t</i>, &nbsp;<i>y</i> = <i>v</i>₀ sen θ·<i>t</i> − ½<i>gt</i>²</div><p>x e y independentes; o tempo liga os dois</p></div>
+    <div class="fx"><span class="tag">Alcance</span><div class="eq"><i>R</i> = <i>v</i>₀² sen 2θ / <i>g</i></div><p>só se sai e chega na mesma altura · máx em 45°</p></div>
+    <div class="fx"><span class="tag">MCU</span><div class="eq"><i>a</i> = <i>v</i>²/<i>r</i>, &nbsp;<i>T</i> = 2π<i>r</i>/<i>v</i></div><p>aceleração aponta para o centro</p></div>
+    <div class="fx"><span class="tag">Movimento relativo</span><div class="eq"><i>v</i>⃗<sub>PA</sub> = <i>v</i>⃗<sub>PB</sub> + <i>v</i>⃗<sub>BA</sub></div><p>"P em relação a A"</p></div>
+   </div>
+  </div>
+  <div class="colamod">
+   <div class="colamod-h"><span class="colamod-n">Módulo 2</span><span class="colamod-c">Capítulos 5, 6, 7 e 8 · forças e energia</span></div>
+   <div class="cola">
     <div class="fx"><span class="tag">2ª lei</span><div class="eq">Σ<i>F</i>⃗ = <i>m</i><i>a</i>⃗</div><p>em cada eixo: ΣF<sub>x</sub> = ma<sub>x</sub>, ΣF<sub>y</sub> = ma<sub>y</sub></p></div>
     <div class="fx"><span class="tag">3ª lei</span><div class="eq"><i>F</i>⃗<sub>AB</sub> = −<i>F</i>⃗<sub>BA</sub></div><p>em corpos diferentes, nunca se cancelam</p></div>
     <div class="fx"><span class="tag">Componentes</span><div class="eq"><i>F<sub>x</sub></i> = <i>F</i> cos θ, <i>F<sub>y</sub></i> = <i>F</i> sen θ</div><p>θ a partir de +x</p></div>
@@ -2052,14 +2076,41 @@ ol.mini{margin:8px 0 0;padding-left:20px;display:grid;gap:3px}
     <div class="fx"><span class="tag">Curva de U(x)</span><div class="eq"><i>F</i> = −<i>dU</i>/<i>dx</i>, &nbsp;<i>K</i> = <i>E</i> − <i>U</i></div><p>retorno: U = E · vale estável · morro instável</p></div>
     <div class="fx"><span class="tag">Com atrito</span><div class="eq"><i>W</i> = Δ<i>E</i><sub>mec</sub> + Δ<i>E</i><sub>t</sub></div><p>ΔE<sub>t</sub> = f<sub>k</sub>d</p></div>
     <div class="fx"><span class="tag">Potência</span><div class="eq"><i>P</i> = Δ<i>E</i>/Δ<i>t</i></div><p>1 W = 1 J/s · 1 cv ≈ 735 W</p></div>
-    <div class="fx"><span class="tag">Momento linear</span><div class="eq"><i>p</i>⃗ = <i>m</i><i>v</i>⃗ &nbsp; <i>F</i>⃗<sub>R</sub> = <i>dp</i>⃗/<i>dt</i></div><p>sistema: P⃗ = M·v⃗<sub>cm</sub></p></div>
+   </div>
+  </div>
+  <div class="colamod">
+   <div class="colamod-h"><span class="colamod-n">Módulo 3</span><span class="colamod-c">Capítulos 9, 10 e 11 · momento, rotação e rolamento</span></div>
+   <div class="cola">
+    <div class="fx"><span class="tag">Centro de massa</span><div class="eq"><i>x</i><sub>CM</sub> = Σ<i>m<sub>i</sub>x<sub>i</sub></i> / <i>M</i></div><p>faça o mesmo para y · fica perto do mais pesado</p></div>
+    <div class="fx"><span class="tag">CM em movimento</span><div class="eq"><i>F</i>⃗<sub>ext</sub> = <i>M a</i>⃗<sub>CM</sub></div><p>forças internas não mexem o CM</p></div>
+    <div class="fx"><span class="tag">Momento linear</span><div class="eq"><i>p</i>⃗ = <i>m</i><i>v</i>⃗ &nbsp; <i>F</i>⃗<sub>R</sub> = <i>dp</i>⃗/<i>dt</i></div><p>sistema: P = M·v<sub>cm</sub></p></div>
     <div class="fx"><span class="tag">Impulso</span><div class="eq"><i>J</i>⃗ = ∫<i>F</i>⃗ <i>dt</i> = Δ<i>p</i>⃗</div><p>área sob F × t · constante: J = F·Δt</p></div>
-    <div class="fx"><span class="tag">Colisões</span><div class="eq"><i>m</i>₁<i>v</i>₁ᵢ + <i>m</i>₂<i>v</i>₂ᵢ = <i>m</i>₁<i>v</i>₁<sub>f</sub> + <i>m</i>₂<i>v</i>₂<sub>f</sub></div><p>elástica: K igual · grudados: V = P/(m₁ + m₂)</p></div>
+    <div class="fx"><span class="tag">Conservação do momento</span><div class="eq">Σ<i>p</i>⃗ antes = Σ<i>p</i>⃗ depois</div><p>só sem força externa (colisões e explosões)</p></div>
+    <div class="fx"><span class="tag">Colisões</span><div class="eq"><i>m</i>₁<i>v</i>₁ᵢ + <i>m</i>₂<i>v</i>₂ᵢ = <i>m</i>₁<i>v</i>₁<sub>f</sub> + <i>m</i>₂<i>v</i>₂<sub>f</sub></div><p>grudou: V = P/(m₁ + m₂) e K NÃO se conserva</p></div>
+    <div class="fx"><span class="tag">Elástica (alvo parado)</span><div class="eq"><i>v</i>₁<sub>f</sub> = (<i>m</i>₁−<i>m</i>₂)<i>v</i>₁ᵢ/(<i>m</i>₁+<i>m</i>₂)<br><i>v</i>₂<sub>f</sub> = 2<i>m</i>₁<i>v</i>₁ᵢ/(<i>m</i>₁+<i>m</i>₂)</div><p>K também se conserva</p></div>
+    <div class="fx"><span class="tag">Variáveis angulares</span><div class="eq">ω = <i>d</i>θ/<i>dt</i>, &nbsp;α = <i>d</i>ω/<i>dt</i></div><p>1 volta = 2π rad · rpm × 2π/60 = rad/s</p></div>
+    <div class="fx"><span class="tag">MUV angular</span><div class="eq">ω = ω₀ + α<i>t</i>, &nbsp;θ = ω₀<i>t</i> + ½α<i>t</i>²</div><p>ω² = ω₀² + 2αΔθ · θ = ½(ω₀ + ω)t</p></div>
+    <div class="fx"><span class="tag">Giro e linha reta</span><div class="eq"><i>v</i> = ω<i>r</i>, &nbsp;<i>a<sub>t</sub></i> = α<i>r</i>, &nbsp;<i>a<sub>c</sub></i> = ω²<i>r</i></div><p>θ em radianos</p></div>
+    <div class="fx"><span class="tag">Momento de inércia</span><div class="eq"><i>I</i> = Σ<i>mr</i>² = ∫<i>r</i>² <i>dm</i></div><p>a "massa" da rotação; depende do eixo</p></div>
+    <div class="fx"><span class="tag">Tabela de I</span><div class="eq" style="font-size:1rem;line-height:1.7">barra (centro) <i>ML</i>²/12 · barra (ponta) <i>ML</i>²/3<br>disco ½<i>MR</i>² · aro <i>MR</i>² · esfera ⅖<i>MR</i>²</div><p>eixo pelo centro, exceto a barra pela ponta</p></div>
+    <div class="fx"><span class="tag">Eixos paralelos</span><div class="eq"><i>I</i> = <i>I</i><sub>CM</sub> + <i>Mh</i>²</div><p>h = distância entre o eixo e o CM</p></div>
+    <div class="fx"><span class="tag">Energia de rotação</span><div class="eq"><i>K</i> = ½<i>I</i>ω²</div><p>eixo fixo: mgh = ½Iω²</p></div>
+    <div class="fx"><span class="tag">Torque</span><div class="eq">τ = <i>rF</i> sen φ &nbsp;(vetor: <i>r</i>⃗ × <i>F</i>⃗)</div><p>força no eixo ou paralela a r: τ = 0</p></div>
+    <div class="fx"><span class="tag">2ª lei da rotação</span><div class="eq">Στ = <i>I</i>α</div><p>anti-horário positivo</p></div>
+    <div class="fx"><span class="tag">Polia com massa</span><div class="eq">Σ<i>F</i> = <i>ma</i> (cada bloco) &nbsp; (<i>T</i>₂ − <i>T</i>₁)<i>R</i> = <i>I</i>α</div><p>a = αR (corda sem deslizar)</p></div>
+    <div class="fx"><span class="tag">W e P na rotação</span><div class="eq"><i>W</i> = τΔθ, &nbsp;<i>P</i> = τω</div><p>W<sub>res</sub> = ΔK</p></div>
+    <div class="fx"><span class="tag">Rolamento</span><div class="eq"><i>v</i><sub>CM</sub> = ω<i>R</i></div><p>topo: 2v<sub>CM</sub> · contato: 0</p></div>
+    <div class="fx"><span class="tag">Energia no rolamento</span><div class="eq"><i>mgh</i> = ½<i>Mv</i>² + ½<i>I</i>ω²</div><p>cilindro v = √(4gh/3) · esfera v = √(10gh/7)</p></div>
+    <div class="fx"><span class="tag">Rampa</span><div class="eq"><i>a</i> = <i>g</i> sen θ / (1 + <i>I</i>/<i>MR</i>²)</div><p>atrito: f = I·a/R² · ioiô: troque sen θ por 1</p></div>
+    <div class="fx"><span class="tag">Momento angular</span><div class="eq">ℓ = <i>mvd</i>, &nbsp;<i>L</i> = <i>I</i>ω</div><p>d = distância perpendicular · vetorial: r × p</p></div>
+    <div class="fx"><span class="tag">Conservação de L</span><div class="eq"><i>I</i>₁ω₁ = <i>I</i>₂ω₂</div><p>sem torque externo · bala: mvr sen θ = (I + mr²)ω</p></div>
+    <div class="fx"><span class="tag">K com L constante</span><div class="eq"><i>K</i> = <i>L</i>²/(2<i>I</i>)</div><p>I diminui → K aumenta (trabalho interno)</p></div>
+   </div>
   </div>
 </section>
 
 </main>
-<footer>Oficina de Física · material de apoio aos capítulos 5, 6 e 8 de Halliday, Fundamentos de Física vol. 1 (10ª ed.)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#B7791F);font-weight:600">LinkedIn</a></span></footer>
+<footer>Oficina de Física · material de apoio aos capítulos 2 a 11 de Halliday, Fundamentos de Física vol. 1 (10ª ed.)<span class="credits" style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:var(--c1,#B7791F);font-weight:600">LinkedIn</a></span></footer>
 
 <script>
 const proxQuadro=(f,el)=>el&&el.offsetParent!==null&&!document.hidden?requestAnimationFrame(f):setTimeout(()=>requestAnimationFrame(f),500);
@@ -2598,7 +2649,7 @@ addEventListener('keydown',e=>{ if(e.key!=='Escape'||e.defaultPrevented)return;
 <script src="../../dados/cartas.js" defer></script>
 <script src="../../js/anki.js" data-materia="fis1" defer></script>
 <script src="../../js/aviso.js" defer></script>
-<script src="../../dados/cola-explica.js" defer></script>
+<script src="../../dados/cola-explica.js?v=2" defer></script>
 <script src="../../dados/quadros-fis1.js?v=5" defer></script>
 <script src="../../js/quadro.js?v=9" data-materia="fis1" defer></script>
 <script src="../../js/hall-fig.js?v=5" defer></script>
