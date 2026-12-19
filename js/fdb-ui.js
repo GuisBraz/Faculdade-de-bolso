@@ -205,6 +205,8 @@ function wallHub(){ if(!$('.fdb-hh')) return; const go=()=>{ const ab=document.b
 
 
 /* ---------- dentro da matéria: barra lateral, navegação de aulas e início com os 3 módulos ---------- */
+/* cartão extra (ex.: Módulo 4 · recuperação), definido em FDB_AULAS[id].extra */
+function extraOk(E){ try{ const st=JSON.parse(localStorage.getItem(E.chave)||'{}')||{}; return Object.values(st).filter(Boolean).length }catch(e){ return 0 } }
 const TOOLIC={revp3:'🧭',lab:'🧪',lista:'📋',problemas:'📋',quiz:'❓',cola:'📄',tabela:'⚛️'};
 function materia(){ const id=matDaPagina(), A=(window.FDB_AULAS||{})[id]; const h=$$('header').find(x=>!x.classList.contains('phead')); const nav=$('header nav#nav');
   if(!A||!A.modulos||!h||!nav) return false;
@@ -225,6 +227,7 @@ function materia(){ const id=matDaPagina(), A=(window.FDB_AULAS||{})[id]; const 
       NS(A).map(n=>{ const L=A.modulos[n]||[]; const tema=(A.temas||{})[n];
         return '<div class="sm"><div class="smh">'+ML(A,n)+' · '+PL(A,n)+'</div>'+(tema?'<div class="smt">'+tema+'</div>':'')+
           (L.length?L.map(([v,t],i)=>'<a class="sl au'+(cur===v?' on':'')+'" href="#'+v+'"><span class="sn">'+(d[v]?'✓':i+1)+'</span>'+t+'</a>').join(''):'<div class="sv">em breve</div>')+'</div>' }).join('')+
+      (A.extra?'<div class="sm"><div class="smh">Módulo '+A.extra.n+' · '+A.extra.tag+'</div><a class="sl" href="../../'+A.extra.pag+'">🎯 '+A.extra.titulo+'</a></div>':'')+
       (tools.length?'<div class="sm"><div class="smh">Ferramentas</div>'+tools.map(l=>'<a class="sl'+(cur===l.h?' on':'')+'" href="#'+l.h+'">'+(TOOLIC[l.h]||'🔧')+' '+l.t.replace(/^[^\wÀ-ú]+/,'')+'</a>').join('')+'<div class="scart"></div></div>':'')+
       (LJ?'<div class="sm"><div class="smh">Laboratório-jogo</div><a class="sl" href="../../'+LJ.url+'">'+LJ.ic+' '+LJ.nome+'</a></div>':'');
     const ak=$('.ak-navbtn'); if(ak) $('.scart',side).appendChild(ak);
@@ -258,7 +261,8 @@ function materia(){ const id=matDaPagina(), A=(window.FDB_AULAS||{})[id]; const 
           return '<div class="fdb-mod"><div class="mh"><span class="mn">'+ML(A,n)+'</span><span class="mp">'+PL(A,n)+'</span></div><b class="mt">'+(tema||'Conteúdo da '+n+'ª prova')+'</b>'+
             '<div class="mbar"><i style="width:'+(ok/L.length*100)+'%"></i></div><small class="mc">'+ok+' de '+L.length+' aulas estudadas</small>'+
             '<ol class="mau">'+L.map(([v,t],i)=>'<li><a href="#'+v+'"><span class="sn'+(d[v]?' ok':'')+'">'+(d[v]?'✓':i+1)+'</span>'+t+'</a></li>').join('')+'</ol>'+
-            '<a class="btnh mgo" href="#'+((L.find(([v])=>!d[v])||L[0])[0])+'">'+(ok?'▶ Continuar o módulo':'▶ Começar o módulo')+'</a></div>' }).join('')+'</div>'+
+            '<a class="btnh mgo" href="#'+((L.find(([v])=>!d[v])||L[0])[0])+'">'+(ok?'▶ Continuar o módulo':'▶ Começar o módulo')+'</a></div>' }).join('')+
+          (A.extra?(E=>{ const u='../../'+E.pag, k=Math.min(extraOk(E),E.total||0); return '<div class="fdb-mod extra"><div class="mh"><span class="mn">Módulo '+E.n+'</span><span class="mp">'+E.tag+'</span></div><b class="mt">'+E.titulo+'</b>'+(E.total?'<div class="mbar"><i style="width:'+(k/E.total*100)+'%"></i></div><small class="mc">'+k+' de '+E.total+' receitas dominadas</small>':'')+'<ol class="mau">'+E.itens.map(([h,t],i)=>'<li><a href="'+u+h+'"><span class="sn">'+(i+1)+'</span>'+t+'</a></li>').join('')+'</ol><a class="btnh mgo" href="'+u+'">▶ '+(E.btn||'Abrir')+'</a></div>' })(A.extra):'')+'</div>'+
         (tools.length?'<div class="sech"><h3>Ferramentas da oficina</h3></div><div class="qgrid">'+tools.map(l=>'<a class="qcard" href="#'+l.h+'"><span class="qi">'+(TOOLIC[l.h]||'🔧')+'</span><span class="qt"><b>'+l.t.replace(/^[^\wÀ-ú]+/,'')+'</b></span><span class="qa" aria-hidden="true">→</span></a>').join('')+(LJ?'<a class="qcard" href="../../'+LJ.url+'"><span class="qi">'+LJ.ic+'</span><span class="qt"><b>'+LJ.nome+'</b><small>laboratório-jogo</small></span><span class="qa" aria-hidden="true">→</span></a>':'')+'</div>':'') };
     drawIni(); const pt=$('#progtxt'); if(pt) new MutationObserver(()=>{ drawIni(); drawSide(); drawTop() }).observe(pt,{childList:true,characterData:true,subtree:true}) }
   drawSide(); drawTop(); addEventListener('hashchange',()=>{ drawSide(); drawTop() });

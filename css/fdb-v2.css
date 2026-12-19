@@ -386,6 +386,7 @@ body.fdb-side-on .fdb-side{transform:none}
 .fdb-mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .fdb-mod{display:flex;flex-direction:column;gap:6px;background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1);padding:18px;position:relative;overflow:hidden}
 .fdb-mod::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--c2),var(--c1))}
+.fdb-mod.extra{border-color:#E2C28A}.fdb-mod.extra::before{background:linear-gradient(90deg,#B7791F,#E0A84A)}.fdb-mod.extra .mp{color:#B7791F}.fdb-mod.extra .mgo{background:#B7791F!important;border-color:#B7791F!important}
 .fdb-mod .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .fdb-mod .mn{font:800 1.2rem var(--f-disp)}.fdb-mod .mp{font:700 .72rem var(--f-mono);color:var(--c1);text-transform:uppercase;letter-spacing:.08em}
 .fdb-mod .mt{font:700 1rem var(--f-disp);color:var(--ink)}

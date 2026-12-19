@@ -9,6 +9,8 @@
 */
 window.FDB_AULAS = {
   calc2: { pag: "materias/calc2/oficina-de-calculo-2.html", simbolo: "∫", lista: "lista", lab: "lab", quiz: "quiz", cola: "cola",
+    extra: { n: 4, tag: "recuperação", titulo: "Recuperação final: tudo em 2 dias", pag: "materias/calc2/guia-final.html", chave: "fdb-calc2-final", total: 17, btn: "Abrir o Módulo 4",
+      itens: [["#plano", "Plano de sábado e domingo"], ["#prova", "Como é a prova"], ["#m1", "Sábado · Módulo 1 (Listas 1 e 2)"], ["#m2", "Domingo · Módulo 2 (Lista 3 e 2ª prova)"], ["#m3", "Domingo · Módulo 3 (Integral Dupla)"], ["#simulado", "Simulado com cronômetro"], ["#cola", "Cola do ano inteiro"]] },
     modulos: { 1: [
       ["primitivas", "Primitivas", "A derivada ao contrário e o + C"],
       ["riemann", "Integral definida", "Somas de Riemann e área"],
