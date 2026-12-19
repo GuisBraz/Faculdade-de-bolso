@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cálculo II · Guia da recuperação final</title>
+<title>Cálculo II · Módulo 4 · Recuperação final</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -117,6 +117,19 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 .dia ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
 .reco td:first-child{text-align:left}
 .reco td:last-child a{font-weight:700;text-decoration:none}
+.blk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--royal);border-radius:12px;padding:10px 14px;margin:10px 0}
+.blk.dom{border-left-color:var(--ouro)}.blk.seg{border-left-color:var(--ok)}
+.blk .bt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.blk .bt b{font:700 19px Kalam,cursive;color:var(--ink)}
+.blk .bt span:last-child{color:var(--ink2);font-size:14px}
+.blk .dd{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--royal);color:#fff;border-radius:6px;padding:0 7px}
+.blk.dom .dd{background:var(--ouro)}.blk.seg .dd{background:var(--ok)}
+.blk .rl{margin:6px 0}.blk .rl a{display:inline-block;margin:2px 4px 2px 0;background:#EEF5FC;border:1px solid var(--celeste);border-radius:7px;padding:0 9px;font-weight:700;text-decoration:none;font-size:14px}
+.folha{font-size:14px;line-height:2}
+.folha label{display:inline-flex;align-items:center;gap:3px;margin:0 8px 0 0;white-space:nowrap;cursor:pointer}
+.folha input{accent-color:var(--ok);width:16px;height:16px}
+.nt2{font-size:14px;color:var(--ink2);margin-top:4px}
+.card.sim h3 .nt{font:400 13px Inter,sans-serif;color:var(--ink2)}
 .gr{background:var(--gelo);border:1px solid var(--line);border-radius:12px;margin:10px auto;max-width:400px;padding:4px}
 .gr svg{display:block;width:100%;height:auto}
 .gr .cap{font-size:12.5px;color:var(--ink2);text-align:center;padding:0 6px 4px}
@@ -126,27 +139,79 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 </head>
 <body>
 <header class="top">
-  <div class="eye">Cálculo II · Exame especial · 21/12</div>
-  <h1>Guia da recuperação final: passo a passo para passar</h1>
-  <p>O ano inteiro cabe em <b>16 receitas</b>. Cada uma tem: como reconhecer a questão, o passo a passo, um exemplo resolvido no quadro e exercícios das listas para você fazer, com conferência de resposta. Faça na ordem e marque o que já domina.</p>
+  <div class="eye">Cálculo II · Módulo 4 · Exame especial em 21/12</div>
+  <h1>Módulo 4: Recuperação final</h1>
+  <p>Todo o conteúdo do ano em <b>2 dias</b>. Sábado: Módulo 1. Domingo: Módulos 2 e 3 e um simulado. São 17 receitas, cada uma com exemplo resolvido no quadro e exercícios da <b>Lista 1</b>, <b>Lista 2</b>, <b>Lista 3</b>, <b>Lista de Integral Dupla</b> e da <b>2ª prova</b>, com conferência de resposta.</p>
   <a class="back" href="oficina-de-calculo-2.html">← voltar para a Oficina de Cálculo II</a>
 </header>
-<nav class="chips"><a href="#plano">Plano</a><a href="#mapa">Qual receita?</a><a href="#m1">Módulo 1</a><a href="#m2">Módulo 2</a><a href="#m3">Módulo 3</a><a href="#erros">Erros</a><a href="#cola">Cola</a></nav>
+<nav class="chips"><a href="#plano">Plano</a><a href="#prova">Como é a prova</a><a href="#mapa">Qual receita?</a><a href="#m1">Sábado</a><a href="#m2">Domingo</a><a href="#simulado">Simulado</a><a href="#erros">Erros</a><a href="#cola">Cola</a></nav>
 <div class="wrap">
 
 <!-- ================= PLANO ================= -->
 <section id="plano">
-<h2>O plano até segunda</h2>
-<p class="lede">Não tente ler tudo. Para cada receita: leia o passo a passo (5 min), refaça o exemplo <b>sem olhar</b> no papel (10 min) e faça os exercícios "Agora você" (15 min). Só marque "Já consigo fazer" quando acertar sem consultar.</p>
-<div class="dia">
-<div><b class="d">Sábado · Módulo 1</b><ul><li>R1 a R4: primitiva, TFC, substituição e partes</li><li>R5 frações parciais</li><li>R6 a R8: área e volumes</li></ul></div>
-<div><b class="d">Domingo · Módulos 2 e 3</b><ul><li>Manhã: R9 a R13 (parciais, cadeia, gradiente, máx/mín, otimização)</li><li>Tarde: R14 a R16 (integral dupla e inverter a ordem)</li></ul></div>
-<div><b class="d">Segunda · Revisão</b><ul><li>Leia a cola e a lista de erros</li><li>Refaça 1 exercício de cada receita que ficou sem ✓</li><li>Durma bem: conta errada por cansaço tira ponto</li></ul></div>
-</div>
-<p style="text-align:center;margin:14px 0 0;font-weight:600">Seu progresso: <span id="prog">0 de 16</span></p>
+<h2>O plano: hoje e amanhã</h2>
+<p class="lede">São 7 blocos de cerca de 2 horas. Em cada bloco: leia a receita (5 min), refaça o exemplo <b>sem olhar</b> (10 min), faça o "Agora você" na página e depois os itens da lista <b>na folha</b>. Marque cada item feito; as marcações ficam salvas neste aparelho.</p>
+<p style="text-align:center;margin:6px 0 0;font-weight:600">Receitas dominadas: <span id="prog">0 de 17</span> · Itens da folha: <span id="progf">0</span></p>
 <div class="barra"><i id="barra"></i></div>
-<div class="conf" style="max-width:680px;margin:10px auto">Como conferir: digite a resposta (vale fração, decimal, π, e, ln e √, por exemplo <b>40/3</b>, <b>2/π</b>, <b>(e^4-1)/4</b>, <b>81/4 ln3 - 5</b>) e aperte <b>Conferir</b> ou Enter. Aparece só se está certo ou errado. A resolução fica fechada até você pedir.</div>
+
+<div class="blk"><div class="bt"><span class="dd">Sábado</span><b>Bloco 1 · 13h às 15h</b><span>Primitiva, integral definida, aplicações e substituição</span></div>
+<div class="rl"><a href="#r1">R1</a><a href="#r2">R2</a><a href="#r2b">R2b</a><a href="#r3">R3</a></div>
+<div class="folha" data-b="b1"><b>Na folha:</b> Lista 1 → <label><input type="checkbox" data-k="l1-1a">1a</label><label><input type="checkbox" data-k="l1-1c">1c</label><label><input type="checkbox" data-k="l1-1e">1e</label><label><input type="checkbox" data-k="l1-1g">1g</label><label><input type="checkbox" data-k="l1-3">3</label><label><input type="checkbox" data-k="l1-4">4</label><label><input type="checkbox" data-k="l1-5">5</label><label><input type="checkbox" data-k="l1-6a">6a</label><label><input type="checkbox" data-k="l1-6b">6b</label><label><input type="checkbox" data-k="l1-7a">7a</label><label><input type="checkbox" data-k="l1-7b">7b</label><label><input type="checkbox" data-k="l1-7c">7c</label><label><input type="checkbox" data-k="l1-8a">8a</label><label><input type="checkbox" data-k="l1-8c">8c</label><label><input type="checkbox" data-k="l1-9a">9a</label><label><input type="checkbox" data-k="l1-9d">9d</label></div>
+</div>
+<div class="blk"><div class="bt"><span class="dd">Sábado</span><b>Bloco 2 · 15h20 às 17h30</b><span>Por partes e frações parciais</span></div>
+<div class="rl"><a href="#r4">R4</a><a href="#r5">R5</a></div>
+<div class="folha" data-b="b2"><b>Na folha:</b> Lista 1 → <label><input type="checkbox" data-k="l1-11">11</label><label><input type="checkbox" data-k="l1-12a">12a</label><label><input type="checkbox" data-k="l1-12c">12c</label><label><input type="checkbox" data-k="l1-12d">12d</label><label><input type="checkbox" data-k="l1-13a">13a</label><label><input type="checkbox" data-k="l1-13b">13b</label><label><input type="checkbox" data-k="l1-14a">14a</label><label><input type="checkbox" data-k="l1-14b">14b</label><label><input type="checkbox" data-k="l1-16a">16a</label><label><input type="checkbox" data-k="l1-16b">16b</label></div>
+</div>
+<div class="blk"><div class="bt"><span class="dd">Sábado</span><b>Bloco 3 · 19h às 21h30</b><span>Área entre curvas, discos e cascas</span></div>
+<div class="rl"><a href="#r6">R6</a><a href="#r7">R7</a><a href="#r8">R8</a></div>
+<div class="folha" data-b="b3"><b>Na folha:</b> Lista 1 → <label><input type="checkbox" data-k="l1-2">2</label> · Lista 2 → <label><input type="checkbox" data-k="l2-1a">1a</label><label><input type="checkbox" data-k="l2-1b">1b</label><label><input type="checkbox" data-k="l2-2a">2a</label><label><input type="checkbox" data-k="l2-2b">2b</label><label><input type="checkbox" data-k="l2-2c">2c</label><label><input type="checkbox" data-k="l2-2d">2d</label><label><input type="checkbox" data-k="l2-2e">2e</label><label><input type="checkbox" data-k="l2-3a">3a</label><label><input type="checkbox" data-k="l2-3b">3b</label></div>
+<div class="nt2">Antes de dormir: leia os cartões R1 a R8 da <a href="#cola">cola</a> (10 min).</div>
+</div>
+<div class="blk dom"><div class="bt"><span class="dd">Domingo</span><b>Bloco 4 · 9h às 11h30</b><span>Parciais, regra da cadeia e gradiente</span></div>
+<div class="rl"><a href="#r9">R9</a><a href="#r10">R10</a><a href="#r11">R11</a></div>
+<div class="folha" data-b="b4"><b>Na folha:</b> Lista 3 → <label><input type="checkbox" data-k="l3-1b">1b</label><label><input type="checkbox" data-k="l3-1d">1d</label><label><input type="checkbox" data-k="l3-2">2</label><label><input type="checkbox" data-k="l3-3">3</label><label><input type="checkbox" data-k="l3-4">4</label><label><input type="checkbox" data-k="l3-5">5</label><label><input type="checkbox" data-k="l3-6">6</label><label><input type="checkbox" data-k="l3-7">7</label><label><input type="checkbox" data-k="l3-8">8</label><label><input type="checkbox" data-k="l3-10">10</label><label><input type="checkbox" data-k="l3-12">12</label><label><input type="checkbox" data-k="l3-13">13</label><label><input type="checkbox" data-k="l3-15">15</label> · 2ª prova → <label><input type="checkbox" data-k="p2-1">Q1</label><label><input type="checkbox" data-k="p2-2">Q2</label></div>
+</div>
+<div class="blk dom"><div class="bt"><span class="dd">Domingo</span><b>Bloco 5 · 13h às 15h</b><span>Máximos, mínimos, sela e otimização</span></div>
+<div class="rl"><a href="#r12">R12</a><a href="#r13">R13</a></div>
+<div class="folha" data-b="b5"><b>Na folha:</b> Lista 3 → <label><input type="checkbox" data-k="l3-16a">16a</label><label><input type="checkbox" data-k="l3-16b">16b</label><label><input type="checkbox" data-k="l3-16c">16c</label><label><input type="checkbox" data-k="l3-17">17</label><label><input type="checkbox" data-k="l3-18">18</label><label><input type="checkbox" data-k="l3-19">19</label> · 2ª prova → <label><input type="checkbox" data-k="p2-3">Q3</label><label><input type="checkbox" data-k="p2-4">Q4</label></div>
+</div>
+<div class="blk dom"><div class="bt"><span class="dd">Domingo</span><b>Bloco 6 · 15h20 às 17h30</b><span>Integral dupla, regiões e inverter a ordem</span></div>
+<div class="rl"><a href="#r14">R14</a><a href="#r15">R15</a><a href="#r16">R16</a></div>
+<div class="folha" data-b="b6"><b>Na folha:</b> Integral Dupla → <label><input type="checkbox" data-k="id-1">Ex 1</label><label><input type="checkbox" data-k="id-2">Ex 2</label><label><input type="checkbox" data-k="id-4">Ex 4</label><label><input type="checkbox" data-k="id-5">Ex 5</label><label><input type="checkbox" data-k="id-6">Ex 6</label><label><input type="checkbox" data-k="id-7">Ex 7</label><label><input type="checkbox" data-k="id-8">Ex 8</label><label><input type="checkbox" data-k="id-9">Ex 9</label><label><input type="checkbox" data-k="id-10">Ex 10</label><label><input type="checkbox" data-k="id-11">Ex 11</label></div>
+</div>
+<div class="blk dom"><div class="bt"><span class="dd">Domingo</span><b>Bloco 7 · 19h às 21h</b><span>Simulado com tempo, depois correção</span></div>
+<div class="rl"><a href="#simulado">Simulado</a></div>
+<div class="nt2">Faça o <a href="#simulado">simulado</a> em <b>1h40</b>, no papel, sem consultar nada. Depois confira item por item. Cada item errado aponta uma receita: volte nela e refaça o exemplo.</div>
+</div>
+<div class="blk seg"><div class="bt"><span class="dd">Segunda</span><b>Manhã da prova</b><span>Só revisão, nada novo</span></div>
+<div class="nt2">Leia a <a href="#cola">cola</a> e os <a href="#erros">erros que tiram ponto</a>. Refaça 1 exercício de cada receita que ficou sem ✓. Leve caneta: resposta a lápis não vale.</div>
+</div>
+<div class="conf" style="max-width:680px;margin:12px auto">Como conferir na página: digite a resposta (vale fração, decimal, π, e, ln e √, por exemplo <b>40/3</b>, <b>2/π</b>, <b>(e^4-1)/4</b>, <b>81/4 ln3 - 5</b>) e aperte <b>Conferir</b> ou Enter. Aparece só se está certo ou errado. A resolução fica fechada até você pedir.</div>
 </section>
+
+<!-- ================= PROVA ================= -->
+<section id="prova">
+<h2>Como é a prova da professora</h2>
+<p class="lede">Pela 2ª prova (gabarito oficial), dá para saber o estilo. A recuperação cobre os 3 módulos, então espere questões dos três.</p>
+<div class="card">
+<ol class="rec">
+<li><b>Problemas com contexto:</b> cilindro que cresce, temperatura numa câmara de testes, caixa de custo mínimo. Por trás de cada um está uma receita da lista.</li>
+<li><b>Itens em escada:</b> (a) gradiente → (b) pontos críticos → (c) derivadas de 2ª ordem → (d) classificar. Se travar no (a), siga montando os próximos: a montagem também vale ponto.</li>
+<li><b>Pede justificativa:</b> "O volume está aumentando ou diminuindo? Justifique." Responda com o sinal: dV/dt &gt; 0 → aumentando.</li>
+<li><b>Sinal das taxas:</b> "a altura está diminuindo à taxa de 3 cm/s" vira dh/dt = <b>−3</b>.</li>
+<li><b>O teste D vem no formulário</b> da prova. Você não precisa decorar a tabela, mas precisa saber calcular f<sub>xx</sub>, f<sub>yy</sub> e f<sub>xy</sub>.</li>
+<li><b>Caneta:</b> respostas a lápis ou rasuradas não são consideradas.</li>
+</ol>
+<div class="kw">As 4 questões da 2ª prova estão neste módulo, como "Agora você": Q1 em <a href="#r10">R10</a>, Q2 em <a href="#r11">R11</a>, Q3 em <a href="#r12">R12</a> e Q4 em <a href="#r13">R13</a>.</div>
+</div>
+</section>
+
+<script>
+(function(){const K='fdb-calc2-folha';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const bx=[...document.querySelectorAll('.folha input[data-k]')];
+function upd(){const n=bx.filter(b=>b.checked).length;const el=document.getElementById('progf');if(el)el.textContent=n+' de '+bx.length}
+bx.forEach(b=>{b.checked=!!st[b.dataset.k];b.onchange=()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}upd()}});upd()})();
+</script>
 
 <!-- ================= MAPA ================= -->
 <section id="mapa">
@@ -157,6 +222,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <tr><th>Se o enunciado tem…</th><th>Receita</th></tr>
 <tr><td>"encontre a primitiva", ∫ sem limites, "encontre f sabendo f′ e f(a)"</td><td><a href="#r1">R1</a></td></tr>
 <tr><td>∫ com números embaixo e em cima</td><td><a href="#r2">R2</a></td></tr>
+<tr><td>deslocamento, distância, massa, trabalho (mola), valor médio</td><td><a href="#r2b">R2b</a></td></tr>
 <tr><td>uma função "dentro" de outra e a derivada do de dentro multiplicando (x·sen(x²))</td><td><a href="#r3">R3</a></td></tr>
 <tr><td>produto de tipos diferentes: x·cos, x·eˣ, x·ln x</td><td><a href="#r4">R4</a></td></tr>
 <tr><td>fração de polinômios com denominador que fatora</td><td><a href="#r5">R5</a></td></tr>
@@ -178,7 +244,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <!-- ================================================================ -->
 <!-- ========================== MÓDULO 1 ============================ -->
 <!-- ================================================================ -->
-<div class="mod" id="m1"><span class="pill">Módulo 1 · 1ª prova</span><h2>Integrais: calcular, áreas e volumes</h2><p class="lede">Exercícios do "Praticando" das aulas 1 a 10.</p></div>
+<div class="mod" id="m1"><span class="pill">Sábado · Blocos 1 a 3 · Módulo 1</span><h2>Integrais: calcular, aplicar, áreas e volumes</h2><p class="lede">Lista 1 (integrais), Lista 2 (áreas e volumes) e alguns itens do "Praticando" das aulas.</p></div>
 
 <!-- R1 -->
 <div class="card" id="r1" data-r="r1">
@@ -232,7 +298,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 
 <!-- R2 -->
 <div class="card" id="r2" data-r="r2">
-<div class="rhead"><span class="tag">R2</span><h3>Integral definida pelo Teorema Fundamental</h3><span class="peso">Aulas 2 e 3</span></div>
+<div class="rhead"><span class="tag">R2</span><h3>Integral definida pelo Teorema Fundamental</h3><span class="peso">Aulas 2 e 3 · Lista 1, Q1</span></div>
 <div class="kw"><b>Quando usar:</b> ∫ com limites (números embaixo e em cima). O resultado é um <b>número</b>, sem + C.</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -241,8 +307,8 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>Calcule <b>F(b) − F(a)</b>: primeiro o de cima, depois o de baixo, cada um entre parênteses.</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 3, item a</h3>
-<div class="en">Calcule a integral.<span class="c">∫₁⁴ (5 − 2t + 3t²) dt</span></div>
+<h3>Exemplo · Lista 1, Questão 1a</h3>
+<div class="en">Calcule as integrais.<span class="c">∫₁⁴ (5 − 2t + 3t²) dt</span></div>
 <div class="rc">Receita: primitiva → F(cima) − F(baixo)</div>
 <div class="st"><span class="n">1</span>Primitiva <span class="fx">tⁿ → tⁿ⁺¹/(n+1)</span></div>
 <div class="l">5 → 5t · −2t → −t² · 3t² → t³</div>
@@ -255,18 +321,65 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 </div>
 <div class="erro"><b>Erro comum:</b> esquecer o parêntese em F(a) quando ele tem sinal de menos dentro. Escreva sempre (…) − (…) antes de fazer a conta.</div>
 <div class="sub">Agora você</div>
-<div class="ex"><div class="eq"><b>Praticando aula 3, item e</b> · Calcule ∫₁⁹ (x − 1)/√x dx.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 1e</b> · Calcule ∫₁⁹ (x − 1)/√x dx.</div>
 <div class="chk" data-ans="40/3"><span class="dica-in">Dica de partida: divida termo a termo.</span></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">(x − 1)/x<sup>1/2</sup> = x<sup>1/2</sup> − x<sup>−1/2</sup></div><div class="l">F = (2/3)x<sup>3/2</sup> − 2x<sup>1/2</sup></div><div class="l">F(9) = (2/3)·27 − 2·3 = 12 · F(1) = 2/3 − 2 = −4/3</div><div class="fim">12 − (−4/3) = 40/3</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 3, item d</b> · Calcule ∫₀² x(2 + x⁵) dx.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 1d</b> · Calcule ∫₀² x(2 + x⁵) dx.</div>
 <div class="chk" data-ans="156/7"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">x(2 + x⁵) = 2x + x⁶</div><div class="l">F = x² + x⁷/7</div><div class="l">F(2) = 4 + 128/7 · F(0) = 0</div><div class="fim">156/7</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
+<!-- R2b -->
+<div class="card" id="r2b" data-r="r2b">
+<div class="rhead"><span class="tag">R2b</span><h3>Aplicações: deslocamento, massa, trabalho e valor médio</h3><span class="peso">Lista 1, Q3 a Q6, Q10 e Q11</span></div>
+<div class="kw"><b>Quando usar:</b> a integral aparece dentro de uma história: partícula com velocidade, barra com densidade, mola, "valor médio".</div>
+<table class="t">
+<tr><th>O enunciado dá…</th><th>e pede…</th><th>conta</th></tr>
+<tr><td>velocidade v(t)</td><td>deslocamento</td><td>∫ₐᵇ v(t) dt <span class="nt">(pode dar negativo: andou para trás)</span></td></tr>
+<tr><td>velocidade v(t)</td><td>distância percorrida</td><td>∫ₐᵇ |v(t)| dt</td></tr>
+<tr><td>densidade ρ(x)</td><td>massa</td><td>∫ ρ(x) dx</td></tr>
+<tr><td>força F(x)</td><td>trabalho</td><td>∫ F(x) dx · mola: F = kx</td></tr>
+<tr><td>f(x) em [a, b]</td><td>valor médio</td><td>(1/(b − a)) ∫ₐᵇ f(x) dx</td></tr>
+</table>
+<div class="q">
+<h3>Exemplo · Lista 1, Questão 5</h3>
+<div class="en">De acordo com a Lei de Hooke, a força necessária para manter uma mola esticada x metros além do seu comprimento natural é f(x) = kx. Uma força de 40 N é necessária para segurar uma mola que foi esticada do seu comprimento natural de 10 cm para um comprimento de 15 cm. Quanto trabalho é feito esticando-se a mola de 15 cm para 18 cm?</div>
+<div class="rc">Receita: acha o k → x em metros a partir do natural → ∫ kx dx</div>
+<div class="st"><span class="n">1</span>Ache o k <span class="fx">F = kx</span></div>
+<div class="l">esticou 15 − 10 = 5 cm = <span class="az">0,05 m</span></div>
+<div class="l">40 = k · 0,05 → k = 800 N/m</div>
+<div class="st"><span class="n">2</span>Limites (medidos a partir dos 10 cm)</div>
+<div class="l">15 cm → x = 0,05 · 18 cm → x = 0,08</div>
+<div class="st"><span class="n">3</span>Integre <span class="fx">W = ∫ F dx</span></div>
+<div class="l">∫<sub>0,05</sub><sup>0,08</sup> 800x dx = 400 [x²]<sub>0,05</sub><sup>0,08</sup></div>
+<div class="l">400 (0,0064 − 0,0025) = 400 · 0,0039</div>
+<div class="fim">W = 1,56 J</div>
+</div>
+<div class="erro"><b>Erro comum:</b> usar 15 e 18 como limites. O x é quanto a mola passou do comprimento natural, e em metros.</div>
+<div class="sub">Agora você</div>
+<div class="ex"><div class="eq"><b>Lista 1, 3</b> · Uma partícula move-se ao longo de uma reta de tal forma que sua velocidade no instante t é v(t) = t² − t − 6 (medida em metros por segundo). Encontre o deslocamento da partícula durante o período de tempo 1 ≤ t ≤ 4.</div>
+<div class="chk" data-ans="-9/2"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">∫₁⁴ (t² − t − 6) dt = [t³/3 − t²/2 − 6t]₁⁴</div><div class="l">(64/3 − 8 − 24) − (1/3 − 1/2 − 6) = −32/3 + 37/6</div><div class="fim">−9/2: andou 4,5 m para a esquerda</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 4</b> · A densidade linear de uma barra de comprimento 4 m é dada por ρ(x) = 9 + √x, medida em quilogramas por metro, em que x é medido em metros a partir de uma extremidade da barra. Encontre a massa total da barra.</div>
+<div class="chk" data-ans="124/3"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">∫₀⁴ (9 + x<sup>1/2</sup>) dx = [9x + (2/3)x<sup>3/2</sup>]₀⁴ = 36 + 16/3</div><div class="fim">124/3 ≈ 41,3 kg</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 6a</b> · Encontre o valor médio da função no intervalo dado: f(x) = 4x − x², [0, 4].</div>
+<div class="chk" data-ans="8/3"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">∫₀⁴ (4x − x²) dx = 32 − 64/3 = 32/3</div><div class="l">÷ (4 − 0)</div><div class="fim">8/3</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 6b</b> · Encontre o valor médio da função no intervalo dado: g(x) = ∛x, [1, 8].</div>
+<div class="chk" data-ans="45/28"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">∫₁⁸ x<sup>1/3</sup> dx = (3/4)[x<sup>4/3</sup>]₁⁸ = (3/4)(16 − 1) = 45/4</div><div class="l">÷ (8 − 1)</div><div class="fim">45/28</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 11</b> · Suponha que f(1) = 2, f(4) = 7, f′(1) = 5, f′(4) = 3 e f″ seja contínua. Encontre o valor de ∫₁⁴ x f″(x) dx.</div>
+<div class="chk" data-ans="2"><span class="dica-in">Dica de partida: por partes (R4), com u = x e dv = f″(x) dx.</span></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">u = x → du = dx · dv = f″ dx → v = f′</div><div class="l">[x f′(x)]₁⁴ − ∫₁⁴ f′(x) dx = (4·3 − 1·5) − [f(4) − f(1)]</div><div class="l">= 7 − (7 − 2)</div><div class="fim">2</div></div></details></div>
+<label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
+</div>
+
+
 <!-- R3 -->
 <div class="card" id="r3" data-r="r3">
-<div class="rhead"><span class="tag">R3</span><h3>Substituição: a regra da cadeia ao contrário</h3><span class="peso">Aula 4</span></div>
+<div class="rhead"><span class="tag">R3</span><h3>Substituição: a regra da cadeia ao contrário</h3><span class="peso">Aula 4 · Lista 1, Q7 a Q9</span></div>
 <div class="kw"><b>Quando usar:</b> tem uma função <b>dentro</b> de outra, e a derivada do de dentro (ou ela vezes um número) está multiplicando. Ex.: x · sen(<span class="az">x²</span>): a derivada de x² é 2x, e o x está lá.</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -277,8 +390,8 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>Volte para x. Na definida, troque também os limites (x = a → u = u(a)).</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 4, Exercício 1a</h3>
-<div class="en">Calcule a integral indefinida.<span class="c">∫ x sen(x²) dx</span></div>
+<h3>Exemplo · Lista 1, Questão 8a</h3>
+<div class="en">Calcule as integrais indefinidas.<span class="c">∫ x sen(x²) dx</span></div>
 <div class="rc">Receita: u = de dentro → du → troca tudo → integra → volta</div>
 <div class="st"><span class="n">1</span>Escolha o u <span class="fx">u = de dentro</span></div>
 <div class="l">u = x² → du = 2x dx → <span class="az">x dx = du/2</span></div>
@@ -289,21 +402,23 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="fim">∫ x sen(x²) dx = −½ cos(x²) + C</div>
 </div>
 <div class="sub">Agora você</div>
-<div class="ex"><div class="eq"><b>Praticando aula 4, 1b</b> · Calcule ∫ (3x − 2)²⁰ dx.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 8b</b> · Calcule ∫ (3x − 2)²⁰ dx.</div>
 <div class="chk" data-rev="(3x − 2)²¹ / 63 + C"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">u = 3x − 2 → du = 3 dx → dx = du/3</div><div class="l">⅓ ∫ u²⁰ du = ⅓ · u²¹/21</div><div class="fim">(3x − 2)²¹/63 + C</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 4, 1d</b> · Calcule ∫ dx/(5 − 3x).</div>
+<div class="ex"><div class="eq"><b>Lista 1, 8d</b> · Calcule ∫ dx/(5 − 3x).</div>
 <div class="chk" data-rev="−⅓ ln|5 − 3x| + C"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">u = 5 − 3x → du = −3 dx → dx = −du/3</div><div class="l">−⅓ ∫ du/u = −⅓ ln|u|</div><div class="fim">−⅓ ln|5 − 3x| + C</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 4, 2a</b> · Avalie ∫₀¹ cos(πt/2) dt.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 9a</b> · Avalie ∫₀¹ cos(πt/2) dt.</div>
 <div class="chk" data-ans="2/pi"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">u = πt/2 → du = (π/2) dt → dt = (2/π) du</div><div class="l">limites: t = 0 → u = 0 · t = 1 → u = π/2</div><div class="l">(2/π) ∫₀<sup>π/2</sup> cos u du = (2/π)[sen u] = (2/π)(1 − 0)</div><div class="fim">2/π ≈ 0,637</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 7c</b> · Calcule ∫₁ᵉ (ln x)/x dx.</div><div class="chk" data-ans="1/2"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">u = ln x → du = dx/x · limites: x = 1 → u = 0 · x = e → u = 1</div><div class="l">∫₀¹ u du = [u²/2]₀¹</div><div class="fim">1/2</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 9d</b> · Avalie a integral definida ∫<sub>e</sub><sup>e⁴</sup> dx/(x√(ln x)).</div><div class="chk" data-ans="2"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">u = ln x → du = dx/x · limites: e → 1 · e⁴ → 4</div><div class="l">∫₁⁴ u<sup>−1/2</sup> du = [2√u]₁⁴ = 4 − 2</div><div class="fim">2</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R4 -->
 <div class="card" id="r4" data-r="r4">
-<div class="rhead"><span class="tag">R4</span><h3>Integração por partes</h3><span class="peso">Aula 5</span></div>
+<div class="rhead"><span class="tag">R4</span><h3>Integração por partes</h3><span class="peso">Aula 5 · Lista 1, Q10 a Q12</span></div>
 <div class="kw"><b>Quando usar:</b> produto de dois tipos diferentes que a substituição não resolve: x·cos 5x, x·eˣ, x³·ln x.</div>
 <div class="q" style="margin:8px 0"><div class="l" style="font-size:20px">∫ u dv = u·v − ∫ v du</div><div class="nt">Quem é o u? O primeiro que aparecer em <b>LIATE</b>: Logaritmo, Inversa trig., Algébrica (x, x²), Trigonométrica, Exponencial</div></div>
 <div class="sub">Passo a passo</div>
@@ -313,8 +428,8 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>Monte uv − ∫ v du. A nova integral tem que ficar <b>mais fácil</b>; se piorou, troque a escolha.</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 5, Exercício 3a</h3>
-<div class="en">Calcule a integral.<span class="c">∫ x cos(5x) dx</span></div>
+<h3>Exemplo · Lista 1, Questão 12a</h3>
+<div class="en">Calcule as integrais.<span class="c">∫ x cos(5x) dx</span></div>
 <div class="rc">Receita: LIATE → u e dv → uv − ∫v du</div>
 <div class="st"><span class="n">1</span>Escolha <span class="fx">A antes de T</span></div>
 <div class="duo"><div><b class="az">u = x</b><div class="l">du = dx</div></div><div><b class="az">dv = cos 5x dx</b><div class="l">v = ⅕ sen 5x</div></div></div>
@@ -325,10 +440,10 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="fim">⅕ x sen 5x + (1/25) cos 5x + C</div>
 </div>
 <div class="sub">Agora você</div>
-<div class="ex"><div class="eq"><b>Praticando aula 5, 3c</b> · Calcule ∫₁³ r³ ln r dr.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 12c</b> · Calcule ∫₁³ r³ ln r dr.</div>
 <div class="chk" data-ans="81/4*ln(3)-5"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">L vem primeiro: u = ln r → du = dr/r · dv = r³ dr → v = r⁴/4</div><div class="l">(r⁴/4) ln r − ∫ (r⁴/4)(1/r) dr = (r⁴/4) ln r − r⁴/16</div><div class="l">em 3: (81/4) ln 3 − 81/16 · em 1: 0 − 1/16</div><div class="fim">(81/4) ln 3 − 5 ≈ 17,25</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 5, 3b</b> · Calcule ∫ r e<sup>r/2</sup> dr.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 12b</b> · Calcule ∫ r e<sup>r/2</sup> dr.</div>
 <div class="chk" data-rev="2(r − 2)e^(r/2) + C"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">u = r → du = dr · dv = e<sup>r/2</sup> dr → v = 2e<sup>r/2</sup></div><div class="l">2r e<sup>r/2</sup> − ∫ 2e<sup>r/2</sup> dr = 2r e<sup>r/2</sup> − 4e<sup>r/2</sup></div><div class="fim">2(r − 2)e<sup>r/2</sup> + C</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
@@ -336,7 +451,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 
 <!-- R5 -->
 <div class="card" id="r5" data-r="r5">
-<div class="rhead"><span class="tag">R5</span><h3>Frações parciais</h3><span class="peso">Aula 6</span></div>
+<div class="rhead"><span class="tag">R5</span><h3>Frações parciais</h3><span class="peso">Aula 6 · Lista 1, Q13 a Q16</span></div>
 <div class="kw"><b>Quando usar:</b> fração de polinômios cujo denominador dá para fatorar, e substituição não resolve.</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -347,7 +462,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>Integre cada pedaço: ∫ A/(x − a) dx = A ln|x − a|. Se o x tem número na frente, ∫ A/(2x + 1) dx = (A/2) ln|2x + 1|.</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 6, item 4</h3>
+<h3>Exemplo · Lista 1, Questão 16a</h3>
 <div class="en">Calcule as integrais.<span class="c">∫ (x − 9) / ((x + 5)(x − 2)) dx</span></div>
 <div class="rc">Receita: monta A e B → raízes → ln</div>
 <div class="st"><span class="n">1</span>Monte <span class="fx">A/(x+5) + B/(x−2)</span></div>
@@ -360,17 +475,17 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 </div>
 <div class="erro"><b>Erro comum:</b> trocar x pela raiz errada. Para achar B, que está em cima de (x − 2), use x = 2: o termo do A zera.</div>
 <div class="sub">Agora você</div>
-<div class="ex"><div class="eq"><b>Praticando aula 6, item 5</b> · Calcule ∫₀¹ 2/(2x² + 3x + 1) dx.</div>
+<div class="ex"><div class="eq"><b>Lista 1, 16b</b> · Calcule ∫₀¹ 2/(2x² + 3x + 1) dx.</div>
 <div class="chk" data-ans="2*ln(3/2)"><span class="dica-in">Dica de partida: 2x² + 3x + 1 = (2x + 1)(x + 1).</span></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">2 = A(x + 1) + B(2x + 1)</div><div class="l">x = −1 → B = −2 · x = −½ → A = 4</div><div class="l">∫ [4/(2x + 1) − 2/(x + 1)] dx = 2 ln|2x + 1| − 2 ln|x + 1|</div><div class="l">de 0 a 1: (2 ln 3 − 2 ln 2) − (0 − 0)</div><div class="fim">2 ln(3/2) = ln(9/4) ≈ 0,811</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 6, 1a</b> · Escreva a forma da decomposição em frações parciais (sem achar as constantes) de (1 + 6x)/((4x − 3)(2x + 5)).</div>
+<div class="ex"><div class="eq"><b>Lista 1, 13a</b> · Escreva a forma da decomposição em frações parciais (sem achar as constantes) de (1 + 6x)/((4x − 3)(2x + 5)).</div>
 <div class="chk" data-rev="A/(4x − 3) + B/(2x + 5)"></div></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R6 -->
 <div class="card" id="r6" data-r="r6">
-<div class="rhead"><span class="tag">R6</span><h3>Área entre curvas: de cima menos de baixo</h3><span class="peso">Aula 8</span></div>
+<div class="rhead"><span class="tag">R6</span><h3>Área entre curvas: de cima menos de baixo</h3><span class="peso">Aula 8 · Lista 2, Q1</span></div>
 <div class="kw"><b>Quando usar:</b> "área da região delimitada pelas curvas".</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -380,7 +495,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>Curvas escritas como x = … (parábola deitada)? Integre em y: A = ∫ (direita − esquerda) dy.</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 8, Exercício 2a</h3>
+<h3>Exemplo · Lista 2, Questão 1a</h3>
 <div class="en">Esboce a região delimitada pelas curvas indicadas e encontre sua área.<span class="c">y = 12 − x², y = x² − 6</span></div>
 <div class="rc">Receita: interseção → quem está em cima → ∫(cima − baixo)</div>
 <div class="gr" data-g="r6"></div>
@@ -403,12 +518,14 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Praticando aula 8, 2c</b> · Encontre a área da região delimitada por x = 2y² e x = 4 + y².</div>
 <div class="chk" data-ans="32/3"><span class="dica-in">Dica de partida: as curvas são x = …, então integre em y.</span></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">2y² = 4 + y² → y = ±2 · em y = 0: 4 + y² = 4 está à direita</div><div class="l">∫₋₂² [(4 + y²) − 2y²] dy = ∫₋₂² (4 − y²) dy = 16 − 16/3</div><div class="fim">32/3</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 1, 2</b> · Encontre a área da região delimitada pelas parábolas y = x² e y = 2x − x².</div><div class="chk" data-ans="1/3"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">x² = 2x − x² → 2x² = 2x → x = 0 e x = 1 · em x = ½: 2x − x² em cima</div><div class="l">∫₀¹ (2x − 2x²) dx = 1 − 2/3</div><div class="fim">1/3</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 1b</b> · Esboce a região delimitada pelas curvas indicadas e encontre sua área: y = √x, y = ½x, x = 9.</div><div class="chk" data-ans="59/12"><span class="dica-in">Dica de partida: as curvas trocam de posição em x = 4.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">√x = x/2 → x = 0 e x = 4: as curvas se cruzam no meio! Divida em duas áreas</div><div class="l">0 a 4: √x em cima → ∫₀⁴ (√x − x/2) dx = 16/3 − 4 = 4/3</div><div class="l">4 a 9: x/2 em cima → ∫₄⁹ (x/2 − √x) dx = 65/4 − 38/3 = 43/12</div><div class="fim">4/3 + 43/12 = 59/12</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R7 -->
 <div class="card" id="r7" data-r="r7">
-<div class="rhead"><span class="tag">R7</span><h3>Volume por discos e arruelas</h3><span class="peso">Aula 9</span></div>
+<div class="rhead"><span class="tag">R7</span><h3>Volume por discos e arruelas</h3><span class="peso">Aula 9 · Lista 2, Q2</span></div>
 <div class="kw"><b>Quando usar:</b> "volume do sólido obtido pela rotação", e você corta fatias <b>perpendiculares</b> ao eixo.</div>
 <div class="q" style="margin:8px 0"><div class="l" style="font-size:20px">V = π ∫ (R² − r²) dx</div><div class="nt">R = raio de fora (distância do eixo até a curva mais longe) · r = raio de dentro (até a curva mais perto) · sem buraco: r = 0 (disco)</div></div>
 <div class="sub">Passo a passo</div>
@@ -419,7 +536,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <li>V = π ∫ (R² − r²). Cuidado: é R² − r², não (R − r)².</li>
 </ol>
 <div class="q">
-<h3>Exemplo · Praticando aula 9, item 4</h3>
+<h3>Exemplo · Lista 2, Questão 2a</h3>
 <div class="en">Encontre o volume do sólido obtido pela rotação da região delimitada pelas curvas dadas em torno das retas especificadas.<span class="c">y = x³, y = x, x ≥ 0; em torno do eixo x</span></div>
 <div class="rc">Receita: limites → R e r → π∫(R² − r²)</div>
 <div class="gr" data-g="r7"></div>
@@ -438,15 +555,18 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Praticando aula 9, item 3</b> · x = 2√y, x = 0, y = 9; em torno do eixo y.</div>
 <div class="chk" data-ans="162pi"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">eixo y → integra em y · disco: R = 2√y</div><div class="l">π ∫₀⁹ (2√y)² dy = π ∫₀⁹ 4y dy = π · 2·81</div><div class="fim">162π</div></div></details></div>
-<div class="ex"><div class="eq"><b>Praticando aula 9, item 6</b> · y = x², x = y²; em torno de y = 1.</div>
+<div class="ex"><div class="eq"><b>Lista 2, 2c</b> · y = x², x = y²; em torno de y = 1.</div>
 <div class="chk" data-ans="11pi/30"><span class="dica-in">Dica de partida: com eixo y = 1, o raio é 1 − (curva).</span></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">curvas: y = x² (embaixo) e y = √x (em cima), de 0 a 1</div><div class="l">mais longe de y = 1 é a de baixo: R = 1 − x² · r = 1 − √x</div><div class="l">π ∫₀¹ [(1 − x²)² − (1 − √x)²] dx = π ∫₀¹ (x⁴ − 2x² − x + 2√x) dx</div><div class="l">= π(1/5 − 2/3 − 1/2 + 4/3)</div><div class="fim">11π/30</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 2b</b> · Encontre o volume do sólido obtido pela rotação da região delimitada por y² = x, x = 2y; em torno do eixo y.</div><div class="chk" data-ans="64pi/15"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">eixo y → integra em y · y² = 2y → y = 0 e y = 2</div><div class="l">em y = 1: x = 2y = 2 está mais longe do eixo que x = y² = 1</div><div class="l">R = 2y · r = y² → π∫₀² (4y² − y⁴) dy = π(32/3 − 32/5)</div><div class="fim">64π/15</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 2d</b> · Encontre o volume do sólido obtido pela rotação da região delimitada por x = y², x = 1; em torno de x = 1.</div><div class="chk" data-ans="16pi/15"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">eixo vertical x = 1 → integra em y · y vai de −1 a 1</div><div class="l">disco: R = 1 − y² (distância da parábola até x = 1)</div><div class="l">π∫₋₁¹ (1 − y²)² dy = π(2 − 4/3 + 2/5)</div><div class="fim">16π/15</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 2e</b> · Encontre o volume do sólido obtido pela rotação da região delimitada por y = x², x = y²; em torno de x = −1.</div><div class="chk" data-ans="29pi/30"><span class="dica-in">Dica de partida: a distância até x = −1 é (x) + 1.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">eixo vertical → em y: x = √y (direita) e x = y² (esquerda), y de 0 a 1</div><div class="l">distâncias até x = −1: R = √y + 1 · r = y² + 1</div><div class="l">π∫₀¹ [(√y + 1)² − (y² + 1)²] dy = π∫₀¹ (y + 2√y − y⁴ − 2y²) dy</div><div class="fim">29π/30</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R8 -->
 <div class="card" id="r8" data-r="r8">
-<div class="rhead"><span class="tag">R8</span><h3>Volume por cascas cilíndricas</h3><span class="peso">Aula 10</span></div>
+<div class="rhead"><span class="tag">R8</span><h3>Volume por cascas cilíndricas</h3><span class="peso">Aula 10 · Lista 2, Q3</span></div>
 <div class="kw"><b>Quando usar:</b> o enunciado pede cascas, ou o eixo é <b>vertical</b> e a curva está como y = f(x) (assim você não precisa isolar x).</div>
 <div class="q" style="margin:8px 0"><div class="l" style="font-size:20px">V = 2π ∫ (raio)(altura) dx</div><div class="nt">raio = distância do x até o eixo · altura = cima − baixo</div></div>
 <table class="t"><tr><th>Eixo</th><th>raio</th><th>integra em</th></tr><tr><td>eixo y</td><td>x</td><td>x</td></tr><tr><td>x = 2</td><td>2 − x</td><td>x</td></tr><tr><td>eixo x</td><td>y</td><td>y (altura = direita − esquerda)</td></tr><tr><td>y = 1</td><td>1 − y</td><td>y</td></tr></table>
@@ -474,13 +594,15 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Praticando aula 10, item 3</b> · Cascas, em torno do eixo x: xy = 1, x = 0, y = 1, y = 3.</div>
 <div class="chk" data-ans="4pi"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">eixo x → integra em y · raio = y · altura = x = 1/y</div><div class="l">2π ∫₁³ y · (1/y) dy = 2π · 2</div><div class="fim">4π</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 3a</b> · Use o método das cascas cilíndricas para achar o volume gerado pela rotação da região delimitada por y = x³, y = 8, x = 0 em torno do eixo x.</div><div class="chk" data-ans="768pi/7"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">eixo x → cascas em y · raio = y · altura = x = y<sup>1/3</sup></div><div class="l">2π∫₀⁸ y · y<sup>1/3</sup> dy = 2π [ (3/7) y<sup>7/3</sup> ]₀⁸ = 2π · (3/7) · 128</div><div class="fim">768π/7</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 2, 3b</b> · Use o método das cascas cilíndricas para achar o volume gerado pela rotação da região delimitada por y = x³, y = 0, x = 1; em torno de y = 1.</div><div class="chk" data-ans="5pi/14"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">eixo y = 1 → cascas em y, y de 0 a 1</div><div class="l">raio = 1 − y · altura = 1 − y<sup>1/3</sup> (de x = ∛y até x = 1)</div><div class="l">2π∫₀¹ (1 − y)(1 − y<sup>1/3</sup>) dy = 2π(1 − ¾ − ½ + 3/7)</div><div class="fim">5π/14</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- ================================================================ -->
 <!-- ========================== MÓDULO 2 ============================ -->
 <!-- ================================================================ -->
-<div class="mod" id="m2"><span class="pill">Módulo 2 · 2ª prova</span><h2>Funções de várias variáveis</h2><p class="lede">Exercícios da Lista 3 (derivadas parciais, máximos e mínimos).</p></div>
+<div class="mod" id="m2"><span class="pill">Domingo · Blocos 4 e 5 · Módulo 2</span><h2>Funções de várias variáveis</h2><p class="lede">Lista 3 (derivadas parciais, máximos e mínimos) e as 4 questões da 2ª prova.</p></div>
 
 <!-- R9 -->
 <div class="card" id="r9" data-r="r9">
@@ -515,7 +637,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 
 <!-- R10 -->
 <div class="card" id="r10" data-r="r10">
-<div class="rhead"><span class="tag">R10</span><h3>Regra da cadeia com várias variáveis</h3><span class="peso">Aula 13 · Lista 3, Q3 a Q7</span></div>
+<div class="rhead"><span class="tag">R10</span><h3>Regra da cadeia com várias variáveis</h3><span class="peso">Aula 13 · Lista 3, Q3 a Q7 · 2ª prova, Q1</span></div>
 <div class="kw"><b>Quando usar:</b> z depende de x e y, e x e y dependem de t (ou de s e t). Pistas: "dz/dt", "quão rápido", "taxa" com tempo.</div>
 <div class="q" style="margin:8px 0">
 <div class="l"><b>Caso I</b> (só t): <span class="fx">dz/dt = z<sub>x</sub> · dx/dt + z<sub>y</sub> · dy/dt</span></div>
@@ -538,12 +660,15 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Lista 3, Q6</b> · A temperatura em um ponto (x, y) é T(x, y), medida em graus Celsius. Um inseto rasteja de modo que sua posição depois de t segundos seja dada por x = √(1 + t), y = 2 + t/3, onde x e y são medidas em centímetros. A função temperatura satisfaz T<sub>x</sub>(2, 3) = 4 e T<sub>y</sub>(2, 3) = 3. Quão rápido a temperatura aumenta no caminho do inseto depois de três segundos?</div>
 <div class="chk" data-ans="2"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">dx/dt = 1/(2√(1 + t)) → em t = 3: 1/4 · dy/dt = 1/3</div><div class="l">dT/dt = 4 · ¼ + 3 · ⅓ = 1 + 1</div><div class="fim">2 °C/s</div></div></details></div>
+<div class="ex"><div class="eq"><b>Lista 3, 7a</b> · O comprimento ℓ, a largura w e a altura h de uma caixa variam com o tempo. Em certo instante, as dimensões da caixa são ℓ = 1 m e w = h = 2 m, ℓ e w aumentam a uma taxa de 2 m/s, ao passo que h diminui à taxa de 3 m/s. Nesse instante, determine as taxas nas quais as seguintes quantidades estão variando. a) O volume.</div><div class="chk" data-ans="6"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">V = ℓwh → dV/dt = wh·ℓ′ + ℓh·w′ + ℓw·h′</div><div class="l">= 2·2·2 + 1·2·2 + 1·2·(−3) = 8 + 4 − 6</div><div class="fim">6 m³/s</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q1a</b> · O raio r e a altura h de um cilindro circular reto variam com o tempo. Em certo instante, r = 5 cm e h = 10 cm, o raio está aumentando à taxa de 2 cm/s e a altura está diminuindo à taxa de 3 cm/s. Nesse instante, determine:<br>a) (3,0) A taxa de variação do volume V = πr²h. O volume está aumentando ou diminuindo? Justifique.<br><i>Digite dV/dt:</i></div><div class="chk" data-ans="125pi"><span class="dica-in">Dica de partida: diminuindo → dh/dt negativo.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">dr/dt = 2 · dh/dt = −3 (a altura diminui)</div><div class="l">V<sub>r</sub> = 2πrh · V<sub>h</sub> = πr²</div><div class="l">dV/dt = 2π(5)(10)(2) + π(5)²(−3) = 200π − 75π</div><div class="fim">125π ≈ 392,7 cm³/s &gt; 0: está aumentando</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q1b</b> · O raio r e a altura h de um cilindro circular reto variam com o tempo. Em certo instante, r = 5 cm e h = 10 cm, o raio está aumentando à taxa de 2 cm/s e a altura está diminuindo à taxa de 3 cm/s. Nesse instante, determine:<br>b) (3,0) A taxa de variação da área da superfície total A = 2πr² + 2πrh (incluindo as duas bases).</div><div class="chk" data-ans="50pi"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">A<sub>r</sub> = 4πr + 2πh = 40π · A<sub>h</sub> = 2πr = 10π</div><div class="l">dA/dt = 40π(2) + 10π(−3) = 80π − 30π</div><div class="fim">50π ≈ 157,1 cm²/s (aumentando)</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R11 -->
 <div class="card" id="r11" data-r="r11">
-<div class="rhead"><span class="tag">R11</span><h3>Gradiente e derivada direcional</h3><span class="peso">Aula 14 · Lista 3, Q8 a Q15</span></div>
+<div class="rhead"><span class="tag">R11</span><h3>Gradiente e derivada direcional</h3><span class="peso">Aula 14 · Lista 3, Q8 a Q15 · 2ª prova, Q2</span></div>
 <div class="kw"><b>Quando usar:</b> "gradiente", "derivada direcional", "taxa de variação na direção de", "taxa máxima".</div>
 <div class="q" style="margin:8px 0">
 <div class="l"><span class="fx">∇f = ⟨f<sub>x</sub>, f<sub>y</sub>⟩</span> <span class="fx">u = v / |v|</span> <span class="fx">D<sub>u</sub>f = ∇f · u</span></div>
@@ -553,7 +678,8 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <ol class="rec">
 <li>Calcule f<sub>x</sub> e f<sub>y</sub> (e f<sub>z</sub>) e troque o ponto: ∇f(P).</li>
 <li>Deixe a direção <b>unitária</b>: u = v/|v|. "Na direção de Q"? Use v = Q − P.</li>
-<li>Escalar: D<sub>u</sub>f = f<sub>x</sub>·u₁ + f<sub>y</sub>·u₂.</li>
+<li>Escalar: D<sub>u</sub>f = f<sub>x</sub>·u₁ + f<sub>y</sub>·u₂. Deu negativo? A função <b>diminui</b> nessa direção.</li>
+<li><b>Diminui mais rápido</b> na direção <b>−∇f</b>, com taxa −|∇f|. <b>Taxa nula</b> na direção v: ∇f · v = 0 (v perpendicular ao gradiente; não precisa dividir pelo módulo).</li>
 </ol>
 <div class="q">
 <h3>Exemplo · Lista 3, Questão 10</h3>
@@ -580,12 +706,15 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Lista 3, Q13</b> · Determine a taxa de variação máxima de f no ponto dado e a direção em que isso ocorre: f(x, y) = sen(xy), (1, 0).<br><i>Digite a taxa máxima:</i></div>
 <div class="chk" data-ans="1"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">f<sub>x</sub> = y cos(xy) → 0 · f<sub>y</sub> = x cos(xy) → 1</div><div class="l">∇f(1, 0) = ⟨0, 1⟩ → |∇f| = 1</div><div class="fim">taxa máxima 1, na direção ⟨0, 1⟩</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q2a</b> · A temperatura, em °C, em um ponto (x, y, z) de uma câmara de testes é dada por T(x, y, z) = 20 − xy − 2yz + xz², onde x, y e z são medidos em metros. Um sensor está posicionado no ponto P(2, 1, 2).<br>a) (2,5) Em que direção a temperatura diminui mais rapidamente a partir de P? Qual é a taxa máxima de diminuição?<br><i>Digite a taxa máxima de diminuição (em °C/m, positiva):</i></div><div class="chk" data-ans="9"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">T<sub>x</sub> = −y + z² · T<sub>y</sub> = −x − 2z · T<sub>z</sub> = −2y + 2xz</div><div class="l">∇T(2, 1, 2) = ⟨−1 + 4, −2 − 4, −2 + 8⟩ = ⟨3, −6, 6⟩</div><div class="l">diminui mais rápido na direção −∇T = ⟨−3, 6, −6⟩</div><div class="fim">|∇T| = √(9 + 36 + 36) = 9 °C/m</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q2b</b> · A temperatura, em °C, em um ponto (x, y, z) de uma câmara de testes é dada por T(x, y, z) = 20 − xy − 2yz + xz², onde x, y e z são medidos em metros. Um sensor está posicionado no ponto P(2, 1, 2).<br>b) (3,0) Determine a taxa de variação da temperatura em P na direção da origem. A temperatura aumenta ou diminui nessa direção?</div><div class="chk" data-ans="-4"><span class="dica-in">Dica de partida: "na direção da origem": v = O − P.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">v = O − P = ⟨−2, −1, −2⟩ → |v| = 3 → u = ⟨−2/3, −1/3, −2/3⟩</div><div class="l">D<sub>u</sub>T = 3(−2/3) + (−6)(−1/3) + 6(−2/3) = −2 + 2 − 4</div><div class="fim">−4 °C/m: diminui</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q2c</b> · A temperatura, em °C, em um ponto (x, y, z) de uma câmara de testes é dada por T(x, y, z) = 20 − xy − 2yz + xz², onde x, y e z são medidos em metros. Um sensor está posicionado no ponto P(2, 1, 2).<br>c) (2,5) Determine o valor de a para que a taxa de variação da temperatura em P na direção do vetor v = ⟨2, a, 1⟩ seja nula. O que isso significa para o sensor?</div><div class="chk" data-ans="2"></div><details><summary>Ver resolução</summary><div class="q"><div class="l">taxa nula ⇔ ∇T · v = 0 (não precisa normalizar)</div><div class="l">3(2) + (−6)a + 6(1) = 0 → 12 − 6a = 0</div><div class="fim">a = 2: v é perpendicular ao gradiente; andando nessa direção o sensor inicialmente não registra variação</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R12 -->
 <div class="card" id="r12" data-r="r12">
-<div class="rhead"><span class="tag">R12</span><h3>Máximos, mínimos e pontos de sela</h3><span class="peso">Aula 15 · Lista 3, Q16</span></div>
+<div class="rhead"><span class="tag">R12</span><h3>Máximos, mínimos e pontos de sela</h3><span class="peso">Aula 15 · Lista 3, Q16 · 2ª prova, Q3</span></div>
 <div class="kw"><b>Quando usar:</b> "determine os valores máximos e mínimos locais e pontos de sela".</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -615,12 +744,13 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Lista 3, Q16b</b> · Determine os valores máximos e mínimos locais e pontos de sela da função f(x, y) = x² + y² + x²y + 4.</div>
 <div class="chk" data-rev="Mínimo local f(0, 0) = 4 · selas em (√2, −1) e (−√2, −1)"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">f<sub>x</sub> = 2x + 2xy = 2x(1 + y) = 0 → x = 0 ou y = −1</div><div class="l">f<sub>y</sub> = 2y + x² = 0 · x = 0 → y = 0 · y = −1 → x² = 2 → x = ±√2</div><div class="l">D = (2 + 2y)·2 − (2x)²</div><div class="l">(0, 0): D = 4 &gt; 0, f<sub>xx</sub> = 2 &gt; 0 → mínimo · (±√2, −1): D = 0 − 8 &lt; 0 → sela</div><div class="fim">mínimo f(0, 0) = 4 · selas (±√2, −1)</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q3</b> · Considere a função f(x, y) = 5 − x² − xy² − 4xy. Determine: a) (2,0) O vetor gradiente de f(x, y). b) (3,0) Os pontos críticos dessa função. c) (1,0) Todas as derivadas de segunda ordem de f(x, y). d) (3,0) Os valores de máximos e mínimos locais e os pontos de sela da função, se existirem.<br><i>Digite o valor máximo local:</i></div><div class="chk" data-ans="9"><span class="dica-in">Dica de partida: de f<sub>y</sub> = 0, coloque −2x em evidência.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">(a) ∇f = ⟨−2x − y² − 4y, −2xy − 4x⟩</div><div class="l">(b) de f<sub>y</sub> = −2x(y + 2) = 0: x = 0 ou y = −2</div><div class="l">x = 0 → −y² − 4y = 0 → y = 0 ou −4 · y = −2 → −2x + 4 = 0 → x = 2</div><div class="l">pontos: (0, 0), (0, −4), (2, −2)</div><div class="l">(c) f<sub>xx</sub> = −2 · f<sub>yy</sub> = −2x · f<sub>xy</sub> = −2y − 4</div><div class="l">(d) D = 4x − (2y + 4)²: (0,0) → −16 sela · (0,−4) → −16 sela · (2,−2) → 8 &gt; 0, f<sub>xx</sub> &lt; 0 máximo</div><div class="fim">Máximo local f(2, −2) = 9 · selas em (0, 0) e (0, −4)</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- R13 -->
 <div class="card" id="r13" data-r="r13">
-<div class="rhead"><span class="tag">R13</span><h3>Otimização: problemas com texto</h3><span class="peso">Lista 3, Q17 a Q19</span></div>
+<div class="rhead"><span class="tag">R13</span><h3>Otimização: problemas com texto</h3><span class="peso">Lista 3, Q17 a Q19 · 2ª prova, Q4</span></div>
 <div class="kw"><b>Quando usar:</b> "dimensões que minimizem", "volume máximo", "produto máximo".</div>
 <div class="sub">Passo a passo</div>
 <ol class="rec">
@@ -651,13 +781,14 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="ex"><div class="eq"><b>Lista 3, Q17</b> · Determine três números positivos cuja soma é 100 e cujo produto é máximo.<br><i>Digite o valor de cada número:</i></div>
 <div class="chk" data-ans="100/3"></div>
 <details><summary>Ver resolução</summary><div class="q"><div class="l">x + y + z = 100 → z = 100 − x − y</div><div class="l">P = xy(100 − x − y) = 100xy − x²y − xy²</div><div class="l">P<sub>x</sub> = y(100 − 2x − y) = 0 · P<sub>y</sub> = x(100 − x − 2y) = 0</div><div class="l">2x + y = 100 e x + 2y = 100 → x = y = 100/3 → z = 100/3</div><div class="fim">os três valem 100/3</div></div></details></div>
+<div class="ex"><div class="eq"><b>2ª prova, Q4</b> · Uma empresa deseja fabricar caixas retangulares fechadas com volume de 16 m³. O material da base e da tampa custa R$ 2,00 por metro quadrado, e o material das quatro faces laterais custa R$ 1,00 por metro quadrado. a) (2,0) Sendo x e y as dimensões da base e z a altura, escreva o custo C da caixa como uma função apenas de x e y. b) (3,0) Determine as dimensões da caixa de menor custo. c) (2,0) Mostre ou justifique que o ponto encontrado é de fato um mínimo e determine o custo mínimo.<br><i>Digite o custo mínimo, em reais:</i></div><div class="chk" data-ans="48"><span class="dica-in">Dica de partida: custo = preço × área de cada parte.</span></div><details><summary>Ver resolução</summary><div class="q"><div class="l">(a) base + tampa: 2·2xy = 4xy · laterais: 2xz + 2yz → C = 4xy + 2xz + 2yz</div><div class="l">z = 16/(xy) → C(x, y) = 4xy + 32/y + 32/x</div><div class="l">(b) C<sub>x</sub> = 4y − 32/x² = 0 · C<sub>y</sub> = 4x − 32/y² = 0 → x = y = 2 → z = 4</div><div class="l">(c) C<sub>xx</sub> = 64/x³ = 8 · C<sub>yy</sub> = 8 · C<sub>xy</sub> = 4 → D = 64 − 16 = 48 &gt; 0, C<sub>xx</sub> &gt; 0: mínimo</div><div class="fim">base 2 m × 2 m, altura 4 m · C(2, 2) = 16 + 16 + 16 = R$ 48,00</div></div></details></div>
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
 <!-- ================================================================ -->
 <!-- ========================== MÓDULO 3 ============================ -->
 <!-- ================================================================ -->
-<div class="mod" id="m3"><span class="pill">Módulo 3 · 3ª prova</span><h2>Integrais duplas</h2><p class="lede">Exercícios da Lista de Integral Dupla e do "Praticando" das aulas 16 e 17.</p></div>
+<div class="mod" id="m3"><span class="pill">Domingo · Bloco 6 · Módulo 3</span><h2>Integrais duplas</h2><p class="lede">Lista de Integral Dupla e o "Praticando" da aula 16.</p></div>
 
 <!-- R14 -->
 <div class="card" id="r14" data-r="r14">
@@ -776,6 +907,72 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <label class="done"><input type="checkbox"> Já consigo fazer sem consultar</label>
 </div>
 
+<!-- ================= SIMULADO ================= -->
+<section id="simulado">
+<div class="mod" style="margin-top:0"><span class="pill">Domingo · Bloco 7</span></div>
+<h2>Simulado da recuperação</h2>
+<p class="lede">São 6 questões no estilo da professora, com números novos e os 3 módulos misturados. Faça em <b>1h40</b>, no papel, <b>sem consultar</b>. Só depois confira aqui. A receita de cada item está indicada; volte nela quando errar.</p>
+<div class="card" style="text-align:center"><button class="rev" id="cron">▶ Iniciar cronômetro de 1h40</button> <span id="cront" style="font:700 22px Kalam,cursive;color:var(--royal);margin-left:8px">1:40:00</span></div>
+
+<div class="card sim">
+<h3>Questão 1 · Técnicas de integração <span class="nt">(R3, R4, R5)</span></h3>
+<p>Calcule as integrais.</p>
+<div class="ex"><div class="eq"><b>a)</b> ∫ x² e<sup>x³</sup> dx</div><div class="chk" data-rev="e^(x³)/3 + C"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">u = x³ → du = 3x² dx → x² dx = du/3</div><div class="l">⅓ ∫ eᵘ du = ⅓ eᵘ</div><div class="fim">e<sup>x³</sup>/3 + C</div></div></details></div>
+<div class="ex"><div class="eq"><b>b)</b> ∫₀<sup>π/2</sup> x sen x dx</div><div class="chk" data-ans="1"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">LIATE: u = x → du = dx · dv = sen x dx → v = −cos x</div><div class="l">[−x cos x]₀<sup>π/2</sup> + ∫₀<sup>π/2</sup> cos x dx = 0 + [sen x]₀<sup>π/2</sup></div><div class="fim">1</div></div></details></div>
+<div class="ex"><div class="eq"><b>c)</b> ∫ (3x + 1)/((x + 1)(x − 1)) dx</div><div class="chk" data-rev="ln|x + 1| + 2 ln|x − 1| + C"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">3x + 1 = A(x − 1) + B(x + 1)</div><div class="l">x = 1 → 4 = 2B → B = 2 · x = −1 → −2 = −2A → A = 1</div><div class="fim">ln|x + 1| + 2 ln|x − 1| + C</div></div></details></div>
+</div>
+
+<div class="card sim">
+<h3>Questão 2 · Área e volume <span class="nt">(R6, R7, R8)</span></h3>
+<div class="ex"><div class="eq"><b>a)</b> Esboce a região delimitada pelas curvas y = x² − 2x e y = x e encontre sua área.</div><div class="chk" data-ans="9/2"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">x² − 2x = x → x² − 3x = 0 → x = 0 e x = 3</div><div class="l">em x = 1: y = x vale 1, x² − 2x vale −1 → reta em cima</div><div class="l">∫₀³ (3x − x²) dx = 27/2 − 9</div><div class="fim">9/2</div></div></details></div>
+<div class="ex"><div class="eq"><b>b)</b> A região delimitada por y = √x, y = 0 e x = 4 gira em torno do eixo x. Encontre o volume do sólido.</div><div class="chk" data-ans="8pi"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">disco: R = √x</div><div class="l">π∫₀⁴ x dx = π · 8</div><div class="fim">8π</div></div></details></div>
+<div class="ex"><div class="eq"><b>c)</b> A mesma região gira em torno do eixo y. Use cascas cilíndricas para encontrar o volume.</div><div class="chk" data-ans="128pi/5"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">raio = x · altura = √x</div><div class="l">2π∫₀⁴ x<sup>3/2</sup> dx = 2π · (2/5) · 32</div><div class="fim">128π/5</div></div></details></div>
+</div>
+
+<div class="card sim">
+<h3>Questão 3 · Regra da cadeia <span class="nt">(R10)</span></h3>
+<div class="ex"><div class="eq">O raio r e a altura h de um cone circular reto variam com o tempo. Em certo instante, r = 3 cm e h = 4 cm, o raio está aumentando à taxa de 1 cm/s e a altura está diminuindo à taxa de 2 cm/s. Determine a taxa de variação do volume V = (1/3)πr²h nesse instante. O volume está aumentando ou diminuindo? Justifique.</div><div class="chk" data-ans="2pi"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">dr/dt = 1 · dh/dt = −2</div><div class="l">V<sub>r</sub> = (2/3)πrh = 8π · V<sub>h</sub> = (1/3)πr² = 3π</div><div class="l">dV/dt = 8π(1) + 3π(−2) = 8π − 6π</div><div class="fim">2π cm³/s &gt; 0: aumentando</div></div></details></div>
+</div>
+
+<div class="card sim">
+<h3>Questão 4 · Gradiente <span class="nt">(R11)</span></h3>
+<p>A temperatura em um ponto (x, y, z) é T(x, y, z) = x²y + yz − 3z, e um sensor está em P(1, 2, 1).</p>
+<div class="ex"><div class="eq"><b>a)</b> Calcule ∇T(1, 2, 1).</div><div class="chk" data-rev="∇T(1, 2, 1) = ⟨4, 2, −1⟩"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">T<sub>x</sub> = 2xy → 4 · T<sub>y</sub> = x² + z → 2 · T<sub>z</sub> = y − 3 → −1</div><div class="fim">⟨4, 2, −1⟩</div></div></details></div>
+<div class="ex"><div class="eq"><b>b)</b> Qual é a taxa máxima de aumento da temperatura em P, e em que direção ela ocorre?</div><div class="chk" data-ans="sqrt(21)"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">|∇T| = √(16 + 4 + 1)</div><div class="fim">√21 ≈ 4,58, na direção ⟨4, 2, −1⟩</div></div></details></div>
+<div class="ex"><div class="eq"><b>c)</b> Determine a taxa de variação de T em P na direção do vetor v = ⟨2, −1, 2⟩.</div><div class="chk" data-ans="4/3"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">|v| = 3 → u = ⟨2/3, −1/3, 2/3⟩</div><div class="l">4(2/3) + 2(−1/3) + (−1)(2/3) = (8 − 2 − 2)/3</div><div class="fim">4/3</div></div></details></div>
+</div>
+
+<div class="card sim">
+<h3>Questão 5 · Máximos, mínimos e sela <span class="nt">(R12)</span></h3>
+<div class="ex"><div class="eq">Considere f(x, y) = x³ + y³ − 3xy. Determine os pontos críticos, as derivadas de segunda ordem e classifique cada ponto (máximo local, mínimo local ou sela).<br><i>Digite o valor mínimo local:</i></div><div class="chk" data-ans="-1"><span class="dica-in">Dica de partida: de f<sub>x</sub> = 0 sai y = x².</span></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">f<sub>x</sub> = 3x² − 3y = 0 → y = x² · f<sub>y</sub> = 3y² − 3x = 0 → x = y²</div><div class="l">x = x⁴ → x = 0 ou x = 1 → pontos (0, 0) e (1, 1)</div><div class="l">f<sub>xx</sub> = 6x · f<sub>yy</sub> = 6y · f<sub>xy</sub> = −3 → D = 36xy − 9</div><div class="l">(0, 0): D = −9 → <span class="no">sela</span> · (1, 1): D = 27 &gt; 0, f<sub>xx</sub> = 6 &gt; 0 → <span class="ok">mínimo</span></div><div class="fim">mínimo local f(1, 1) = −1 · sela em (0, 0)</div></div></details></div>
+</div>
+
+<div class="card sim">
+<h3>Questão 6 · Integral dupla <span class="nt">(R15, R16)</span></h3>
+<div class="ex"><div class="eq"><b>a)</b> Calcule ∬<sub>D</sub> xy dA, onde D é a região limitada por y = x e y = x².</div><div class="chk" data-ans="1/24"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">x = x² → x = 0 e 1 · y = x em cima · tipo I</div><div class="l">∫₀¹ ∫<sub>x²</sub><sup>x</sup> xy dy dx = ∫₀¹ x · (x² − x⁴)/2 dx</div><div class="l">½ (¼ − ⅙)</div><div class="fim">1/24</div></div></details></div>
+<div class="ex"><div class="eq"><b>b)</b> Calcule ∫₀¹ ∫<sub>y</sub><sup>1</sup> e<sup>x²</sup> dx dy invertendo a ordem de integração.</div><div class="chk" data-ans="(e-1)/2"></div>
+<details><summary>Ver resolução</summary><div class="q"><div class="l">região: 0 ≤ y ≤ 1, y ≤ x ≤ 1 → triângulo abaixo de y = x</div><div class="l">tombando: 0 ≤ x ≤ 1, 0 ≤ y ≤ x</div><div class="l">∫₀¹ ∫₀<sup>x</sup> e<sup>x²</sup> dy dx = ∫₀¹ x e<sup>x²</sup> dx = ½[e<sup>x²</sup>]₀¹</div><div class="fim">(e − 1)/2</div></div></details></div>
+</div>
+<script>
+(function(){const b=document.getElementById('cron'),t=document.getElementById('cront');let fim=0,id=0;
+function f(){const r=Math.max(0,fim-Date.now());const s=Math.floor(r/1000);t.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(r<=0){clearInterval(id);t.textContent='Tempo!';b.textContent='▶ Reiniciar'}}
+b.onclick=function(){fim=Date.now()+100*60000;clearInterval(id);id=setInterval(f,1000);f();b.textContent='↺ Reiniciar'}})();
+</script>
+</section>
+
+
 <!-- ================= ERROS ================= -->
 <section id="erros">
 <h2>Os erros que mais tiram ponto</h2>
@@ -802,6 +999,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div class="cola">
 <div><b class="t">R1 · Primitivas</b><span class="f">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</span><span class="f">∫dx/x = ln|x| · ∫eˣ = eˣ</span><span class="f">∫sen = −cos · ∫cos = sen</span></div>
 <div><b class="t">R2 · TFC</b><span class="f">∫ₐᵇ f dx = F(b) − F(a)</span><span class="ex">sem + C, cada F entre parênteses</span></div>
+<div><b class="t">R2b · Aplicações</b><span class="f">deslocamento = ∫v dt · massa = ∫ρ dx</span><span class="f">W = ∫F dx · Hooke F = kx</span><span class="f">f<sub>méd</sub> = (1/(b−a))∫ₐᵇ f dx</span></div>
 <div><b class="t">R3 · Substituição</b><span class="f">u = de dentro → du = u′dx</span><span class="ex">troque tudo para u; na definida, troque os limites</span></div>
 <div><b class="t">R4 · Partes</b><span class="f">∫u dv = uv − ∫v du</span><span class="ex">u pela ordem LIATE</span></div>
 <div><b class="t">R5 · Frações parciais</b><span class="f">A/(x−a) + B/(x−b)</span><span class="f">∫A/(x−a) dx = A ln|x−a|</span><span class="ex">ache A e B trocando x pelas raízes</span></div>
@@ -810,7 +1008,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 <div><b class="t">R8 · Cascas</b><span class="f">V = 2π∫(raio)(altura) dx</span><span class="ex">eixo y: raio = x · eixo x = 2: raio = 2 − x</span></div>
 <div><b class="t">R9 · Parciais</b><span class="f">f<sub>x</sub>: y congelado · f<sub>y</sub>: x congelado</span><span class="f">f<sub>xy</sub> = f<sub>yx</sub></span></div>
 <div><b class="t">R10 · Cadeia</b><span class="f">dz/dt = z<sub>x</sub>·x′ + z<sub>y</sub>·y′</span><span class="f">∂z/∂s = z<sub>x</sub>·x<sub>s</sub> + z<sub>y</sub>·y<sub>s</sub></span></div>
-<div><b class="t">R11 · Gradiente</b><span class="f">∇f = ⟨f<sub>x</sub>, f<sub>y</sub>⟩ · u = v/|v|</span><span class="f">D<sub>u</sub>f = ∇f · u</span><span class="ex">máximo = |∇f|, na direção de ∇f</span></div>
+<div><b class="t">R11 · Gradiente</b><span class="f">∇f = ⟨f<sub>x</sub>, f<sub>y</sub>⟩ · u = v/|v|</span><span class="f">D<sub>u</sub>f = ∇f · u</span><span class="ex">sobe mais rápido: ∇f, taxa |∇f| · desce mais rápido: −∇f · taxa nula: ∇f·v = 0</span></div>
 <div><b class="t">R12 · Máx/mín</b><span class="f">f<sub>x</sub> = 0, f<sub>y</sub> = 0</span><span class="f">D = f<sub>xx</sub>f<sub>yy</sub> − f<sub>xy</sub>²</span><span class="ex">D&gt;0, f<sub>xx</sub>&gt;0: mín · D&gt;0, f<sub>xx</sub>&lt;0: máx · D&lt;0: sela</span></div>
 <div><b class="t">R13 · Otimização</b><span class="f">vínculo → elimina 1 letra</span><span class="ex">depois f<sub>x</sub> = f<sub>y</sub> = 0</span></div>
 <div><b class="t">R14 · Fubini</b><span class="f">∫∫ de dentro para fora</span><span class="ex">a outra letra é constante · V = ∬(teto) dA</span></div>
@@ -820,7 +1018,7 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:24px 14px 30
 </section>
 
 </div>
-<footer>Guia da recuperação final de Cálculo II · exercícios do "Praticando" das aulas, da Lista 3 e da Lista de Integral Dupla da disciplina (IFMG Campus Betim)<span style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:#B7791F;font-weight:600">LinkedIn</a></span></footer>
+<footer>Cálculo II · Módulo 4 · Recuperação final · baseado na Lista 1, Lista 2, Lista 3, Lista de Integral Dupla, 2ª prova resolvida e "Praticando" das aulas da disciplina (IFMG Campus Betim)<span style="display:block;margin-top:6px">Desenvolvido por Guilherme dos Santos Braz — Técnico de processos e estudante de engenharia mecânica · <a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener" style="color:#B7791F;font-weight:600">LinkedIn</a></span></footer>
 
 <script>
 (function(){

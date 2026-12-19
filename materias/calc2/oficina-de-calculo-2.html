@@ -345,6 +345,7 @@ a.btreino:hover{filter:brightness(1.08)}
       <a href="#dupla" data-m="dupla">3.1 · Integral dupla</a>
       <a href="#regioes" data-m="regioes">3.2 · Regiões gerais</a>
       <a href="#inverter" data-m="inverter">3.3 · Inverter a ordem</a>
+      <a href="guia-final.html" style="color:#B7791F;font-weight:700">4 · Recuperação final</a>
       <a href="#lab">Laboratório</a>
       <a href="#lista">Problemas resolvidos</a>
       <a href="#treino">Exercícios para treinar</a>
@@ -360,10 +361,10 @@ a.btreino:hover{filter:brightness(1.08)}
 <section class="view" id="v-inicio">
   <div class="hero">
     <div>
-      <div class="eyebrow">Cálculo II · 3 módulos, um por prova</div>
+      <div class="eyebrow">Cálculo II · 3 módulos, um por prova, + Módulo 4 de recuperação</div>
       <h1>Somar, girar, <em>subir de dimensão</em>. Cálculo II do zero.</h1>
-      <p class="lede"><b>Módulo 1</b> (1ª prova): primitivas, integral definida, TFC, as técnicas de integração e áreas e volumes. <b>Módulo 2</b> (2ª prova): funções de várias variáveis, derivadas parciais, regra da cadeia, gradiente e máximos e mínimos. <b>Módulo 3</b> (3ª prova): integrais duplas. Cada fórmula explicada símbolo por símbolo, simuladores, exemplos com "Ver no quadro", exercícios para treinar e a lista resolvida.</p>
-      <p style="margin:0 0 12px"><a href="guia-final.html" style="display:inline-block;background:#B7791F;color:#fff;font-weight:700;padding:9px 18px;border-radius:10px;text-decoration:none">🎯 Recuperação final: guia passo a passo com as 3 listas →</a></p><div class="btns"><a class="btn" href="#primitivas" style="text-decoration:none">Começar do zero</a><button class="ghost" onclick="location.hash='lista'">Ir para a lista</button></div>
+      <p class="lede"><b>Módulo 1</b> (1ª prova): primitivas, integral definida, TFC, as técnicas de integração e áreas e volumes. <b>Módulo 2</b> (2ª prova): funções de várias variáveis, derivadas parciais, regra da cadeia, gradiente e máximos e mínimos. <b>Módulo 3</b> (3ª prova): integrais duplas. <b>Módulo 4</b> (recuperação final, 21/12): tudo junto, num plano de 2 dias com as listas e a 2ª prova. Cada fórmula explicada símbolo por símbolo, simuladores, exemplos com "Ver no quadro", exercícios para treinar e a lista resolvida.</p>
+      <p style="margin:0 0 12px"><a href="guia-final.html" style="display:inline-block;background:#B7791F;color:#fff;font-weight:700;padding:9px 18px;border-radius:10px;text-decoration:none">🎯 Módulo 4 · Recuperação final: plano de sábado e domingo →</a></p><div class="btns"><a class="btn" href="#primitivas" style="text-decoration:none">Começar do zero</a><button class="ghost" onclick="location.hash='lista'">Ir para a lista</button></div>
     </div>
     <div class="cv sim" id="heroSim" style="aspect-ratio:1/1"><canvas></canvas></div>
   </div>
@@ -1596,7 +1597,7 @@ function load(){ try{ done=JSON.parse(localStorage.getItem('calc2-done')||'{}');
 function save(){ try{ localStorage.setItem('calc2-done',JSON.stringify(done)); localStorage.setItem('calc2-quiz',JSON.stringify(qa)) }catch(e){} }
 function renderProg(){ const n=MODS.filter(m=>done[m[0]]).length; document.getElementById('progtxt').textContent=n+'/'+MODS.length+' módulos'; document.getElementById('progbar').style.width=(n/MODS.length*100)+'%';
   document.getElementById('trail').innerHTML=MODS.map((m,i)=>'<a class="stop'+(done[m[0]]?' done':'')+'" href="#'+m[0]+'"><span class="n">'+(done[m[0]]?'✓':i+1)+'</span><b>'+m[1]+'</b><span>'+m[2]+'</span></a>').join('')+
-    '<a class="stop" href="#lista"><span class="n">L</span><b>Lista resolvida</b><span>'+PROBS.length+' itens, um passo de cada vez</span></a><a class="stop" href="#treino"><span class="n">T</span><b>Exercícios para treinar</b><span>parecidos com a lista, com conferência</span></a><a class="stop" href="#quiz"><span class="n">?</span><b>Quiz</b><span>'+QUIZ.length+' perguntas com explicação</span></a>';
+    '<a class="stop" href="guia-final.html" style="border-color:#B7791F"><span class="n" style="border-color:#B7791F;color:#B7791F">4</span><b>Módulo 4 · Recuperação final</b><span>plano de 2 dias, 17 receitas, listas, 2ª prova e simulado</span></a><a class="stop" href="#lista"><span class="n">L</span><b>Lista resolvida</b><span>'+PROBS.length+' itens, um passo de cada vez</span></a><a class="stop" href="#treino"><span class="n">T</span><b>Exercícios para treinar</b><span>parecidos com a lista, com conferência</span></a><a class="stop" href="#quiz"><span class="n">?</span><b>Quiz</b><span>'+QUIZ.length+' perguntas com explicação</span></a>';
   document.querySelectorAll('#nav a[data-m]').forEach(a=>{ a.querySelector('.dn')?.remove(); if(done[a.dataset.m])a.insertAdjacentHTML('beforeend','<i class="dn"></i>') });
   document.querySelectorAll('[data-done]').forEach(d=>{ const k=d.dataset.done, i=MODS.findIndex(m=>m[0]===k), nx=MODS[i+1];
     d.innerHTML='<button class="'+(done[k]?'isdone':'')+'">'+(done[k]?'✓ Estudado':'Marcar como estudado')+'</button>'+(nx?'<a href="#'+nx[0]+'">Próximo: '+nx[1]+' →</a>':'<a href="#lista">Agora encare a lista →</a>');
